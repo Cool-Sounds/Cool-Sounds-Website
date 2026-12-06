@@ -1,0 +1,55 @@
+/* Impressum page. */
+
+.legal-grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:30px;
+  margin-bottom:60px;
+  padding-top:28px;
+  border-top:1px solid var(--line);
+}
+
+.legal-lead {
+  font-size:15px;
+  line-height:1.6;
+  font-weight:700;
+  margin:12px 0 0;
+}
+
+.legal-contact {
+  font-style:normal;
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  font-size:13px;
+  line-height:1.6;
+  margin-top:12px;
+}
+
+.legal-contact a {
+  text-decoration:underline;
+  text-underline-offset:3px;
+  overflow-wrap:anywhere;
+}
+
+.legal-contact a:hover {
+  color:var(--wd-accent, var(--main));
+}
+
+.legal-body h3 {
+  font:900 clamp(28px,3vw,40px)/.9 var(--display);
+  text-transform:uppercase;
+  margin:44px 0 14px;
+}
+
+.legal-body a {
+  text-decoration:underline;
+  overflow-wrap:anywhere;
+}
+
+@media (max-width:720px) {
+  .legal-grid {
+    grid-template-columns:1fr;
+    gap:26px;
+  }
+}

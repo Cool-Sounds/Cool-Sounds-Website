@@ -1,0 +1,670 @@
+# CoolSounds Redaktion: https://app.pagescms.org
+# Once GitHub repo is connected, editors can work without touching code.
+media:
+  - name: bandfotos
+    label: Bandfotos
+    input: static/images/bands
+    output: /images/bands
+    rename: safe
+    extensions: [jpg, jpeg, png, webp, avif]
+  - name: festivalfotos
+    label: Festivalfotos
+    input: static/images/festival
+    output: /images/festival
+    rename: safe
+    extensions: [jpg, jpeg, png, webp, avif]
+  - name: newsbilder
+    label: News-Bilder
+    input: static/images/news
+    output: /images/news
+    rename: safe
+    extensions: [jpg, jpeg, png, webp, avif]
+  - name: sponsorenlogos
+    label: Sponsorenlogos
+    input: static/images/sponsors
+    output: /images/sponsors
+    rename: safe
+    extensions: [svg, png, webp, jpg, jpeg]
+  - name: dokumente
+    label: Dokumente
+    input: static/files
+    output: /files
+    rename: safe
+    extensions: [pdf, doc, docx]
+
+content:
+  - name: bands
+    label: "01 · Bands & Künstler"
+    type: collection
+    path: content/bands
+    format: yaml-frontmatter
+    exclude: [_index.md]
+    filename:
+      template: "{primary}.md"
+      field: create
+    view:
+      primary: title
+      fields: [title, genre, featured]
+      sort: [title, genre]
+      default:
+        sort: title
+        order: asc
+    fields:
+      - name: title
+        label: Bandname
+        type: string
+        required: true
+        description: "Beispiel: J31. Der Dateiname wird beim Anlegen automatisch erzeugt."
+      - name: photo
+        label: Bandfoto
+        type: image
+        required: false
+        options:
+          media: bandfotos
+        description: "Querformat empfohlen, etwa 1600 × 1200 px. Nur Bilder mit Nutzungsrecht hochladen."
+      - name: genre
+        label: Musikrichtungen / Genre-Tags
+        type: string
+        required: false
+        description: "Ein Genre (Jazz) oder mehrere durch Komma getrennt (Indie, Pop, Rock). Die kleinen Tags erscheinen automatisch auf Bandkarten, im Timetable und in der Live-Anzeige."
+      - name: origin
+        label: Herkunft / Stadt
+        type: string
+        required: false
+      - name: short
+        label: Kurztext für Bandkarte
+        type: text
+        required: false
+        description: "Ein bis zwei Sätze."
+      - name: body
+        label: Bandbeschreibung
+        type: rich-text
+        required: false
+      - name: links
+        label: Links
+        type: object
+        fields:
+          - name: website
+            label: Website
+            type: string
+            required: false
+          - name: instagram
+            label: Instagram
+            type: string
+            required: false
+          - name: spotify
+            label: Spotify
+            type: string
+            required: false
+      - name: featured
+        label: Hervorheben (derzeit ohne Wirkung)
+        type: boolean
+        required: false
+        description: "Die Startseite zeigt automatisch zufällige Bands des aktuellen Jahres bzw. nach dem Festival aus dem Archiv."
+      - name: draft
+        label: Profil verstecken
+        type: boolean
+        required: false
+
+  - name: years
+    label: "02 · Festival-Jahre & Timetable"
+    type: collection
+    path: content/years
+    format: yaml-frontmatter
+    filename:
+      template: "{fields.year}.md"
+      field: false
+    exclude: [_index.md]
+    view:
+      primary: title
+      fields: [title, year, status, event_date]
+      sort: [year, event_date]
+      default:
+        sort: year
+        order: desc
+    fields:
+      - name: title
+        label: Titel der Ausgabe
+        type: string
+        required: true
+        description: "z. B. CoolSounds 2028"
+      - name: year
+        label: Festivaljahr
+        type: number
+        required: true
+        description: "Vierstellig, z. B. 2028. Daraus entsteht die URL /years/2028/."
+      - name: event_date
+        label: Datum
+        type: date
+        required: false
+        options:
+          format: "yyyy-MM-dd"
+      - name: date_label
+        label: Datum als Text
+        type: string
+        required: false
+        description: "z. B. 19. Februar 2028"
+      - name: tagline
+        label: Untertitel
+        type: string
+        required: false
+      - name: status
+        label: Status
+        type: select
+        options:
+          values:
+            - {name: upcoming, label: "In Vorbereitung"}
+            - {name: announced, label: "Line-up angekündigt"}
+            - {name: documented, label: "Vergangenes Festival"}
+        required: true
+      - name: draft
+        label: Als Entwurf zurückhalten
+        type: boolean
+        required: false
+        description: "Nur aktivieren, wenn das Jahr noch nicht öffentlich sichtbar sein soll."
+      - name: body_note
+        label: Hinweis / Archivstand
+        type: text
+        required: false
+      - name: lineup
+        label: Bands dieser Ausgabe (auch ohne Zeitplan)
+        type: reference
+        required: false
+        options:
+          collection: bands
+          multiple: true
+          search: "title,genre"
+          value: "{name}"
+          label: "{primary}"
+        description: "Bands auswählen, sobald sie angekündigt sind. Fehlt ein Act? Zuerst bei Bands anlegen."
+      - name: stages
+        label: Bühnen und Auftrittszeiten
+        type: object
+        required: false
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name} · Bühne {index}"
+        fields:
+          - name: name
+            label: Bühnenname
+            type: string
+            required: true
+          - name: color
+            label: Bühnenfarbe (Hex)
+            type: string
+            required: false
+            description: "Optional. Leer lassen, dann folgt die Bühnenfarbe der gewählten Farbpalette. Eigene Farbe als Hex-Wert, z. B. #F68C50."
+          - name: slots
+            label: Auftritte dieser Bühne
+            type: object
+            required: false
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{band} · {start}–{end}"
+            fields:
+              - name: band
+                label: Band auswählen
+                type: reference
+                required: true
+                options:
+                  collection: bands
+                  search: "title,genre"
+                  value: "{name}"
+                  label: "{primary}"
+                description: "Die Band wird über ihren Eintrag verknüpft. Keine Namen doppelt eingeben."
+              - name: start
+                label: Start (HH:MM)
+                type: string
+                required: true
+                pattern: "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+              - name: end
+                label: Ende (HH:MM)
+                description: "Auch nach Mitternacht möglich, z. B. 23:40 bis 00:20. Die Live-Anzeige berücksichtigt den Folgetag."
+                type: string
+                required: true
+                pattern: "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+      - name: body
+        label: Beschreibung des Festivaljahres
+        type: rich-text
+        required: false
+
+  - name: event
+    label: "03 · Festival-Seite"
+    type: file
+    path: content/event/_index.md
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Seitentitel
+        type: string
+        required: true
+      - name: intro
+        label: Einleitung auf der Festival-Seite
+        type: text
+        required: false
+      - name: lineup_intro
+        label: Beschreibung über dem Line-up
+        type: text
+        required: false
+      - name: body
+        label: Zusätzliche redaktionelle Notizen (derzeit nicht öffentlich sichtbar)
+        type: rich-text
+        required: false
+
+  - name: settings
+    label: "04 · Website-Einstellungen"
+    type: file
+    path: data/settings.yaml
+    format: yaml
+    fields:
+      - name: featured_year
+        label: Aktuelles Festivaljahr
+        type: number
+        required: true
+        description: "Beim Start einer neuen Ausgabe hier das Jahr umstellen, z. B. 2028."
+      - name: hero_note
+        label: Hero-Kurztext
+        type: string
+        required: false
+      - name: festival_location
+        label: Ort
+        type: string
+        required: false
+      - name: ticket_url
+        label: Ticket-Link (falls vorhanden)
+        type: string
+        required: false
+      - name: instagram_url
+        label: Instagram-Link
+        type: string
+        required: false
+      - name: palette
+        label: Farbpalette
+        type: select
+        required: false
+        default: indigo
+        options:
+          values:
+            - value: indigo
+              label: "Indigo – Sanzo Wada Plate 139, 155, 211 (Deep Indigo, Apricot Orange, Benzol Green)"
+            - value: tyrian
+              label: "Tyrian – Sanzo Wada Plate 119, 67, 2 (Dark Tyrian Blue, Yellow Orange, Olympic Blue, Light Glaucous Blue)"
+            - value: lyons
+              label: "Lyons – Sanzo Wada Plate 247 (Deep Lyons Blue, Apricot Yellow, Benzol Green)"
+        description: "Farbschema der ganzen Website. Bühnenfarben ohne eigenen Eintrag folgen der Palette."
+      - name: live_demo
+        label: Live-Demo (Testmodus) erlauben
+        type: boolean
+        required: false
+        default: false
+        description: "Nur zum Proben einschalten. Wenn aktiv, simuliert /event/?liveDemo=19:35 eine Uhrzeit im Timetable des aktuellen Jahres. Danach wieder ausschalten."
+
+  - name: news
+    label: "05 · News"
+    type: collection
+    path: content/news
+    format: yaml-frontmatter
+    exclude: [_index.md]
+    filename:
+      template: "{year}-{month}-{day}-{primary}.md"
+      field: create
+    view:
+      primary: title
+      fields: [title, date, draft]
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Überschrift
+        type: string
+        required: true
+      - name: date
+        label: Datum
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+        description: "Neueste Beiträge stehen oben. Ein Datum in der Zukunft wird erst ab dem ersten Website-Build nach diesem Tag sichtbar."
+      - name: image
+        label: Bild
+        type: image
+        required: false
+        options:
+          media: newsbilder
+        description: "Optional. Querformat empfohlen, etwa 1600 × 1200 px. Nur Bilder mit Nutzungsrecht hochladen."
+      - name: summary
+        label: Kurztext / Teaser
+        type: text
+        required: false
+        description: "Ein bis zwei Sätze. Erscheint auf der News-Übersicht und oben im Beitrag."
+      - name: body
+        label: Beitrag
+        type: rich-text
+        required: false
+      - name: draft
+        label: Als Entwurf zurückhalten
+        type: boolean
+        required: false
+        default: false
+        description: "Aktiviert = Beitrag ist nicht öffentlich sichtbar."
+
+  - name: ueber-uns
+    label: "06 · Über uns"
+    type: file
+    path: content/ueber-uns/_index.md
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Seitentitel
+        type: string
+        required: true
+        description: "Erscheint im Browser-Tab und unten im Kopfbereich."
+      - name: intro
+        label: Einleitung im Kopfbereich
+        type: text
+        required: false
+        description: "Ein kurzer Satz."
+      - name: photo
+        label: Bild
+        type: image
+        required: false
+        options:
+          media: festivalfotos
+      - name: body
+        label: Text „Über uns“
+        type: rich-text
+        required: false
+      - name: facts
+        label: Eckdaten
+        type: object
+        required: false
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{label}: {value}"
+        description: "Kurze Fakten, z. B. Seit · 2018 oder Ort · Weisenheim am Berg."
+        fields:
+          - name: label
+            label: Bezeichnung
+            type: string
+            required: true
+          - name: value
+            label: Wert
+            type: string
+            required: true
+      - name: contact_email
+        label: Kontakt-E-Mail
+        type: string
+        required: false
+        description: "Optional. Wird als Kontakt-Button angezeigt."
+      - name: team_intro
+        label: Team – Einleitung
+        type: string
+        required: false
+      - name: team
+        label: Team
+        type: object
+        required: false
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name} · {role}"
+        description: "Reihenfolge per Ziehen ändern. Ohne Foto wird der Anfangsbuchstabe groß angezeigt."
+        fields:
+          - name: name
+            label: Name
+            type: string
+            required: true
+          - name: role
+            label: Rolle / Untertitel
+            type: string
+            required: false
+          - name: photo
+            label: Foto
+            type: image
+            required: false
+            options:
+              media: festivalfotos
+            description: "Quadratisch empfohlen. Nur mit Einverständnis der Person hochladen."
+          - name: text
+            label: Beschreibung
+            type: text
+            required: false
+      - name: team_outro
+        label: Dank an die Helfer (unter dem Team)
+        type: text
+        required: false
+      - name: verein_text
+        label: Der Verein – Text
+        type: text
+        required: false
+        description: "Erscheint im Bereich „Der Verein“. Name und Vorsitz kommen automatisch aus dem Impressum. **fett** ist möglich."
+      - name: beitritt_text
+        label: Mitglied werden – Text
+        type: text
+        required: false
+      - name: beitrittsformular
+        label: Beitrittsformular (PDF)
+        type: file
+        required: false
+        options:
+          media: dokumente
+        description: "PDF hochladen. Ohne Datei öffnet der Button eine E-Mail an die Kontakt-Adresse, um das Formular anzufordern."
+      - name: bands_intro
+        label: Bands & Acts – Einleitung
+        type: text
+        required: false
+      - name: bands_info
+        label: Bands & Acts – Infokarten
+        type: object
+        required: false
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        description: "Je Karte eine Überschrift und beliebig viele Punkte. **fett** ist möglich, z. B. **Setlänge:** 20 Minuten."
+        fields:
+          - name: title
+            label: Überschrift
+            type: string
+            required: true
+          - name: points
+            label: Punkte
+            type: string
+            list: true
+            required: false
+      - name: bands_note
+        label: Bands & Acts – Hinweis (Nonprofit)
+        type: text
+        required: false
+      - name: bands_apply
+        label: Bands & Acts – Text beim Bewerben-Button
+        type: text
+        required: false
+        description: "Der nächste Termin wird automatisch aus dem aktuellen Festivaljahr ergänzt. Der Button öffnet eine vorausgefüllte E-Mail an die Kontakt-E-Mail."
+      - name: helfer_intro
+        label: Helfer – Einleitung
+        type: text
+        required: false
+      - name: helfer_rollen
+        label: Helfer – gesuchte Aufgaben
+        type: string
+        list: true
+        required: false
+      - name: helfer_outro
+        label: Helfer – Text neben der Überschrift
+        type: text
+        required: false
+      - name: technik_intro
+        label: Technik – Text neben der Überschrift
+        type: text
+        required: false
+      - name: technik_text
+        label: Technik – Einleitung
+        type: text
+        required: false
+        description: "Leerzeile = neuer Absatz. **fett** ist möglich."
+      - name: technik
+        label: Techniker
+        type: object
+        required: false
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name} · {stage}"
+        description: "Reihenfolge per Ziehen ändern. Ohne Foto wird der Anfangsbuchstabe groß angezeigt. Ohne Techniker wird der Bereich ausgeblendet."
+        fields:
+          - name: name
+            label: Name
+            type: string
+            required: true
+          - name: role
+            label: Untertitel
+            type: string
+            required: false
+          - name: photo
+            label: Foto
+            type: image
+            required: false
+            options:
+              media: festivalfotos
+            description: "Quadratisch empfohlen. Nur mit Einverständnis der Person hochladen."
+          - name: stage
+            label: Bühne
+            type: string
+            required: false
+            description: "z. B. Spritzenhaus"
+          - name: text
+            label: Beschreibung
+            type: text
+            required: false
+            description: "Leerzeile = neuer Absatz. **fett** ist möglich."
+          - name: link
+            label: Link (optional)
+            type: string
+            required: false
+            description: "z. B. Website der Firma, mit https://"
+          - name: link_label
+            label: Link-Text
+            type: string
+            required: false
+            description: "Standard: „Mehr erfahren“"
+      - name: technik_outro
+        label: Technik – Schlusssatz
+        type: string
+        required: false
+
+  - name: impressum
+    label: "07 · Impressum"
+    type: file
+    path: content/impressum/_index.md
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Seitentitel
+        type: string
+        required: true
+      - name: verantwortlich
+        label: Verantwortlich (Verein)
+        type: string
+        required: true
+      - name: vorsitz
+        label: Vorsitz
+        type: string
+        required: false
+      - name: kontakt
+        label: Kontakt
+        type: object
+        fields:
+          - name: name
+            label: Name
+            type: string
+            required: false
+          - name: strasse
+            label: Straße und Hausnummer
+            type: string
+            required: false
+          - name: ort
+            label: PLZ und Ort
+            type: string
+            required: false
+          - name: telefon
+            label: Telefon
+            type: string
+            required: false
+          - name: email
+            label: E-Mail
+            type: string
+            required: false
+      - name: webseite
+        label: Webseite erstellt
+        type: object
+        fields:
+          - name: name
+            label: Name
+            type: string
+            required: false
+          - name: strasse
+            label: Straße und Hausnummer
+            type: string
+            required: false
+          - name: ort
+            label: PLZ und Ort
+            type: string
+            required: false
+          - name: telefon
+            label: Telefon
+            type: string
+            required: false
+          - name: email
+            label: E-Mail
+            type: string
+            required: false
+      - name: body
+        label: Haftung, Links, Urheberrecht
+        type: rich-text
+        required: false
+
+  - name: sponsoren
+    label: "08 · Sponsoren"
+    type: file
+    path: data/sponsors.yaml
+    format: yaml
+    fields:
+      - name: title
+        label: Überschrift des Sponsorenbands
+        type: string
+        required: false
+        default: Unsere Sponsoren & Partner
+      - name: sponsors
+        label: Sponsoren
+        type: object
+        required: false
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        description: "Das laufende Logo-Band über dem Footer erscheint nur, wenn mindestens ein Sponsor eingetragen ist. Reihenfolge per Ziehen ändern."
+        fields:
+          - name: name
+            label: Name
+            type: string
+            required: true
+            description: "Wird als Alternativtext genutzt und angezeigt, falls kein Logo hochgeladen ist."
+          - name: logo
+            label: Logo
+            type: image
+            required: false
+            options:
+              media: sponsorenlogos
+            description: "Am besten SVG oder PNG mit transparentem Hintergrund, querformatig. Wird auf ca. 64 px Höhe skaliert."
+          - name: url
+            label: Link (Website des Sponsors)
+            type: string
+            required: false
+            pattern: "^((https?://|mailto:).+)?$"
+            description: "Website mit https:// (oder E-Mail als mailto:name@beispiel.de). Leer lassen, wenn das Logo nicht verlinkt werden soll."

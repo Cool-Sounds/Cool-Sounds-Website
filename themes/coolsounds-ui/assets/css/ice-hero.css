@@ -1,0 +1,157 @@
+/* Ice effects around the hero logo: frost rim, mist, glitter, snowfall. */
+
+.hero-snow,
+.hero-snow:after {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(1.5px 1.5px at 90px 120px,#eef9ffcc,transparent),radial-gradient(2.5px 2.5px at 160px 60px,#fff,transparent),radial-gradient(1px 1px at 210px 170px,#fff,transparent),radial-gradient(2px 2px at 60px 200px,#e3f5ffcc,transparent),radial-gradient(1.5px 1.5px at 130px 220px,#fff,transparent);
+  background-size:240px 240px;
+  animation:snowFall 16s linear infinite;
+  opacity:.55;
+}
+
+.hero-snow:after {
+  content:'';
+  background-size:380px 380px;
+  animation:snowFallFar 28s linear infinite;
+  opacity:.6;
+  filter:blur(1px);
+}
+
+.hero-logo {
+  position:relative;
+  width:clamp(260px,34vw,480px);
+  aspect-ratio:1;
+  flex:none;
+  container-type:inline-size;
+}
+
+.hero-logo .cs-wrap {
+  position:relative;
+  z-index:2;
+  filter:drop-shadow(0 0 2.4cqw #e6f7ff4d) drop-shadow(0 4cqw 7cqw #0b0a4a8c);
+}
+
+.hero-logo:before {
+  content:'';
+  position:absolute;
+  inset:-14%;
+  border-radius:50%;
+  background:radial-gradient(closest-side,#f4fbff 0,#d6f0ff8c 42%,#a8dcf533 68%,transparent);
+  filter:blur(20px);
+  opacity:.42;
+  animation:iceBreath 9s ease-in-out infinite;
+}
+
+.ice-defs {
+  position:absolute;
+  width:0;
+  height:0;
+  overflow:hidden;
+}
+
+.ice-frost {
+  position:absolute;
+  inset:-3%;
+  z-index:3;
+  pointer-events:none;
+  border-radius:50%;
+  filter:url(#cs-frost);
+  background:radial-gradient(closest-side,transparent 84%,#eaf8ff40 87%,#f4fcffbf 89.3%,#fff 90.4%,#dbf3ffa6 91.6%,#c4ebff40 93.5%,transparent 95.5%);
+}
+
+.ice-frost:after {
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  opacity:.7;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 3 -1.9'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0/160px 160px;
+  -webkit-mask: radial-gradient(closest-side,transparent 74%,#000 80% 88%,transparent 92%);
+  mask:radial-gradient(closest-side,transparent 74%,#000 80% 88%,transparent 92%);
+}
+
+.ice-sparks {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+
+.ice-spark {
+  position:absolute;
+  left:var(--x);
+  top:var(--y);
+  width:var(--s,10px);
+  aspect-ratio:1;
+  z-index:4;
+  background:#fff;
+  clip-path:polygon(50% 0,56% 44%,100% 50%,56% 56%,50% 100%,44% 56%,0 50%,44% 44%);
+  filter:drop-shadow(0 0 4px #f0faff);
+  opacity:0;
+  animation:iceSpark 4.8s ease-in-out var(--d,0s) infinite;
+}
+
+.ice-mist {
+  position:absolute;
+  left:6%;
+  right:6%;
+  bottom:-6%;
+  height:24%;
+  z-index:5;
+  pointer-events:none;
+  background:radial-gradient(ellipse 40% 46% at 32% 58%,#ffffff2e,transparent 70%),radial-gradient(ellipse 36% 40% at 68% 50%,#eaf7ff26,transparent 70%),radial-gradient(ellipse 30% 30% at 50% 78%,#ffffff24,transparent 70%);
+  filter:blur(14px);
+  animation:iceMist 16s ease-in-out infinite alternate;
+}
+
+@keyframes snowFall {
+  to { background-position:40px 240px; }
+}
+
+@keyframes snowFallFar {
+  to { background-position:-60px 380px; }
+}
+
+@keyframes iceBreath {
+  50% { opacity:.62; transform:scale(1.04); }
+}
+
+@keyframes iceSpark {
+  0%,100% { opacity:0; transform:scale(.3); }
+  50% { opacity:.95; transform:scale(1) rotate(45deg); }
+}
+
+@keyframes iceMist {
+  from { transform:translateX(-5%); }
+  to { transform:translateX(5%); }
+}
+
+.event-inner .hero-logo {
+  width:clamp(220px,27vw,400px);
+}
+
+@media (max-width:720px) {
+  .hero-logo {
+    width:min(76vw,360px);
+  }
+
+  .event-inner .hero-logo {
+    width:min(70vw,300px);
+    align-self:center;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .hero-snow,
+  .hero-snow:after,
+  .hero-logo:before,
+  .ice-mist {
+    animation:none;
+  }
+
+  .ice-spark {
+    animation:none;
+    opacity:.8;
+  }
+}

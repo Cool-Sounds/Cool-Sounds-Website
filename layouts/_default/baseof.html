@@ -1,0 +1,21 @@
+{{- $settings := hugo.Data.settings -}}
+{{- $current := site.GetPage (printf "/years/%v" $settings.featured_year) -}}
+<!doctype html>
+{{- $palette := $settings.palette | default "lyons" -}}
+<html lang="de" data-palette="{{ $palette }}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="{{ index (dict "lyons" "#1c4286" "indigo" "#051230" "tyrian" "#12354e") $palette | default "#1c4286" }}"><meta name="description" content="CoolSounds Festival – Ein Dorf. Alle Sounds. Weisenheim am Berg.">
+<title>{{ if .IsHome }}CoolSounds · Good music, no rules{{ else }}{{ .Title }} · CoolSounds{{ end }}</title>
+<link rel="icon" type="image/svg+xml" href="{{ "images/brand/coolsounds-snowflake.svg" | relURL }}"><link rel="apple-touch-icon" href="{{ "images/brand/apple-touch-icon.png" | relURL }}">
+<meta property="og:image" content="{{ "images/brand/coolsounds-logo-1200.png" | absURL }}"><meta property="og:image:alt" content="Coolsounds Festival Logo">
+{{ partial "styles.html" . }}
+</head><body>
+<header class="header"><a class="brand" href="{{ "/" | relURL }}" aria-label="CoolSounds Startseite">{{ partial "logo.html" . }}</a>
+<nav class="nav" id="site-nav" aria-label="Hauptnavigation"><a href="{{ "event/" | relURL }}">FESTIVAL {{ $settings.featured_year }}</a><a href="{{ "event/#timetable" | relURL }}">TIMETABLE</a><a href="{{ "news/" | relURL }}">NEWS</a><a href="{{ "archiv/" | relURL }}">ARCHIV</a><a href="{{ "ueber-uns/" | relURL }}">ÜBER UNS</a></nav>
+<a class="nav-cta" href="{{ "event/" | relURL }}">{{ with $current }}{{ .Params.date_label }}{{ end }} <span>↗</span></a><button class="nav-toggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="site-nav">☰</button></header>
+{{ block "main" . }}{{ end }}
+{{ partial "sponsors.html" . }}
+<footer class="footer"><div class="footer-main"><div class="footer-logo">{{ partial "logo.html" . }}</div><div class="footer-text">Musik ist überall.<br>Man muss nur hingehen.<small>WEISENHEIM AM BERG / PFALZ</small></div><div class="footer-menu"><a href="{{ "event/" | relURL }}">FESTIVAL ↗</a><a href="{{ "bands/" | relURL }}">BANDS ↗</a><a href="{{ "news/" | relURL }}">NEWS ↗</a><a href="{{ "archiv/" | relURL }}">ARCHIV ↗</a><a href="{{ "ueber-uns/" | relURL }}">ÜBER UNS ↗</a><a href="{{ "impressum/" | relURL }}">IMPRESSUM ↗</a></div></div><div class="footer-bottom"><span>LET THE MUSIC GROW.</span><span>COOLSOUNDS KULTURVEREIN E.V. · WEISENHEIM AM BERG</span><span>© {{ now.Year }}</span></div></footer>
+<script id="catalog-data" type="application/json">{{ partial "catalog.json" . | safeJS }}</script>
+{{ partial "scripts.html" . }}
+</body></html>

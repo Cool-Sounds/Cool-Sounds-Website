@@ -1,0 +1,2 @@
+{{- /* Contact block for the Impressum. Input: map with name, strasse, ort, telefon, email. */ -}}
+{{- with . -}}<address class="legal-contact">{{ with .name }}<strong>{{ . }}</strong>{{ end }}{{ with .strasse }}<span>{{ . }}</span>{{ end }}{{ with .ort }}<span>{{ . }}</span>{{ end }}{{ with .telefon }}<a href="tel:{{ . | replaceRE `[^0-9+]` `` | replaceRE `^0` `+49` }}">Tel. {{ . }}</a>{{ end }}{{ with .email }}<a href="mailto:{{ . }}">{{ . }}</a>{{ end }}</address>{{- end -}}

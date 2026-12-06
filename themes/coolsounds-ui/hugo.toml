@@ -1,0 +1,3 @@
+# Reusable, self-contained Hugo module for CoolSounds visual components.
+# This local theme module does not require a remote repository or npm install.
+name = 'coolsounds-ui'

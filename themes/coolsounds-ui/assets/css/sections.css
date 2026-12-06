@@ -1,0 +1,116 @@
+/* Shared section chrome: panel padding, section headings, kicker rows, page-hero chrome. */
+
+.hero:before,
+.inner-hero:before {
+  content:'';
+  position:absolute;
+  inset:0;
+  opacity:.13;
+  pointer-events:none;
+  background-image:radial-gradient(#fff 1px,transparent 1px);
+  background-size:11px 11px;
+  mask-image:linear-gradient(120deg,transparent 30%,var(--ink) 100%);
+}
+
+.hero-eyebrow,
+.hero-end,
+.inner-top,
+.inner-bottom {
+  position:relative;
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  font-size:10px;
+  letter-spacing:.11em;
+  font-weight:800;
+}
+
+.panel-section {
+  padding:88px 4.1% 96px;
+}
+
+.section-heading {
+  display:grid;
+  grid-template-columns:1.2fr .45fr;
+  align-items:end;
+  gap:50px;
+  margin-bottom:42px;
+}
+
+.section-heading h2,
+.event-info-grid h2,
+.directory-tools h2,
+.band-story h2 {
+  font:900 clamp(68px,9.5vw,144px)/.78 var(--display);
+  letter-spacing:.01em;
+  margin:22px 0 0;
+}
+
+.section-heading h2 em,
+.directory-tools h2 em,
+.event-info-grid h2 em,
+.band-story h2 em {
+  font-style:normal;
+  color:var(--main);
+}
+
+.section-side {
+  padding-bottom:6px;
+  max-width:340px;
+  justify-self:end;
+}
+
+.section-side p {
+  font-size:13px;
+  line-height:1.7;
+  color:color-mix(in srgb,var(--ink) 79%,transparent);
+  margin-bottom:29px;
+}
+
+.under-link {
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.03em;
+  border-bottom:2px solid currentColor;
+  padding-bottom:9px;
+}
+
+.section-action {
+  display:flex;
+  justify-content:center;
+  margin-top:33px;
+}
+
+@media (max-width:1050px) {
+  .section-heading {
+    grid-template-columns:1fr .5fr;
+  }
+}
+
+@media (max-width:720px) {
+  .panel-section {
+    padding:60px 5% 70px;
+  }
+
+  .section-heading {
+    display:block;
+    margin-bottom:30px;
+  }
+
+  .section-heading h2,
+  .directory-tools h2 {
+    font-size:clamp(65px,17vw,125px);
+    margin-top:18px;
+  }
+
+  .section-side {
+    justify-self:auto;
+    max-width:470px;
+    margin-top:26px;
+  }
+
+  .section-side p {
+    font-size:12px;
+    margin-bottom:14px;
+  }
+}

@@ -1,0 +1,102 @@
+/* Design tokens.
+
+   Components use ROLE tokens only (--main, --bright, --mid, --ink, …), never
+   colour names, so the whole site can switch palettes. The palette is chosen in
+   data/settings.yaml (`palette`) and set as <html data-palette="…">.
+
+   Rule for all palettes: backgrounds use only the palette colours (or light
+   versions of them); black/white – or Deep Indigo in the indigo palette – are text. */
+
+/* ---- Palette "lyons": Sanzo Wada #247 (Apricot Yellow, Benzol Green, Deep Lyons Blue) */
+:root {
+  --main: #1c4286;            /* Deep Lyons Blue: dark sections, buttons */
+  --bright: #ffdd00;          /* Apricot Yellow */
+  --mid: #00978d;             /* Benzol Green */
+  --ink: #111314;             /* text on light grounds (Wada Black) */
+  --white: #fff;              /* text on dark grounds */
+
+  --main-light: color-mix(in srgb, var(--main) 14%, #fff);     /* panels, timetable lanes */
+  --bright-light: color-mix(in srgb, var(--bright) 32%, #fff); /* cards, controls, inputs */
+  --mid-light: color-mix(in srgb, var(--mid) 20%, #fff);
+  --bright-tint: color-mix(in srgb, var(--bright) 45%, #fff);
+  --line: color-mix(in srgb, var(--ink) 15%, transparent);
+
+  --mid-ink: var(--ink);           /* text on mid grounds */
+  --mid-accent: var(--white);      /* large headline accent on mid grounds */
+  --main-accent-2: var(--bright);  /* stars etc. on main grounds */
+  --bright-accent: var(--main);    /* headline accent on bright grounds */
+
+  --header-bg: var(--bright);  --header-fg: var(--ink);  --header-hover: var(--main);
+  --header-line: color-mix(in srgb, var(--ink) 16%, transparent);
+  --cta-bg: var(--main);       --cta-fg: var(--white);
+  --footer-bg: var(--main);    --footer-fg: var(--white);
+
+  /* Default stage colours (a stage colour set in the CMS wins) */
+  --stage-1: #ffdd00; --stage-2: #00978d; --stage-3: #1c4286; --stage-4: #111314; --stage-5: #8da1c3;
+
+  /* Placeholder tones for cards without a photo (overridden per colour set) */
+  --tone-0-bg: var(--bright); --tone-0-fg: var(--ink);
+  --tone-1-bg: var(--mid);    --tone-1-fg: var(--mid-ink);
+  --tone-2-bg: var(--main);   --tone-2-fg: var(--white);
+
+  /* Type */
+  --display: 'Saira Extra Condensed','Liberation Sans Narrow','DejaVu Sans Condensed',sans-serif;
+  --body: 'Saira',Arial,sans-serif;
+  --accent: 'Russo One','Saira',Arial,sans-serif;
+}
+
+/* ---- Palette "indigo": Sanzo Wada plates 139, 155 and 211,
+   connected by Deep Indigo (#051230), which they all share. */
+:root[data-palette="indigo"] {
+  --main: #051230;            /* Deep Indigo (139, 155, 211): the connecting colour */
+  --bright: #f68c50;          /* Apricot Orange (211) */
+  --mid: #00978d;             /* Benzol Green (155) */
+  --ink: #051230;             /* Deep Indigo is also the text colour */
+  --white: #fff;
+
+  --main-light: #97acc8;      /* Salvia Blue (139) */
+  --bright-light: #b6bfc1;    /* Neutral Gray (139) */
+  --mid-light: color-mix(in srgb, var(--mid) 20%, #b6bfc1);
+  --bright-tint: color-mix(in srgb, var(--bright) 40%, #b6bfc1);
+
+  --main-accent-2: #eb5324;   /* Jasper Red (155) */
+  --bright-accent: var(--ink); /* only Deep Indigo is readable on Apricot Orange (7.7:1) */
+
+  --header-bg: var(--main);    --header-fg: var(--white);  --header-hover: var(--bright);
+  --header-line: color-mix(in srgb, var(--white) 18%, transparent);
+  --cta-bg: var(--bright);     --cta-fg: var(--ink);
+
+  /* Jasper Red (155), Benzol Green (155), Apricot Orange (211), Olive Yellow (211), Deep Indigo */
+  --stage-1: #eb5324; --stage-2: #00978d; --stage-3: #f68c50; --stage-4: #a6a159; --stage-5: #051230;
+}
+
+/* ---- Palette "tyrian": Sanzo Wada plates 119, 67 and 2,
+   connected by Dark Tyrian Blue (#12354e), which they all share. */
+:root[data-palette="tyrian"] {
+  --main: #12354e;            /* Dark Tyrian Blue (119, 67, 2): the connecting colour */
+  --bright: #f99d1b;          /* Yellow Orange (2) */
+  --mid: #5a82b3;             /* Olympic Blue (67) */
+  --ink: #12354e;             /* Dark Tyrian Blue is also the text colour */
+  --white: #fff;
+
+  /* Tyrian text only reaches 3.2:1 on Olympic Blue: black text there (4.7:1),
+     white for large headings (4.0:1; Light Glaucous Blue would only reach 2.2:1) */
+  --mid-ink: #111314;
+  --mid-accent: var(--white);
+
+  --main-light: color-mix(in srgb, #a5c8d1 40%, #fff);  /* light Glaucous Blue: panels, lanes */
+  --bright-light: #a5c8d1;    /* Light Glaucous Blue (119): cards, controls (Tyrian text 7.2:1) */
+  --mid-light: color-mix(in srgb, var(--mid) 30%, #fff);
+  --bright-tint: color-mix(in srgb, var(--bright) 45%, #fff);
+
+  --main-accent-2: #a5c8d1;   /* Light Glaucous Blue: stars on Tyrian (7.2:1) */
+  --bright-accent: var(--ink); /* only Tyrian is readable on Yellow Orange (6.0:1) */
+
+  --header-bg: var(--main);    --header-fg: var(--white);  --header-hover: var(--bright);
+  --header-line: color-mix(in srgb, var(--white) 18%, transparent);
+  --cta-bg: var(--bright);     --cta-fg: var(--ink);
+
+  /* Yellow Orange, Olympic Blue, Dark Tyrian Blue, Light Glaucous Blue, light Yellow Orange */
+  --stage-1: #f99d1b; --stage-2: #5a82b3; --stage-3: #12354e;
+  --stage-4: #a5c8d1; --stage-5: color-mix(in srgb, #f99d1b 45%, #fff);
+}

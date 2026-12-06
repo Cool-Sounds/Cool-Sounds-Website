@@ -1,0 +1,36 @@
+/**
+ * CoolSounds front end. Bundled by Hugo (js.Build) into one script.
+ *
+ *   lib/        pure helpers (no DOM except dom.js), unit-tested in scripts/
+ *   ui/         reusable widgets: navigation, cards, genre filter
+ *   pages/      page-specific setup, chosen by <main data-page="…">
+ *   timetable/  stage timetable with live status (event, year and archive pages)
+ */
+import { qs } from './lib/dom.js';
+import { readCatalog } from './lib/catalog.js';
+import { setupNav } from './ui/nav.js';
+import { createCards } from './ui/cards.js';
+import { setupHome } from './pages/home.js';
+import { setupDirectory } from './pages/directory.js';
+import { setupEventLineup, setupYearLineup } from './pages/lineup.js';
+import { setupBand } from './pages/band.js';
+import { setupTimetable } from './timetable/timetable.js';
+
+const PAGES = {
+  home: setupHome,
+  archive: setupDirectory,
+  bands: setupDirectory,
+  event: setupEventLineup,
+  year: setupYearLineup,
+  band: setupBand,
+};
+
+setupNav();
+
+const catalog = readCatalog(qs('#catalog-data'));
+if (catalog) {
+  const page = qs('main')?.dataset.page || 'home';
+  const context = { catalog, cards: createCards(catalog), page };
+  PAGES[page]?.(context);
+  setupTimetable(context);
+}

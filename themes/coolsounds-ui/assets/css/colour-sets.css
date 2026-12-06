@@ -1,0 +1,138 @@
+/* Per-section colour sets: add `wada wada-<name>` to a section.
+   Each set is one Sanzo Wada combination (number in the comment). */
+
+/* Three section sets by role; the palette (tokens.css) decides the actual colours.
+   Each set also defines its buttons, year tiles and card placeholder tones, always
+   in colours different from its own ground. */
+
+/* main: dark ground (Deep Lyons Blue / Deep Indigo), white text */
+.wada-main {
+  --wd-bg: var(--main);
+  --wd-fg: var(--white);
+  --wd-accent: var(--bright);
+  --wd-accent-2: var(--main-accent-2);
+  --wd-muted: color-mix(in srgb, var(--white) 85%, transparent);
+  --wd-line: color-mix(in srgb, var(--white) 30%, transparent);
+  --wd-button-bg: var(--bright); --wd-button-fg: var(--ink);
+  --tile-bg: var(--mid);  --tile-fg: var(--mid-ink);
+  --tile-current-bg: var(--bright); --tile-current-fg: var(--ink);
+  --tone-0-bg: var(--bright); --tone-0-fg: var(--ink);
+  --tone-1-bg: var(--mid);    --tone-1-fg: var(--mid-ink);
+  --tone-2-bg: var(--bright); --tone-2-fg: var(--ink);
+}
+
+/* bright: Apricot Yellow / Apricot Orange ground, dark text */
+.wada-bright {
+  --wd-bg: var(--bright);
+  --wd-fg: var(--ink);
+  --wd-accent: var(--bright-accent);
+  --wd-accent-2: var(--bright-accent);
+  --wd-muted: color-mix(in srgb, var(--ink) 82%, transparent);
+  --wd-line: color-mix(in srgb, var(--ink) 25%, transparent);
+  --wd-button-bg: var(--main); --wd-button-fg: var(--white);
+  --tile-bg: var(--main);  --tile-fg: var(--white);
+  --tile-current-bg: var(--mid); --tile-current-fg: var(--ink);
+  --tone-0-bg: var(--mid);  --tone-0-fg: var(--mid-ink);
+  --tone-1-bg: var(--main); --tone-1-fg: var(--white);
+  --tone-2-bg: var(--mid);  --tone-2-fg: var(--mid-ink);
+}
+
+/* mid: Benzol Green / Olympic Blue ground, text and heading accent per palette
+   (--mid-ink, --mid-accent in tokens.css) */
+.wada-mid {
+  --wd-bg: var(--mid);
+  --wd-fg: var(--mid-ink);
+  --wd-accent: var(--mid-accent);
+  --wd-accent-2: var(--mid-ink);
+  --wd-muted: var(--mid-ink);
+  --wd-line: color-mix(in srgb, var(--mid-ink) 30%, transparent);
+  --wd-button-bg: var(--main); --wd-button-fg: var(--white);
+  --tile-bg: var(--main);  --tile-fg: var(--white);
+  --tile-current-bg: var(--bright); --tile-current-fg: var(--ink);
+  --tone-0-bg: var(--bright); --tone-0-fg: var(--ink);
+  --tone-1-bg: var(--main);   --tone-1-fg: var(--white);
+  --tone-2-bg: var(--bright); --tone-2-fg: var(--ink);
+}
+
+.wada {
+  background:var(--wd-bg);
+  color:var(--wd-fg);
+}
+
+.wada h1 i,
+.wada h2 em,
+.wada h2 i,
+.wada h3 em,
+.wada .section-heading h2 em {
+  color:var(--wd-accent);
+}
+
+.wada h1 b,
+.wada h2 span,
+.wada .band-profile-title h1 i,
+.wada .news-profile-head h1 i,
+.wada .verein-join h3 i {
+  color:var(--wd-accent-2);
+}
+
+.wada .section-side p,
+.wada .about-note {
+  color:var(--wd-muted);
+}
+
+.wada .inner-hero-text {
+  color:var(--wd-fg);
+}
+
+.wada .inner-bottom,
+.wada .info-row,
+.wada .about-cta,
+.wada .legal-grid,
+.wada .hero-end {
+  border-color:var(--wd-line);
+}
+
+.wada .button-acid,
+.wada .button-dark {
+  background:var(--wd-button-bg);
+  color:var(--wd-button-fg);
+}
+
+.wada .button-plain {
+  color:var(--wd-fg);
+  border-color:var(--wd-line);
+}
+
+.wada .statement-circle {
+  color:var(--wd-accent-2);
+  opacity:.45;
+}
+
+.wada .helfer-roles li {
+  border-color:var(--wd-fg);
+}
+
+.wada .info-card {
+  border-color:var(--wd-line);
+  background:#ffffff0d;
+}
+
+.wada .info-card h3 {
+  color:var(--wd-accent);
+}
+
+.wada.about-bands .about-cta small {
+  color:var(--wd-accent);
+}
+
+.marquee.wada .marquee-run b {
+  color:var(--wd-accent);
+}
+
+.wada .verein-join h3 em {
+  color:var(--bright);
+}
+
+.wada .verein-join h3 i {
+  color:var(--mid);
+}

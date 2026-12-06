@@ -1,0 +1,15 @@
+{{- /* One person card (Orgas, Techniker).
+  Input: dict "page" (for markdown) "p" (entry: name, role, photo, text,
+  optional stage, link, link_label). */ -}}
+{{- $p := .p -}}
+<article class="team-card">
+  <div class="team-card-media">{{ with $p.photo }}{{ $im := partialCached "responsive-image.html" . . }}
+    <picture>{{ with $im.avif }}<source type="image/avif" srcset="{{ . }}">{{ end }}<img src="{{ $im.src }}"{{ with $im.width }} width="{{ . }}" height="{{ $im.height }}"{{ end }} alt="{{ $p.name }}" loading="lazy" decoding="async"></picture>
+    {{- else }}<div class="team-card-empty" aria-hidden="true">{{ substr $p.name 0 1 | upper }}<span>✳</span></div>{{ end }}</div>
+  <div class="team-card-body">
+    <h3>{{ $p.name }}</h3>{{ with $p.role }}<span class="kicker">{{ upper . }}</span>{{ end }}
+    {{- with $p.text }}<div class="team-card-text">{{ $.page.RenderString (dict "display" "block") . }}</div>{{ end }}
+    {{- if or $p.stage $p.link }}<div class="team-card-foot">{{ with $p.stage }}<span class="team-card-stage">BÜHNE · {{ upper . }}</span>{{ end }}
+      {{- with $p.link }}<a class="team-card-link" href="{{ . }}" target="_blank" rel="noopener">{{ upper ($p.link_label | default "Mehr erfahren") }} ↗</a>{{ end }}</div>{{ end }}
+  </div>
+</article>

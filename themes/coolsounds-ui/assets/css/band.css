@@ -1,0 +1,170 @@
+/* Band profile page. */
+
+.band-profile {
+  background:var(--main);
+  color:#fff;
+  padding:30px 4.1% 65px;
+}
+
+.band-crumb {
+  display:flex;
+  justify-content:space-between;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.1em;
+  margin-bottom:40px;
+}
+
+.band-crumb>a {
+  text-decoration:underline;
+  text-underline-offset:5px;
+}
+
+.band-profile-grid {
+  display:grid;
+  grid-template-columns:minmax(280px,.85fr) 1.15fr;
+  gap:50px;
+  align-items:center;
+}
+
+.band-profile-media {
+  aspect-ratio:1;
+  max-height:530px;
+  background:var(--mid);
+  overflow:hidden;
+}
+
+.band-profile-media img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.band-profile-empty {
+  width:100%;
+  height:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  font:900 clamp(70px,10vw,155px)/.73 var(--display);
+  color:var(--mid-ink);
+  position:relative;
+}
+
+.band-profile-empty span {
+  position:absolute;
+  right:10%;
+  top:10%;
+  font-size:70px;
+  color:var(--bright);
+}
+
+.band-profile-title {
+  container-type:inline-size;
+}
+
+.band-profile-title h1 {
+  font:900 min(clamp(90px,13vw,196px),calc(165cqw / var(--len,6)))/.74 var(--display);
+  text-transform:uppercase;
+  overflow-wrap:anywhere;
+  margin:25px 0;
+}
+
+.band-profile-title h1 i {
+  color:var(--bright);
+  font-size:.4em;
+  vertical-align:top;
+  font-style:normal;
+}
+
+.band-profile-title p {
+  font-size:15px;
+  line-height:1.7;
+  max-width:490px;
+}
+
+.band-story {
+  display:grid;
+  grid-template-columns:1.3fr .7fr;
+  gap:13%;
+}
+
+.band-story h2 {
+  font-size:clamp(66px,8.7vw,125px);
+  margin:25px 0;
+}
+
+.band-body {
+  font-size:14px;
+  line-height:1.9;
+  max-width:720px;
+}
+
+.band-links {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:35px;
+}
+
+.band-links a {
+  background:var(--bright);
+  padding:11px 14px;
+  font-size:11px;
+  font-weight:900;
+}
+
+.band-years {
+  display:flex;
+  flex-direction:column;
+  margin-top:30px;
+}
+
+.band-years a {
+  border-top:1px solid var(--line);
+  padding:17px 5px;
+  font-weight:900;
+  display:flex;
+  justify-content:space-between;
+}
+
+.band-years a:hover {
+  color:var(--wd-accent, var(--main));
+}
+
+.band-profile-media {
+  position:relative;
+}
+
+.band-profile-media img {
+  position:relative;
+  object-fit:contain;
+}
+
+@media (max-width:720px) {
+  .band-profile {
+    padding:20px 5% 40px;
+  }
+
+  .band-profile-grid {
+    grid-template-columns:1fr;
+    gap:45px;
+  }
+
+  .band-profile-media {
+    max-width:540px;
+  }
+
+  .band-profile-title h1 {
+    font-size:min(clamp(85px,16vw,160px),calc(165cqw / var(--len,6)));
+  }
+
+  .band-story {
+    display:block;
+  }
+
+  .band-story>div:nth-child(2) {
+    margin-top:70px;
+  }
+}

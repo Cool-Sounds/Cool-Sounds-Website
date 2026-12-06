@@ -1,0 +1,7 @@
+{{- /*
+  Script bundle: assets/js/main.js and its imports, bundled by Hugo's js.Build
+  (esbuild) into one IIFE, minified and fingerprinted with SRI.
+*/ -}}
+{{- $opts := dict "targetPath" "js/site.js" "minify" true "target" "es2020" "format" "iife" -}}
+{{- $js := resources.Get "js/main.js" | js.Build $opts | fingerprint "sha256" -}}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous" defer></script>

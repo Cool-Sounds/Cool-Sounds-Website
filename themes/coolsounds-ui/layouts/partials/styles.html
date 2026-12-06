@@ -1,0 +1,18 @@
+{{- /*
+  Stylesheet bundle. The files in assets/css/ are concatenated in this order
+  (order matters for the cascade), minified and fingerprinted with SRI.
+  Add a new component file here, before colour-sets.css.
+*/ -}}
+{{- $files := slice
+  "fonts" "tokens" "base"
+  "header" "footer" "sections"
+  "home" "inner-pages" "cards" "band"
+  "genres" "timetable"
+  "logo" "ice-hero"
+  "news" "about" "legal" "sponsors"
+  "colour-sets"
+-}}
+{{- $parts := slice -}}
+{{- range $files }}{{ $parts = $parts | append (resources.Get (printf "css/%s.css" .)) }}{{ end -}}
+{{- $css := $parts | resources.Concat "css/site.css" | minify | fingerprint "sha256" -}}
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">

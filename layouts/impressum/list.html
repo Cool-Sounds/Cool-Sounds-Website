@@ -1,0 +1,6 @@
+{{ define "main" }}
+<main data-page="impressum"><section class="panel-section legal-page wada wada-bright"><div class="section-heading"><div><span class="kicker">RECHTLICHES</span><h2>IMPRESSUM<em>.</em></h2></div></div>
+<div class="legal-grid"><div><span class="kicker">VERANTWORTLICH</span><p class="legal-lead">{{ .Params.verantwortlich }}{{ with .Params.vorsitz }}<br>Vorsitz {{ . }}{{ end }}</p></div>
+<div><span class="kicker">KONTAKT</span>{{ partial "impressum-contact.html" .Params.kontakt }}</div>
+{{ with .Params.webseite }}<div><span class="kicker">WEBSEITE ERSTELLT</span>{{ partial "impressum-contact.html" . }}</div>{{ end }}</div>
+<div class="band-body legal-body">{{ .Content }}</div></section></main>{{ end }}

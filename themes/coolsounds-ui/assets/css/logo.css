@@ -1,0 +1,199 @@
+/* CoolSounds logo (partials/logo.html), HTML + CSS only. Drawn on a 640-unit grid;
+   --p is one unit, so the logo scales with .cs-wrap's width (set by .brand / .footer-logo). */
+
+.cs-wrap {
+  display:block;
+  width:100%;
+  container-type:inline-size;
+}
+
+.cs {
+  --p: calc(100cqw/640);
+  display:block;
+  position:relative;
+  aspect-ratio:1;
+  overflow:hidden;
+}
+
+.cs * {
+  position:absolute;
+  display:block;
+  box-sizing:border-box;
+  margin:0;
+}
+
+.cs-ring {
+  left:calc(14*var(--p));
+  top:calc(14*var(--p));
+  width:calc(612*var(--p));
+  height:calc(612*var(--p));
+  border-radius:50%;
+  background:#050708;
+}
+
+.cs-disc {
+  left:calc(62.5*var(--p));
+  top:calc(62.5*var(--p));
+  width:calc(515*var(--p));
+  height:calc(515*var(--p));
+  border-radius:50%;
+  border:calc(3*var(--p)) solid #0b0f12;
+  background:radial-gradient(circle calc(281.6*var(--p)) at 50% 45%,#fff 0,#f4f7f9 calc(225*var(--p)),#dfe6ea calc(281.6*var(--p)));
+}
+
+.cs-flake {
+  left:calc(320*var(--p));
+  top:calc(190*var(--p));
+  width:0;
+  height:0;
+  transform:scale(1.18,1);
+}
+
+.cs-layer {
+  left:0;
+  top:0;
+}
+
+.cs .arm {
+  left:0;
+  top:0;
+  transform:rotate(calc(var(--i)*60deg));
+}
+
+.cs .arm b {
+  width:calc(var(--w)*var(--p));
+  height:calc((var(--l) + var(--w))*var(--p));
+  left:calc((var(--x) - var(--w)/2)*var(--p));
+  top:calc((var(--y) - var(--l) - var(--w)/2)*var(--p));
+  transform-origin:50% calc(100% - var(--w)/2*var(--p));
+  transform:rotate(var(--a));
+  background:var(--c);
+}
+
+.cs-out {
+  --w: 15.5;
+  --c: #000;
+}
+
+.cs-in {
+  --w: 12;
+  --c: #fff;
+}
+
+.cs-line {
+  --w: 4;
+  --c: #000;
+}
+
+.cs-core {
+  left:calc(-40*var(--p));
+  top:calc(-40*var(--p));
+  width:calc(80*var(--p));
+  height:calc(80*var(--p));
+}
+
+.cs-out .cs-core {
+  background:#000;
+  clip-path:polygon(calc(50% + 17.97*var(--p)) calc(50% + -31.13*var(--p)),calc(50% + 35.95*var(--p)) calc(50% + -0*var(--p)),calc(50% + 17.97*var(--p)) calc(50% + 31.13*var(--p)),calc(50% + -17.98*var(--p)) calc(50% + 31.13*var(--p)),calc(50% + -35.95*var(--p)) calc(50% + 0*var(--p)),calc(50% + -17.98*var(--p)) calc(50% + -31.13*var(--p)));
+}
+
+.cs-in .cs-core {
+  background:#fff;
+  clip-path:polygon(calc(50% + 16.96*var(--p)) calc(50% + -29.38*var(--p)),calc(50% + 33.93*var(--p)) calc(50% + -0*var(--p)),calc(50% + 16.96*var(--p)) calc(50% + 29.38*var(--p)),calc(50% + -16.97*var(--p)) calc(50% + 29.38*var(--p)),calc(50% + -33.93*var(--p)) calc(50% + 0*var(--p)),calc(50% + -16.97*var(--p)) calc(50% + -29.38*var(--p)));
+}
+
+.cs .dia,
+.cs .cap {
+  left:calc(-100*var(--p));
+  top:calc(-100*var(--p));
+  width:calc(200*var(--p));
+  height:calc(200*var(--p));
+}
+
+.cs .dia {
+  transform:rotate(calc(30deg + var(--i)*60deg)) translateY(calc(-18.5*var(--p)));
+  background:#000;
+  clip-path:polygon(calc(50% + 0*var(--p)) calc(50% + -8.94*var(--p)),calc(50% + 5.96*var(--p)) calc(50% + 0*var(--p)),calc(50% + 0*var(--p)) calc(50% + 8.94*var(--p)),calc(50% + -5.96*var(--p)) calc(50% + 0*var(--p)));
+}
+
+.cs .dia::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:#fff;
+  clip-path:polygon(calc(50% + 0*var(--p)) calc(50% + -6.06*var(--p)),calc(50% + 4.04*var(--p)) calc(50% + 0*var(--p)),calc(50% + 0*var(--p)) calc(50% + 6.06*var(--p)),calc(50% + -4.04*var(--p)) calc(50% + 0*var(--p)));
+}
+
+.cs .cap {
+  transform:rotate(calc(var(--i)*60deg));
+  background:#000;
+  clip-path:polygon(calc(50% + -6.5*var(--p)) calc(50% + -88*var(--p)),calc(50% + 6.5*var(--p)) calc(50% + -88*var(--p)),calc(50% + 10.5*var(--p)) calc(50% + -81*var(--p)),calc(50% + 6.5*var(--p)) calc(50% + -73*var(--p)),calc(50% + -6.5*var(--p)) calc(50% + -73*var(--p)),calc(50% + -10.5*var(--p)) calc(50% + -81*var(--p)));
+}
+
+.cs-band {
+  left:calc(20*var(--p));
+  top:calc(283*var(--p));
+  width:calc(600*var(--p));
+  height:calc(78*var(--p));
+  background:#000;
+}
+
+.cs-t {
+  left:0;
+  right:0;
+  text-align:center;
+  line-height:1;
+  white-space:nowrap;
+}
+
+.cs-cool,
+.cs-wab {
+  font-family:"Saira Extra Condensed",sans-serif;
+  font-weight:700;
+  color:#03141c;
+}
+
+.cs-cool {
+  top:calc(280*var(--p));
+  font-size:calc(81.4*var(--p));
+  letter-spacing:calc(26.4*var(--p));
+  text-indent:calc(26.4*var(--p));
+  -webkit-text-stroke: calc(1.2*var(--p)) #b9f1ff;
+  text-shadow:0 0 calc(2.5*var(--p)) #6fe0ff,0 0 calc(6*var(--p)) #14b8ff,0 0 calc(12*var(--p)) #14b8ff;
+}
+
+.cs-refl {
+  left:0;
+  right:0;
+  top:calc(352*var(--p));
+  height:calc(34*var(--p));
+  overflow:hidden;
+  opacity:.55;
+  -webkit-mask-image: linear-gradient(#000e,transparent);
+  mask-image:linear-gradient(#000e,transparent);
+}
+
+.cs-refl .cs-cool {
+  top:calc(-72*var(--p));
+  transform-origin:50% calc(76*var(--p));
+  transform:scaleY(-1);
+  color:#1ec4ff;
+  -webkit-text-stroke: 0;
+  text-shadow:none;
+  filter:blur(calc(5*var(--p)));
+}
+
+.cs-fest {
+  top:calc(433.35*var(--p));
+  font:calc(45.71*var(--p)) "Russo One",sans-serif;
+  line-height:1;
+  color:#22b8f0;
+}
+
+.cs-wab {
+  top:calc(583.42*var(--p));
+  font-size:calc(34.88*var(--p));
+  letter-spacing:calc(1*var(--p));
+  -webkit-text-stroke: calc(1*var(--p)) #9fe9ff;
+  text-shadow:0 0 calc(5*var(--p)) #14b8ff,0 0 calc(10*var(--p)) #14b8ff;
+}

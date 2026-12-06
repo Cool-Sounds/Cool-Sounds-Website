@@ -1,0 +1,203 @@
+/* Inner page heroes (event, archive, bands, years, news, about) and event details. */
+
+.inner-hero {
+  padding:25px 4.1% 35px;
+  min-height:520px;
+  background:var(--main);
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+}
+
+.inner-hero-grid {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  margin:50px 0 35px;
+  position:relative;
+}
+
+.inner-hero h1 {
+  font:900 clamp(135px,19vw,290px)/.72 var(--display);
+  letter-spacing:.01em;
+  margin:0;
+}
+
+.inner-hero h1 i {
+  font-style:normal;
+  color:var(--bright);
+}
+
+.inner-hero h1 b {
+  font:900 .34em var(--display);
+  vertical-align:top;
+  color:var(--mid);
+  display:inline-block;
+  transform:rotate(-20deg);
+  margin-left:12px;
+}
+
+.inner-bottom {
+  border-top:1px solid #fff5;
+  padding-top:19px;
+  align-items:center;
+}
+
+.inner-bottom strong {
+  font:900 33px var(--display);
+  display:block;
+}
+
+.inner-bottom small {
+  display:block;
+  font-size:10px;
+  letter-spacing:.1em;
+  margin-bottom:8px;
+}
+
+.inner-hero-text {
+  max-width:300px;
+  font:700 clamp(18px,3vw,36px)/1.15 var(--body);
+  color:#fff;
+}
+
+.inner-hero-text small {
+  display:block;
+  font-size:13px;
+  margin-top:25px;
+}
+
+.archive-inner {
+  background:var(--main);
+}
+
+.archive-inner .inner-hero-grid {
+  min-height:330px;
+}
+
+.event-inner {
+  background:var(--main);
+}
+
+.event-inner .inner-hero-grid {
+  min-height:395px;
+}
+
+.event-info {
+  background:var(--bright);
+}
+
+.event-info-grid {
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:10%;
+  align-items:end;
+  margin-top:20px;
+}
+
+.event-info-grid h2 {
+  font-size:clamp(80px,10vw,155px);
+}
+
+.event-info-grid>div {
+  padding-bottom:5px;
+}
+
+.event-info-grid p {
+  line-height:1.75;
+  font-size:14px;
+  margin-bottom:46px;
+  max-width:460px;
+}
+
+.info-row {
+  padding:19px 0;
+  border-top:1px solid color-mix(in srgb,var(--main) 27%,transparent);
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.info-row span {
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:.08em;
+}
+
+.info-row strong {
+  text-align:right;
+  font-size:13px;
+}
+
+.event-inner .inner-hero-grid {
+  justify-content:flex-start;
+  gap:clamp(36px,6vw,110px);
+}
+
+.archive-edition {
+  padding-bottom:30px;
+}
+
+@media (max-width:720px) {
+  .inner-hero {
+    min-height:430px;
+    padding:22px 5% 30px;
+  }
+
+  .inner-top {
+    font-size:8px;
+  }
+
+  .inner-hero-grid {
+    margin:66px 0;
+  }
+
+  .inner-hero h1 {
+    font-size:clamp(90px,21vw,180px);
+  }
+
+  .inner-hero h1 b {
+    margin-left:0;
+  }
+
+  .inner-hero-text {
+    font-size:18px;
+    max-width:155px;
+  }
+
+  .event-inner {
+    min-height:500px;
+  }
+
+  .event-inner .inner-hero-grid {
+    min-height:300px;
+  }
+
+  .inner-bottom strong {
+    font-size:25px;
+  }
+
+  .inner-bottom .button {
+    font-size:10px;
+  }
+
+  .event-info-grid {
+    display:block;
+  }
+
+  .event-info-grid h2 {
+    font-size:clamp(72px,15vw,120px);
+  }
+
+  .event-info-grid>div {
+    margin-top:37px;
+  }
+
+  .event-inner .inner-hero-grid {
+    flex-direction:column;
+    align-items:flex-start;
+    gap:34px;
+    margin:48px 0 40px;
+  }
+}

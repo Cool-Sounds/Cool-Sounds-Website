@@ -1,0 +1,30 @@
+{{- /*
+  AVIF variant of a site image, at original dimensions (no resize, no crop).
+
+  Input:  path string as used in front matter, e.g. "/images/bands/mary.jpg".
+          The file must be reachable through the assets mount (static/images is
+          mounted to assets/images in hugo.toml).
+  Output: dict
+            src     original file URL, untouched (fallback for non-AVIF browsers)
+            avif    AVIF URL, same pixel size as the original ("" if unprocessed)
+            width   intrinsic width (0 if unprocessed)
+            height  intrinsic height
+          External URLs, missing files and non-raster formats return only `src`.
+
+  Call via partialCached (catalog.json runs on every page):
+    {{ $img := partialCached "responsive-image.html" $path $path }}
+*/ -}}
+{{- $path := . | default "" -}}
+{{- $src := "" -}}{{- with $path -}}{{- $src = . | relURL -}}{{- end -}}
+{{- $out := dict "src" $src "avif" "" "width" 0 "height" 0 -}}
+{{- if and $path (not (strings.HasPrefix $path "http")) -}}
+  {{- with resources.Get ($path | strings.TrimPrefix "/") -}}
+    {{- if in (slice "image/jpeg" "image/png" "image/webp") .MediaType.Type -}}
+      {{- $img := .Filter images.AutoOrient -}}
+      {{- /* q60: ~40% smaller than the source JPGs; q80 saves only ~10%. */ -}}
+      {{- $a := $img.Process "avif q60" -}}
+      {{- $out = dict "src" $src "avif" $a.RelPermalink "width" $img.Width "height" $img.Height -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

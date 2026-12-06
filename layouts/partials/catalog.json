@@ -1,0 +1,16 @@
+{{- $bands := slice -}}
+{{- range where site.RegularPages "Section" "bands" -}}
+  {{- if not (.Params.draft | default false) -}}
+    {{- $im := dict "src" "" "avif" "" -}}{{- with .Params.photo -}}{{- $im = partialCached "responsive-image.html" . . -}}{{- end -}}
+    {{- $b := dict "slug" .File.ContentBaseName "name" .Title "genre" (.Params.genre | default "Live music") "origin" (.Params.origin | default "") "short" (.Params.short | default "") "photo" $im.src "photoAvif" $im.avif "featured" (.Params.featured | default false) "url" .RelPermalink "links" (.Params.links | default dict) -}}
+    {{- $bands = $bands | append $b -}}
+  {{- end -}}
+{{- end -}}
+{{- $years := slice -}}
+{{- range where site.RegularPages "Section" "years" -}}
+  {{- if not (.Params.draft | default false) -}}
+    {{- $y := dict "year" (.Params.year | default 0) "status" (.Params.status | default "documented") "date" (.Params.event_date | default "") "dateLabel" (.Params.date_label | default "") "tagline" (.Params.tagline | default "") "note" (.Params.body_note | default "") "stages" (.Params.stages | default slice) "lineup" (.Params.lineup | default slice) "url" .RelPermalink -}}
+    {{- $years = $years | append $y -}}
+  {{- end -}}
+{{- end -}}
+{{- dict "bands" $bands "years" $years "currentYear" hugo.Data.settings.featured_year "location" hugo.Data.settings.festival_location "liveDemo" (hugo.Data.settings.live_demo | default false) | jsonify -}}

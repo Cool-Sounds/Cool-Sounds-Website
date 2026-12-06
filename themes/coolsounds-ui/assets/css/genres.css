@@ -1,0 +1,239 @@
+/* Genre chips and the multi-select genre filter. */
+
+.genre-tags {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:4px;
+  min-width:0;
+  max-width:100%;
+}
+
+.genre-tag {
+  display:inline-flex;
+  align-items:center;
+  max-width:100%;
+  min-height:18px;
+  padding:3px 7px 2px;
+  border:1px solid color-mix(in srgb,var(--ink) 33%,transparent);
+  background:transparent;
+  color:var(--ink);
+  font:800 9px/1.05 var(--body);
+  letter-spacing:.02em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.genre-tag-more {
+  background:transparent;
+  border-style:dashed;
+}
+
+.artist-genre-tags {
+  margin:0 0 12px;
+}
+
+.timeline-genres {
+  gap:3px;
+  margin-top:4px;
+  flex-wrap:nowrap;
+  width:100%;
+  overflow:hidden;
+}
+
+.timeline-genres .genre-tag {
+  font-size:8px;
+  min-height:16px;
+  padding:2px 5px;
+  background:var(--main-light);
+  border-color:color-mix(in srgb,var(--ink) 34%,transparent);
+  flex-shrink:1;
+}
+
+.timeline-act.is-playing .timeline-genres .genre-tag {
+  background:var(--bright-light);
+  border-color:color-mix(in srgb,var(--bright) 50%,#fff);
+}
+
+.live-genre-tags {
+  gap:3px;
+  max-width:100%;
+}
+
+.live-genre-tags .genre-tag {
+  font-size:8px;
+  min-height:16px;
+  padding:3px 6px;
+  background:var(--bright-light);
+  border-color:color-mix(in srgb,var(--ink) 76%,transparent);
+  color:var(--ink);
+}
+
+.live-upnext .live-genre-tags .genre-tag {
+  background:var(--main-light);
+  border-color:color-mix(in srgb,var(--main) 35%,#fff);
+  color:var(--ink);
+}
+
+.timeline-act.is-compact .timeline-genres {
+  margin-top:2px;
+}
+
+.timeline-act.is-compact .timeline-genres .genre-tag {
+  font-size:8px;
+  min-height:16px;
+}
+
+.genre-filter[hidden],
+.schedule-filter-feedback[hidden] {
+  display:none!important;
+}
+
+.genre-filter {
+  margin:0 0 27px;
+  border:1px solid color-mix(in srgb,var(--ink) 31%,transparent);
+  background:var(--main-light);
+  padding:14px 16px 16px;
+}
+
+.genre-filter-heading {
+  display:flex;
+  align-items:center;
+  gap:12px 22px;
+  flex-wrap:wrap;
+  margin-bottom:12px;
+  color:var(--ink);
+}
+
+.genre-filter-heading>span {
+  font:900 12px/1 var(--body);
+  letter-spacing:.085em;
+}
+
+.genre-filter-heading small {
+  font:800 9px/1 var(--body);
+  letter-spacing:.08em;
+  color:color-mix(in srgb,var(--ink) 74%,transparent);
+}
+
+.genre-filter-options {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:7px;
+}
+
+.genre-filter-button {
+  appearance:none;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  border:1px solid color-mix(in srgb,var(--ink) 38%,transparent);
+  padding:9px 10px 8px;
+  background:var(--bright-light);
+  color:var(--ink);
+  font:900 10px/1 var(--body);
+  letter-spacing:.035em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:background .16s,color .16s,border-color .16s;
+}
+
+.genre-filter-button span {
+  font-size:9px;
+  opacity:.66;
+  font-weight:800;
+}
+
+.genre-filter-button.active {
+  background:var(--main);
+  color:#fff;
+  border-color:var(--main);
+}
+
+.genre-filter-button:hover:not(.active) {
+  background:var(--bright);
+  border-color:var(--main);
+}
+
+.genre-filter-button:focus-visible {
+  outline:3px solid var(--mid);
+  outline-offset:2px;
+}
+
+.genre-filter-all {
+  border-style:dashed;
+}
+
+.schedule-genre-panel {
+  padding:15px 22px 0;
+  background:var(--bright-light);
+}
+
+.schedule-genre-panel .genre-filter {
+  margin:0;
+  border-color:color-mix(in srgb,var(--ink) 34%,transparent);
+  background:var(--main-light);
+}
+
+.schedule-filter-feedback {
+  margin:12px 0 0;
+  padding:10px 12px;
+  background:var(--bright-light);
+  border-left:4px solid color-mix(in srgb,var(--mid) 50%,#fff);
+  color:var(--ink);
+  font:800 11px/1.45 var(--body);
+}
+
+.genre-filter-more {
+  background:transparent;
+  border-style:dotted;
+  border-color:var(--main);
+  color:var(--main);
+}
+
+@media (max-width:720px) {
+  .genre-tag {
+    font-size:8px;
+    min-height:16px;
+    padding:3px 5px;
+  }
+
+  .artist-genre-tags {
+    margin-bottom:8px;
+  }
+
+  .timeline-genres .genre-tag {
+    font-size:8px;
+  }
+
+  .genre-filter {
+    padding:12px;
+    margin-bottom:20px;
+  }
+
+  .genre-filter-options {
+    gap:6px;
+  }
+
+  .genre-filter-button {
+    padding:9px 8px;
+    font-size:9px;
+  }
+
+  .genre-filter-heading small {
+    font-size:8px;
+  }
+
+  .schedule-genre-panel {
+    padding:12px 15px 0;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .genre-filter-button {
+    transition:none;
+  }
+}

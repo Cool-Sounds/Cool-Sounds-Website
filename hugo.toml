@@ -1,0 +1,22 @@
+baseURL = 'https://www.coolsounds.de/'
+locale = 'de-DE'
+title = 'CoolSounds – Let the music grow'
+enableRobotsTXT = true
+# No tags/categories in use; skip taxonomy pages (no layout exists for them).
+disableKinds = ['taxonomy', 'term']
+[markup.goldmark.renderer]
+unsafe = false
+
+# Reuse the festival UI as a local Hugo module. Hugo resolves modules in themes/.
+[module]
+  # Defining any assets mount replaces Hugo's default one, so restore it explicitly.
+  [[module.mounts]]
+    source = 'assets'
+    target = 'assets'
+  # Expose static images to Hugo Pipes for AVIF/responsive processing
+  # (partial "responsive-image.html"). Originals are still published via static.
+  [[module.mounts]]
+    source = 'static/images'
+    target = 'assets/images'
+  [[module.imports]]
+    path = 'coolsounds-ui'

@@ -1,0 +1,131 @@
+{{ define "main" }}
+{{- $mail := .Params.contact_email -}}
+{{- $imp := site.GetPage "/impressum" -}}
+{{- $form := .Params.beitrittsformular | default "" | strings.TrimPrefix "/" | strings.TrimPrefix "static/" -}}
+{{- $year := site.GetPage (printf "/years/%v" hugo.Data.settings.featured_year) -}}
+{{- $enc := "%20" -}}
+<main data-page="about">
+  <section class="inner-hero about-inner wada wada-main"><i class="hero-snow" aria-hidden="true"></i>
+    <div class="inner-top"><span>THE PEOPLE BEHIND IT</span><span>EST. 2018</span></div>
+    <div class="inner-hero-grid">
+      <h1>WHO<br>WE <i>ARE.</i><b>✳</b></h1>{{ with .Params.intro }}<div class="inner-hero-text">{{ . }}</div>{{ end }}
+    </div>
+    <div class="inner-bottom"><span>{{ upper .Title }}</span><span>OUR STORY ↓</span></div>
+  </section>
+
+  <section class="panel-section band-story about-story wada wada-bright">
+    <div><span class="kicker">01 / UNSERE FESTIVAL-GESCHICHTE</span>
+      <h2>LET THE<br><em>MUSIC GROW.</em></h2>
+      <div class="band-body">{{ .Content }}</div>
+      <div class="band-links">
+        {{- with $mail }}<a href="mailto:{{ . }}">KONTAKT: {{ upper . }} ↗</a>{{ end -}}
+        <a href="#verein">MITGLIED WERDEN ↓</a>
+        {{- if .Params.bands_info }}<a href="#bands-info">ALS BAND BEWERBEN ↓</a>{{ end -}}
+        {{- if .Params.helfer_rollen }}<a href="#helfer">HELFER WERDEN ↓</a>{{ end -}}
+      </div>
+    </div>
+    <div>
+      {{- with .Params.photo }}{{ $im := partialCached "responsive-image.html" . . }}<div class="about-media"><picture>{{ with $im.avif }}<source type="image/avif" srcset="{{ . }}">{{ end }}<img src="{{ $im.src }}"{{ with $im.width }} width="{{ . }}" height="{{ $im.height }}"{{ end }} alt="{{ $.Title }}" loading="lazy" decoding="async"></picture></div>{{ end }}
+      {{- with .Params.facts }}<span class="kicker">FACTS</span>
+      <div class="about-facts">{{ range . }}<div class="info-row"><span>{{ upper .label }}</span><strong>{{ .value }}</strong></div>{{ end }}</div>{{ end }}
+    </div>
+  </section>
+
+  <section class="panel-section band-story about-verein wada wada-mid" id="verein">
+    <div><span class="kicker">02 / DER VEREIN</span>
+      <h2>DER<br><em>VEREIN.</em></h2>
+      {{- with .Params.verein_text }}<div class="band-body">{{ . | markdownify }}</div>{{ end }}
+      {{- with $imp }}<div class="about-facts">
+        {{- with .Params.verantwortlich }}<div class="info-row"><span>VEREIN</span><strong>{{ . }}</strong></div>{{ end }}
+        {{- with .Params.vorsitz }}<div class="info-row"><span>VORSITZ</span><strong>{{ . }}</strong></div>{{ end -}}
+      </div>{{ end }}
+    </div>
+    <div class="verein-join"><span class="kicker">MITGLIED WERDEN</span>
+      <h3>JOIN THE<br><em>FAMILY.</em><i>✳</i></h3>
+      {{- with .Params.beitritt_text }}<p>{{ . }}</p>{{ end }}
+      {{- if $form }}
+      <a class="button button-acid" href="{{ $form | relURL }}" download>MITGLIEDSANTRAG (PDF) <span>↓</span></a>
+      {{- with $imp }}{{ with .Params.kontakt }}
+      <p class="verein-send">Ausgefüllten und unterschriebenen Antrag bitte per Post an: {{ $imp.Params.verantwortlich | default "Coolsounds Kulturverein" }}, ℅ {{ .name }}, {{ .strasse }}, {{ .ort }}.{{ with $mail }} Fragen? <a href="mailto:{{ . }}">{{ . }}</a>{{ end }}</p>
+      {{- end }}{{ end }}
+      {{- else }}{{ with $mail }}
+      <a class="button button-acid" href="mailto:{{ . }}?subject={{ "Beitrittsformular Coolsounds Kulturverein" | urlquery }}">BEITRITTSFORMULAR ANFORDERN <span>↗</span></a>
+      <p class="verein-send">Das Formular bekommst du per E-Mail über <a href="mailto:{{ . }}">{{ . }}</a>.</p>
+      {{- end }}{{ end }}
+    </div>
+  </section>
+
+  {{- if or .Params.bands_info .Params.bands_intro }}
+  {{- $body := "Hallo CoolSounds-Team,\n\nwir möchten uns für das nächste Festival bewerben.\n\nBand / Act:\nGenre:\nHerkunft:\nBesetzung (Anzahl Personen):\nEigene Songs / Covers:\nLinks (Website, Instagram, Spotify, YouTube):\nAnsprechperson und Telefon:\n\nViele Grüße" }}
+  <section class="panel-section about-bands wada wada-main" id="bands-info">
+    <div class="section-heading">
+      <div><span class="kicker">03 / BANDS &amp; ACTS</span>
+        <h2>PLAY<br><em>COOLSOUNDS.</em></h2>
+      </div>
+      <div class="section-side">{{ with .Params.bands_intro }}<p>{{ . }}</p>{{ end }}</div>
+    </div>
+    {{- with .Params.bands_info }}
+    <div class="info-cards">{{ range . }}<article class="info-card"><h3>{{ .title }}</h3><ul>{{ range .points }}<li>{{ . | markdownify }}</li>{{ end }}</ul></article>{{ end }}</div>
+    {{- end }}
+    {{- with .Params.bands_note }}<p class="about-note">{{ . | markdownify }}</p>{{ end }}
+    <div class="about-cta">
+      <div>{{ with .Params.bands_apply }}<p>{{ . }}</p>{{ end }}{{ with $year }}{{ with .Params.date_label }}<small>NÄCHSTER TERMIN: {{ upper . }}</small>{{ end }}{{ end }}</div>
+      {{- with $mail }}
+      <a class="button button-acid" href="{{ printf "mailto:%s?subject=%s&body=%s" . (replace (urlquery "Bandbewerbung CoolSounds") "+" $enc) (replace (urlquery $body) "+" $enc) | safeURL }}">JETZT BEWERBEN <span>↗</span></a>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
+  {{- if or .Params.helfer_rollen .Params.helfer_intro }}
+  {{- $body := "Hallo CoolSounds-Team,\n\nich möchte beim Festival helfen.\n\nName:\nTelefon:\nWobei ich gern helfe:\nWann ich Zeit habe (Aufbau / Festival / Abbau):\n\nViele Grüße" }}
+  <section class="panel-section about-helfer wada wada-bright" id="helfer">
+    <div class="section-heading">
+      <div><span class="kicker">04 / HELFER</span>
+        <h2>HELP US<br><em>GROW.</em></h2>
+      </div>
+      <div class="section-side">{{ with .Params.helfer_outro }}<p>{{ . }}</p>{{ end }}</div>
+    </div>
+    {{- with .Params.helfer_intro }}<p class="helfer-intro">{{ . }}{{ if $.Params.helfer_rollen }}:{{ end }}</p>{{ end }}
+    {{- with .Params.helfer_rollen }}<ul class="helfer-roles">{{ range . }}<li>{{ . }}</li>{{ end }}<li class="helfer-more">… und vieles mehr</li></ul>{{ end }}
+    {{- with $mail }}
+    <div class="about-cta">
+      <div><p>Melde dich einfach per E-Mail – wir melden uns zeitnah bei dir.</p></div>
+      <a class="button button-dark" href="{{ printf "mailto:%s?subject=%s&body=%s" . (replace (urlquery "Helfer CoolSounds") "+" $enc) (replace (urlquery $body) "+" $enc) | safeURL }}">ALS HELFER MELDEN <span>↗</span></a>
+    </div>
+    {{- end }}
+  </section>
+  {{- end }}
+
+  {{- with .Params.technik }}
+  <section class="panel-section about-team about-technik wada wada-main" id="technik">
+    <div class="section-heading">
+      <div><span class="kicker">05 / DIE TECHNIK</span>
+        <h2>UNSER<br><em>FUNDAMENT.</em></h2>
+      </div>
+      <div class="section-side">{{ with $.Params.technik_intro }}<p>{{ . }}</p>{{ end }}</div>
+    </div>
+    {{- with $.Params.technik_text }}<div class="band-body technik-text">{{ $.RenderString (dict "display" "block") . }}</div>{{ end }}
+    <div class="team-grid">{{ range . }}{{ partial "team-card.html" (dict "page" $ "p" .) }}{{ end }}</div>
+    {{- with $.Params.technik_outro }}<p class="team-outro">{{ . }}</p>{{ end }}
+  </section>
+  {{- end }}
+
+  {{- with .Params.team }}
+  <section class="panel-section about-team wada wada-mid">
+    <div class="section-heading">
+      <div><span class="kicker">06 / DIE ORGAS</span>
+        <h2>DIE<br><em>ORGAS.</em></h2>
+      </div>
+      <div class="section-side">{{ with $.Params.team_intro }}<p>{{ . }}</p>{{ end }}</div>
+    </div>
+    <div class="team-grid">{{ range . }}{{ partial "team-card.html" (dict "page" $ "p" .) }}{{ end }}</div>
+    {{- with $.Params.team_outro }}<p class="team-outro">{{ . }}</p>{{ end }}
+  </section>
+  {{- end }}
+
+  <section class="event-banner end-banner wada wada-main"><span class="kicker">SEE YOU THERE</span>
+    <h2>ONE VILLAGE.<br>ALL THE <i>SOUNDS.</i></h2><a href="{{ "event/" | relURL }}" class="button button-acid">ZUM FESTIVAL ↗</a>
+  </section>
+</main>
+{{ end }}

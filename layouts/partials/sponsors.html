@@ -1,0 +1,8 @@
+{{- /* Sponsor logo strip above the footer. Renders only when data/sponsors.yaml has entries. */ -}}
+{{- with hugo.Data.sponsors -}}{{- $list := .sponsors | default slice -}}{{- if $list -}}
+{{- /* Repeat the list so one copy is wide enough to fill the screen, then render it twice for a seamless loop. */ -}}
+{{- $reps := int (math.Ceil (div 8.0 (len $list))) -}}{{- $group := slice -}}
+{{- range $i, $_ := seq $reps }}{{ range $list }}{{ $group = $group | append (dict "s" . "dup" (gt $i 0)) }}{{ end }}{{ end -}}
+<section class="sponsors" aria-label="{{ .title | default "Sponsoren" }}"><div class="sponsors-head"><span class="kicker">{{ upper (.title | default "Unsere Sponsoren") }}</span></div>
+<div class="sponsors-viewport"><div class="sponsors-track" style="--dur:{{ mul (len $group) 3 }}s">{{ range $copy := slice 0 1 }}<ul class="sponsors-group"{{ if $copy }} aria-hidden="true"{{ end }}>{{ range $group }}{{ $s := .s }}{{ $hide := or .dup $copy }}<li class="sponsor{{ if $hide }} sponsor-dup{{ end }}">{{ with $s.url }}<a href="{{ . | safeURL }}" {{ if not (strings.HasPrefix . "mailto:") }} target="_blank" rel="noopener sponsored"{{ end }}{{ if $hide }} tabindex="-1"{{ end }}>{{ end }}{{ with $s.logo }}<img src="{{ . | relURL }}" alt="{{ $s.name }}" loading="lazy" decoding="async">{{ else }}<span class="sponsor-name">{{ $s.name }}</span>{{ end }}{{ if $s.url }}</a>{{ end }}</li>{{ end }}</ul>{{ end }}</div></div></section>
+{{- end }}{{ end -}}

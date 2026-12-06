@@ -1,0 +1,158 @@
+/* Base elements, typography helpers, buttons and form inputs. */
+
+* {
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  margin:0;
+  background:var(--bright-light);
+  color:var(--ink);
+  font-family:var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+button,
+input {
+  font:inherit;
+}
+
+button {
+  cursor:pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline:3px solid var(--mid);
+  outline-offset:3px;
+}
+
+img {
+  max-width:100%;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top:0;
+}
+
+.visually-hidden {
+  position:absolute!important;
+  width:1px;
+  height:1px;
+  padding:0;
+  margin:-1px;
+  overflow:hidden;
+  clip:rect(0,0,0,0);
+  white-space:nowrap;
+  border:0;
+}
+
+[hidden] {
+  display:none!important;
+}
+
+.nav a:hover {
+  color:var(--header-hover);
+}
+
+/* Inside a colour set, hover uses the set's accent so it never matches the ground. */
+.under-link:hover {
+  color:var(--wd-accent, var(--main));
+}
+
+.eyebrow,
+.kicker {
+  font-size:10px;
+  letter-spacing:.16em;
+  font-family:var(--accent);
+  font-weight:400;
+}
+
+.button {
+  font-size:11px;
+  letter-spacing:.02em;
+  min-height:46px;
+  padding:13px 20px;
+  display:inline-flex;
+  gap:24px;
+  align-items:center;
+  justify-content:space-between;
+  transition:transform .18s,background .18s;
+  font-family:var(--accent);
+  font-weight:400;
+}
+
+.button:hover {
+  transform:translateY(-3px);
+}
+
+.button span {
+  font-size:19px;
+  line-height:0;
+}
+
+.button-dark {
+  background:var(--main);
+  color:#fff;
+}
+
+.button-plain {
+  color:#fff;
+  border:1px solid #ffffff70;
+}
+
+.button-outline {
+  border:1px solid var(--ink);
+}
+
+.button-acid {
+  background:var(--bright);
+  color:var(--ink);
+}
+
+.directory-controls input,
+.schedule-searchbox input {
+  min-width:220px;
+  padding:13px 14px;
+  background:var(--bright-light);
+  border:1px solid color-mix(in srgb,var(--ink) 43%,transparent);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.06em;
+  color:var(--ink);
+}
+
+picture {
+  display:contents;
+}
+
+@media (max-width:720px) {
+  .button {
+    min-height:42px;
+    padding:11px 12px;
+    font-size:10px;
+  }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior:auto;
+  }
+
+  .button {
+    transition:none;
+  }
+}

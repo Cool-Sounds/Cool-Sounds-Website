@@ -1,0 +1,18 @@
+{{- $archive := eq .Section "archiv" -}}
+<section class="timetable-section wada wada-mid{{ if $archive }} is-archive{{ end }}" id="timetable"><div class="section-heading"><div><span class="kicker">{{ if $archive }}02 / PAST EDITIONS{{ else }}03 / STAGE BY STAGE{{ end }}</span><h2>THE<br><em>TIME</em>TABLE<span class="tt-spark">✳</span></h2></div><div class="section-side"><p>{{ if $archive }}Jede vergangene Ausgabe mit Bühnen, Zeiten und Bands. Jahr wählen, um Timetable und Line-up zu sehen.{{ else }}Alle Bühnen. Alle Zeiten. Filtere nach Genre, Stage und Lieblingsacts. Nicht passende Bands bleiben ausgegraut im Plan.{{ end }}</p></div></div>
+<div class="schedule-shell">
+ <div class="schedule-banner"><div><span class="schedule-led"></span><strong id="schedule-status">PROGRAMM IN VORBEREITUNG</strong><p id="schedule-note">Das Programm wird veröffentlicht, sobald die Bands bestätigt sind.</p></div><div class="schedule-modes" id="schedule-modes"></div></div>
+ <div class="live-dashboard" id="live-dashboard" aria-label="Aktuelle Festivalinformationen">
+  <div class="live-clock"><div class="live-clock-label"><span class="clock-signal"></span><span id="clock-heading">LOKALZEIT / WEISENHEIM</span></div><time id="festival-clock" datetime="">--:--:--</time><span id="clock-subtitle">EUROPE/BERLIN · AUTOMATISCH</span></div>
+  <div class="live-now"><div class="live-now-heading"><span id="live-mode" class="live-mode">FESTIVAL STATUS</span><strong id="live-title">THE NEXT WAVE.</strong><small id="live-status-detail">Noch kein Live-Programm.</small></div><div class="live-acts" id="live-acts" aria-live="off"><div class="live-placeholder">Die aktuellen Auftritte erscheinen automatisch während des Festivals.</div></div></div>
+ </div>
+ <div class="schedule-filters"><div id="stage-filters" class="stage-filters" role="group" aria-label="Bühne auswählen"></div><div class="schedule-searchbox"><label class="visually-hidden" for="schedule-search">Act suchen</label><input id="schedule-search" type="search" placeholder="BAND SUCHEN ..."><button id="only-favorites" class="fav-filter" type="button" aria-pressed="false">♡ MEINE ACTS <span id="favorites-count">0</span></button></div></div>
+ <div class="schedule-genre-panel">
+  <div class="genre-filter" id="schedule-genre-filter" aria-label="Timetable nach Genre filtern" hidden></div>
+  <p class="schedule-filter-feedback" id="schedule-filter-feedback" role="status" aria-live="polite" hidden></p>
+ </div>
+ <div class="schedule-titles"><span id="schedule-date"></span><span id="schedule-count"></span><button type="button" id="jump-now" class="jump-now" hidden>JETZT IM TIMETABLE ↓</button></div>
+ <div class="schedule-overflow" tabindex="0" aria-label="Timetable horizontal scrollbar"><div id="schedule-grid" class="schedule-grid"></div></div>
+ <div class="schedule-footer"><small>↔ AUF KLEINEN DISPLAYS SEITLICH SCROLLEN</small><button id="export-calendar" type="button" disabled>KALENDER EXPORTIEREN ↗</button></div>
+ <p id="schedule-disclaimer" class="schedule-disclaimer"></p>
+</div></section>
