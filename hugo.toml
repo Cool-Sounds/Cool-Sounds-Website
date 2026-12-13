@@ -1,4 +1,4 @@
-baseURL = 'https://www.coolsounds.de/'
+baseURL = 'https://coolsounds.de/'
 locale = 'de-DE'
 title = 'CoolSounds – Let the music grow'
 enableRobotsTXT = true

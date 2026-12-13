@@ -19,8 +19,15 @@ One band can belong to multiple years while sharing its photo/profile. Year page
 
 1. Push the contents of this directory to a **GitHub repository** under the desired organization/account. Ensure the default branch is named `main`.
 2. Visit [app.pagescms.org](https://app.pagescms.org/) and sign in with GitHub. Install/authorize its GitHub App for that repository. The app reads `.pages.yml` and automatically exposes the editorial forms. Add content editors as GitHub collaborators with sufficient access.
-3. For a GitHub Pages deployment: in the repository's **Settings → Pages → Build and deployment**, choose **GitHub Actions**. The supplied `.github/workflows/deploy.yml` validates and builds on each push.
-4. Set the real domain as needed, configure DNS/HTTPS, and verify both desktop and mobile before publishing. A custom host may require changes to the deployment action.
+3. Hosting is **Cloudflare Pages** with its Git integration: Cloudflare builds and deploys every push to `main`, including Pages CMS commits. Other branches get preview URLs. Cloudflare dashboard → **Workers & Pages → Create → Pages → Connect to Git**, pick this repository, then:
+   - Production branch: `main`
+   - Framework preset: `None`
+   - Build command: `bash scripts/cloudflare_build.sh`
+   - Build output directory: `public`
+   - Environment variable: `HUGO_VERSION` = `0.172.1`
+
+   The build script runs the content validator and JS tests first; if any fail, the deployment fails and the previous version stays live (see the build log in Cloudflare).
+4. Pages project → **Custom domains**: add `coolsounds.de` (the site's `baseURL`) and `www.coolsounds.de`, then redirect `www` to the apex with a Cloudflare Redirect Rule. Verify desktop and mobile before announcing.
 
 ## Live timetable and rehearsal mode
 
@@ -36,7 +43,7 @@ Real festival time is based on the **visitor device clock**, interpreted in `Eur
 
 ## Hugo site
 
-Hugo Extended v0.147.0 (as configured in GitHub Actions), Git, and Go 1.23+ are recommended. The UI module is included locally; no external module download or npm install is needed.
+Hugo Extended v0.172.1 (as configured via `HUGO_VERSION` in Cloudflare Pages), Git, and Go 1.23+ are recommended. The UI module is included locally; no external module download or npm install is needed.
 
 ```sh
 hugo server
@@ -142,7 +149,7 @@ pip install pyyaml
 python scripts/validate_content.py
 ```
 
-The validator checks known band references, year filenames, time formatting, stage overlaps, and the featured year. GitHub Actions runs the check before each deployment.
+The validator checks known band references, year filenames, time formatting, stage overlaps, and the featured year. The Cloudflare build (`scripts/cloudflare_build.sh`) runs the check before each deployment.
 
 JavaScript tests (Node.js 18+). They import the real ES modules from `themes/coolsounds-ui/assets/js/`. `test_live_logic.mjs` reads the catalog from the built `public/event/index.html`, so build first:
 
