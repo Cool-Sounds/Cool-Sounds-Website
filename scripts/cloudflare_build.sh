@@ -7,10 +7,15 @@
 # deployment if any check fails, so a broken CMS edit never goes live.
 set -euo pipefail
 
-if [ -n "${CF_PAGES:-}" ]; then
-  # Cloudflare build image: install Python deps and shrink SVGs in the
-  # throwaway checkout. Skipped locally so static/ is not rewritten.
-  python3 -m pip install --quiet PyYAML Pillow
+# Cloudflare (Pages and Workers builds) sets CI=true; CF_PAGES only on Pages.
+IN_CI="${CI:-}${CF_PAGES:-}"
+echo "Build env: CI=${CI:-} CF_PAGES=${CF_PAGES:-} branch=${CF_PAGES_BRANCH:-${WORKERS_CI_BRANCH:-}}"
+python3 --version; node --version; hugo version
+
+# Install Python deps if missing (the build image does not ship them).
+if ! python3 -c "import yaml, PIL" 2>/dev/null; then
+  python3 -m pip install PyYAML Pillow \
+    || python3 -m pip install --user --break-system-packages PyYAML Pillow
 fi
 
 python3 scripts/validate_content.py
@@ -18,7 +23,9 @@ node scripts/test_genre_logic.mjs
 node scripts/test_filter_logic.mjs
 node scripts/test_module_structure.cjs
 
-if [ -n "${CF_PAGES:-}" ]; then
+# Shrink SVGs in the throwaway CI checkout only, so a local run never
+# rewrites static/.
+if [ -n "$IN_CI" ]; then
   python3 scripts/optimize_svg.py static/images
 fi
 
