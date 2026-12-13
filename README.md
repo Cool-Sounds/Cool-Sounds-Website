@@ -19,15 +19,14 @@ One band can belong to multiple years while sharing its photo/profile. Year page
 
 1. Push the contents of this directory to a **GitHub repository** under the desired organization/account. Ensure the default branch is named `main`.
 2. Visit [app.pagescms.org](https://app.pagescms.org/) and sign in with GitHub. Install/authorize its GitHub App for that repository. The app reads `.pages.yml` and automatically exposes the editorial forms. Add content editors as GitHub collaborators with sufficient access.
-3. Hosting is **Cloudflare Pages** with its Git integration: Cloudflare builds and deploys every push to `main`, including Pages CMS commits. Other branches get preview URLs. Cloudflare dashboard → **Workers & Pages → Create → Pages → Connect to Git**, pick this repository, then:
+3. Hosting is a **Cloudflare Worker with static assets** (Workers Builds, connected to this GitHub repository): Cloudflare builds and deploys every push to `main`, including Pages CMS commits. `wrangler.jsonc` defines the Worker (`cool-sounds-website`) and serves `public/`. Build settings in the Cloudflare dashboard:
    - Production branch: `main`
-   - Framework preset: `None`
    - Build command: `bash scripts/cloudflare_build.sh`
-   - Build output directory: `public`
-   - Environment variable: `HUGO_VERSION` = `0.172.1`
+   - Deploy command: `npx wrangler deploy`
+   - Build variable: `HUGO_VERSION` = `0.172.1`
 
    The build script runs the content validator and JS tests first; if any fail, the deployment fails and the previous version stays live (see the build log in Cloudflare).
-4. Pages project → **Custom domains**: add `coolsounds.de` (the site's `baseURL`) and `www.coolsounds.de`, then redirect `www` to the apex with a Cloudflare Redirect Rule. Verify desktop and mobile before announcing.
+4. Worker → **Settings → Domains & Routes → Add → Custom domain**: add `coolsounds.de` (the site's `baseURL`) and `www.coolsounds.de`, then redirect `www` to the apex with a Cloudflare Redirect Rule. Verify desktop and mobile before announcing.
 
 ## Live timetable and rehearsal mode
 
