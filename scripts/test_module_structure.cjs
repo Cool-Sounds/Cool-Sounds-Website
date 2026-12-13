@@ -36,4 +36,7 @@ for (const p of ['partials/timetable-section.html', 'partials/genre-filter.html'
 }
 assert.ok(!exists('static/js/site.js') && !exists('static/css/site.css'), 'assets must go through Hugo Pipes');
 assert.ok(file(moduleDir + 'layouts/partials/timetable-section.html').includes('id="schedule-grid"'));
+assert.match(html, /class="nav-cta"[^>]*data-countdown[\s\S]*?class="nav-cta-label"/, 'header countdown hooks missing');
+assert.ok(exists(moduleDir + 'assets/js/ui/countdown.js') && exists(moduleDir + 'assets/js/ui/map-menu.js'));
+assert.match(file('layouts/event/list.html'), /<span>WANN<\/span>[\s\S]*?data-countdown-days[\s\S]*?partial "map-link\.html"/, 'WANN countdown badge or WO map link missing');
 console.log('PASS: local Hugo module import, CSS/JS bundles, UI components.');

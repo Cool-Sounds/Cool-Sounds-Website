@@ -51,9 +51,9 @@
   overflow:hidden;
 }
 
-.ice-frost {
+/*.ice-frost {
   position:absolute;
-  inset:-3%;
+  inset:4.5%; /* frost peak (90.4% of radius) hugs the logo ring's outer edge (41% of logo width)
   z-index:3;
   pointer-events:none;
   border-radius:50%;
@@ -104,7 +104,7 @@
   filter:blur(14px);
   animation:iceMist 16s ease-in-out infinite alternate;
 }
-
+*/
 @keyframes snowFall {
   to { background-position:40px 240px; }
 }

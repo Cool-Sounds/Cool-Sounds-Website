@@ -69,7 +69,7 @@
   display:flex;
   justify-content:center;
   align-items:center;
-  font:900 clamp(90px,10vw,150px)/.8 var(--display);
+  font:900 clamp(6rem,10vw,10rem)/.8 var(--display);
   color:var(--ink);
   position:relative;
 }
@@ -83,7 +83,7 @@
   position:absolute;
   right:12%;
   top:12%;
-  font-size:34px;
+  font-size:2.25rem;
   color:var(--ink);
 }
 
@@ -95,7 +95,7 @@
 }
 
 .team-card-body h3 {
-  font:900 clamp(34px,3vw,46px)/.85 var(--display);
+  font:900 clamp(2.25rem,3vw,3rem)/.85 var(--display);
   text-transform:uppercase;
   margin:0;
 }
@@ -106,7 +106,7 @@
 }
 
 .team-card-body p {
-  font-size:13px;
+  font-size:var(--fs-md);
   line-height:1.7;
   color:color-mix(in srgb,var(--ink) 79%,transparent);
   margin:0;
@@ -129,7 +129,7 @@
   display:flex;
   flex-direction:column;
   gap:6px;
-  font:800 11px/1.4 var(--body);
+  font:800 var(--fs-sm)/1.4 var(--body);
   letter-spacing:.06em;
 }
 
@@ -154,7 +154,21 @@
 .team-outro {
   max-width:720px;
   margin:48px 0 0;
-  font:700 clamp(17px,1.8vw,22px)/1.4 var(--body);
+  font:700 clamp(1.125rem,1.8vw,1.5rem)/1.4 var(--body);
+}
+
+.verein-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  max-width:620px;
+}
+
+.verein-logo {
+  flex:0 0 auto;
+  width:clamp(120px,14vw,200px);
+  margin-top:22px;
 }
 
 .about-verein .about-facts {
@@ -174,7 +188,7 @@
 }
 
 .verein-join h3 {
-  font:900 clamp(56px,6vw,92px)/.8 var(--display);
+  font:900 clamp(3.5rem,6vw,6rem)/.8 var(--display);
   margin:20px 0 22px;
 }
 
@@ -192,14 +206,14 @@
 }
 
 .verein-join p {
-  font-size:14px;
+  font-size:var(--fs-md);
   line-height:1.7;
   color:color-mix(in srgb,var(--main) 16%,#fff);
   margin:0 0 24px;
 }
 
 .verein-join .verein-send {
-  font-size:12px;
+  font-size:var(--fs-base);
   margin:22px 0 0;
   color:color-mix(in srgb,var(--ink) 38%,transparent);
 }
@@ -223,7 +237,7 @@
 }
 
 .info-card h3 {
-  font:900 clamp(28px,2.6vw,38px)/.9 var(--display);
+  font:900 clamp(1.75rem,2.6vw,2.5rem)/.9 var(--display);
   text-transform:uppercase;
   margin:0 0 16px;
   color:var(--bright);
@@ -239,7 +253,7 @@
 }
 
 .info-card li {
-  font-size:14px;
+  font-size:var(--fs-md);
   line-height:1.6;
   padding-left:20px;
   position:relative;
@@ -256,7 +270,7 @@
 .about-note {
   max-width:820px;
   margin:40px 0 0;
-  font-size:14px;
+  font-size:var(--fs-md);
   line-height:1.8;
   color:color-mix(in srgb,var(--main) 16%,#fff);
 }
@@ -273,7 +287,7 @@
 }
 
 .about-cta p {
-  font:700 clamp(18px,2vw,24px)/1.35 var(--body);
+  font:700 clamp(1.125rem,2vw,1.5rem)/1.35 var(--body);
   margin:0;
   max-width:640px;
 }
@@ -281,7 +295,7 @@
 .about-cta small {
   display:block;
   margin-top:10px;
-  font-size:11px;
+  font-size:var(--fs-sm);
   font-weight:900;
   letter-spacing:.1em;
 }
@@ -295,7 +309,7 @@
 }
 
 .helfer-intro {
-  font:700 clamp(18px,2vw,24px)/1.35 var(--body);
+  font:700 clamp(1.125rem,2vw,1.5rem)/1.35 var(--body);
   margin:0 0 22px;
   max-width:760px;
 }
@@ -312,7 +326,7 @@
 .helfer-roles li {
   border:2px solid var(--ink);
   padding:10px 16px;
-  font:900 clamp(20px,2vw,28px)/1 var(--display);
+  font:900 clamp(1.25rem,2vw,1.75rem)/1 var(--display);
   text-transform:uppercase;
 }
 
@@ -354,7 +368,7 @@
   }
 
   .team-card-body p {
-    font-size:12px;
+    font-size:var(--fs-base);
   }
 
   .info-cards {

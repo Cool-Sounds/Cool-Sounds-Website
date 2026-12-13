@@ -17,7 +17,7 @@
 }
 
 .timetable-section .section-heading h2 {
-  font-size:clamp(95px,12vw,173px);
+  font-size:clamp(6rem,12vw,11rem);
 }
 
 .timetable-section .section-heading h2 em {
@@ -56,13 +56,13 @@
 }
 
 .schedule-banner strong {
-  font:900 23px var(--display);
+  font:900 1.5rem var(--display);
   letter-spacing:.03em;
   margin-left:9px;
 }
 
 .schedule-banner p {
-  font-size:11px;
+  font-size:var(--fs-sm);
   line-height:1.55;
   max-width:550px;
   margin:8px 0 0;
@@ -84,7 +84,7 @@
   padding:12px 13px;
   background:transparent;
   color:var(--ink);
-  font-size:10px;
+  font-size:var(--fs-sm);
   font-weight:900;
 }
 
@@ -115,7 +115,7 @@
   display:flex;
   gap:7px;
   align-items:center;
-  font-size:10px;
+  font-size:var(--fs-sm);
   font-weight:900;
 }
 
@@ -146,7 +146,7 @@
   border:1px solid var(--ink);
   padding:12px;
   background:transparent;
-  font-size:10px;
+  font-size:var(--fs-sm);
   font-weight:900;
   white-space:nowrap;
 }
@@ -161,7 +161,7 @@
   display:flex;
   justify-content:space-between;
   gap:10px;
-  font-size:10px;
+  font-size:var(--fs-sm);
   font-weight:900;
   letter-spacing:.09em;
 }
@@ -191,12 +191,12 @@
 }
 
 .schedule-empty b {
-  font:900 68px/.9 var(--display);
+  font:900 4.5rem/.9 var(--display);
   display:block;
 }
 
 .schedule-empty p {
-  font-size:13px;
+  font-size:var(--fs-md);
   line-height:1.8;
   margin:18px auto;
   max-width:500px;
@@ -211,7 +211,7 @@
 }
 
 .schedule-footer small {
-  font-size:9px;
+  font-size:var(--fs-xs);
   font-weight:800;
 }
 
@@ -220,7 +220,7 @@
   background:var(--main);
   color:#fff;
   padding:13px 17px;
-  font-size:10px;
+  font-size:var(--fs-sm);
   font-weight:900;
 }
 
@@ -233,7 +233,7 @@
   border-top:1px solid color-mix(in srgb,var(--ink) 19%,transparent);
   margin:0;
   padding:12px 22px 20px;
-  font-size:10px;
+  font-size:var(--fs-sm);
   line-height:1.55;
   color:color-mix(in srgb,var(--ink) 75%,transparent);
 }
@@ -260,7 +260,7 @@
   display:flex;
   align-items:center;
   gap:9px;
-  font-size:10px;
+  font-size:var(--fs-sm);
   font-weight:900;
   letter-spacing:.12em;
   color:var(--bright);
@@ -276,14 +276,14 @@
 }
 
 .live-clock time {
-  font:900 clamp(51px,5vw,78px)/.9 var(--display);
+  font:900 clamp(3.5rem,5vw,5rem)/.9 var(--display);
   letter-spacing:.01em;
   white-space:nowrap;
   margin:14px 0;
 }
 
 .live-clock #clock-subtitle {
-  font-size:9px;
+  font-size:var(--fs-xs);
   color:color-mix(in srgb,var(--main) 16%,#fff);
   font-weight:800;
   letter-spacing:.07em;
@@ -304,19 +304,19 @@
 }
 
 .live-mode {
-  font-size:10px;
+  font-size:var(--fs-sm);
   font-weight:900;
   letter-spacing:.095em;
   color:var(--bright);
 }
 
 .live-now-heading strong {
-  font:900 31px/.93 var(--display);
+  font:900 2rem/.93 var(--display);
   letter-spacing:.005em;
 }
 
 .live-now-heading small {
-  font-size:10px;
+  font-size:var(--fs-sm);
   font-weight:700;
   color:color-mix(in srgb,var(--main) 16%,#fff);
 }
@@ -350,21 +350,21 @@
 
 .live-act .live-stage,
 .live-upnext span {
-  font-size:9px;
+  font-size:var(--fs-xs);
   font-weight:900;
   letter-spacing:.08em;
 }
 
 .live-act strong,
 .live-upnext strong {
-  font:900 24px/.89 var(--display);
+  font:900 1.5rem/.89 var(--display);
   text-transform:uppercase;
   overflow-wrap:anywhere;
 }
 
 .live-act small,
 .live-upnext small {
-  font-size:9px;
+  font-size:var(--fs-xs);
   font-weight:900;
 }
 
@@ -402,7 +402,7 @@
 }
 
 .live-placeholder {
-  font-size:12px;
+  font-size:var(--fs-base);
   line-height:1.65;
   color:color-mix(in srgb,var(--main) 24%,#fff);
   padding:5px 0;
@@ -457,7 +457,7 @@
   background:var(--mid);
   color:var(--mid-ink);
   padding:10px 12px;
-  font-size:10px;
+  font-size:var(--fs-sm);
   font-weight:900;
   letter-spacing:.06em;
   cursor:pointer;
@@ -471,8 +471,9 @@
   padding-bottom:23px;
 }
 
+/* Each lane needs ~10rem so a set's time range and its ♡ button fit side by side. */
 .timeline-board {
-  min-width:880px;
+  min-width:calc(76px + var(--stage-count,5) * 10.25rem);
   width:100%;
 }
 
@@ -499,7 +500,7 @@
 }
 
 .timeline-corner {
-  font:900 17px/.9 var(--display);
+  font:900 var(--fs-md)/.9 var(--display);
 }
 
 .timeline-stagehead {
@@ -507,14 +508,14 @@
 }
 
 .timeline-stagehead small {
-  font-size:9px;
+  font-size:var(--fs-xs);
   font-weight:900;
   color:color-mix(in srgb,var(--main) 24%,#fff);
   letter-spacing:.075em;
 }
 
 .timeline-stagehead strong {
-  font:900 25px/.91 var(--display);
+  font:900 1.75rem/.91 var(--display);
   overflow-wrap:anywhere;
 }
 
@@ -538,10 +539,19 @@
 .timeline-ruler span {
   position:absolute;
   left:6px;
-  font:900 15px/.95 var(--display);
+  font:900 var(--fs-md)/.95 var(--display);
   color:var(--ink);
   transform:translateY(-45%);
   white-space:nowrap;
+}
+
+/* Edge ticks: keep the first/last label inside the board instead of centring them on the border. */
+.timeline-ruler span:first-child {
+  transform:translateY(.25rem);
+}
+
+.timeline-ruler span:last-child {
+  transform:translateY(calc(-100% - .25rem));
 }
 
 .timeline-lines {
@@ -610,7 +620,7 @@
   justify-content:space-between;
   align-items:center;
   gap:4px;
-  font-size:10px;
+  font-size:var(--fs-sm);
   font-weight:900;
   color:var(--ink);
   white-space:nowrap;
@@ -618,27 +628,30 @@
 
 .timeline-act-top button {
   color:var(--ink);
-  font-size:21px;
+  font-size:1.5rem;
   background:none;
   border:0;
   cursor:pointer;
   line-height:.8;
   min-width:24px;
   min-height:24px;
+  flex:none;
+  padding:0;
 }
 
 .timeline-act>strong {
   display:block;
-  font:900 clamp(17px,1.85vw,27px)/.86 var(--display);
+  font:900 clamp(1.125rem,1.85vw,1.75rem)/.86 var(--display);
   text-transform:uppercase;
   color:var(--ink);
   margin:3px 0;
+  hyphens:auto; /* German hyphenation (html lang="de") before overflow-wrap breaks mid-word */
   overflow-wrap:anywhere;
   max-width:100%;
 }
 
 .timeline-act>small {
-  font-size:9px;
+  font-size:var(--fs-xs);
   font-weight:800;
   color:color-mix(in srgb,var(--ink) 71%,transparent);
   text-overflow:ellipsis;
@@ -667,7 +680,7 @@
   position:absolute;
   right:-2px;
   top:-12px;
-  font-size:22px;
+  font-size:1.5rem;
   color:var(--mid);
 }
 
@@ -679,13 +692,13 @@
   background:var(--mid);
   color:var(--mid-ink);
   min-width:70px;
-  font:900 17px/.9 var(--display);
+  font:900 var(--fs-md)/.9 var(--display);
   text-align:center;
 }
 
 .timeline-now span:after {
   content:' LIVE';
-  font:900 7px var(--body);
+  font:900 var(--fs-xs) var(--body);
 }
 
 .timeline-act.is-compact {
@@ -693,7 +706,7 @@
 }
 
 .timeline-act.is-compact>strong {
-  font-size:clamp(17px,1.5vw,21px);
+  font-size:clamp(1.125rem,1.5vw,1.5rem);
   line-height:.94;
   margin:1px 0 2px;
   display:-webkit-box;
@@ -704,7 +717,7 @@
 }
 
 .timeline-act.is-compact .timeline-act-top {
-  font-size:9px;
+  font-size:var(--fs-xs);
 }
 
 .timeline-act.is-filtered-out,
@@ -767,7 +780,7 @@
 
   .live-clock time {
     margin:0;
-    font-size:56px;
+    font-size:3.5rem;
   }
 
   .live-now {
@@ -775,11 +788,7 @@
   }
 
   .live-now-heading strong {
-    font-size:28px;
-  }
-
-  .timeline-board {
-    min-width:815px;
+    font-size:1.75rem;
   }
 }
 
@@ -789,7 +798,7 @@
   }
 
   .timetable-section .section-heading h2 {
-    font-size:clamp(57px,14.5vw,105px);
+    font-size:clamp(4rem,14.5vw,7rem);
   }
 
   .schedule-banner {
@@ -797,7 +806,7 @@
   }
 
   .schedule-banner strong {
-    font-size:20px;
+    font-size:var(--fs-lg);
   }
 
   .schedule-modes {
@@ -865,15 +874,11 @@
   .live-clock time {
     grid-column:2;
     grid-row:1/3;
-    font-size:46px;
+    font-size:3rem;
   }
 
   .live-clock-label {
-    font-size:8px;
-  }
-
-  .live-clock #clock-subtitle {
-    font-size:8px;
+    font-size:var(--fs-xs);
   }
 
   .live-now {
@@ -884,25 +889,17 @@
     gap:9px;
   }
 
-  .live-now-heading strong {
-    font-size:26px;
-  }
-
   .live-acts {
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
 
   .live-act strong,
   .live-upnext strong {
-    font-size:21px;
+    font-size:1.5rem;
   }
 
   .live-act small {
-    font-size:8px;
-  }
-
-  .timeline-board {
-    min-width:730px;
+    font-size:var(--fs-xs);
   }
 
   .timeline-board.single {
@@ -910,7 +907,7 @@
   }
 
   .timeline-act>strong {
-    font-size:19px;
+    font-size:var(--fs-md); /* narrow stage columns: long one-word names must fit */
   }
 }
 
@@ -928,5 +925,142 @@
 @media (prefers-reduced-motion:reduce) {
   .is-happening:not(.is-simulation) .clock-signal {
     animation:none;
+  }
+}
+
+/* Stage map under the timetable (timetable/stage-map.js). */
+.stage-map {
+  margin-top:clamp(28px,4vw,48px);
+  background:var(--bright-light);
+  color:var(--ink);
+  border:4px solid #ffffff22;
+}
+
+.stage-map-head {
+  padding:22px 22px 0;
+}
+
+.stage-map-head h3 {
+  margin:6px 0 0;
+  font:900 clamp(2.25rem,4vw,3.5rem)/.9 var(--display);
+}
+
+.stage-map-body {
+  display:grid;
+  grid-template-columns:minmax(16rem,1fr) 2fr;
+  gap:22px;
+  padding:22px;
+}
+
+.stage-map-list {
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+.stage-map-list button {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  padding:10px 12px;
+  border:1px solid color-mix(in srgb,var(--ink) 20%,transparent);
+  background:transparent;
+  color:inherit;
+  text-align:left;
+  transition:opacity .2s;
+}
+
+.stage-map-list button:hover {
+  background:color-mix(in srgb,var(--ink) 6%,transparent);
+}
+
+.stage-map-list strong {
+  display:block;
+  font:900 var(--fs-lg)/1 var(--display);
+  text-transform:uppercase;
+}
+
+.stage-map-list small {
+  display:block;
+  margin-top:4px;
+  font-size:var(--fs-sm);
+  color:color-mix(in srgb,var(--ink) 75%,transparent);
+}
+
+.stage-map-list .is-dim,
+.stage-pin-wrap.is-dim {
+  opacity:.35;
+}
+
+.stage-pin {
+  flex:none;
+  display:grid;
+  place-items:center;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  border:5px solid var(--pin);
+  background:#fff;
+  color:#051230;
+  font:400 var(--fs-sm)/1 var(--accent);
+  box-shadow:0 2px 6px #0006;
+}
+
+.stage-map-canvas {
+  position:relative;
+  isolation:isolate; /* contain Leaflet's pane/control z-indexes (400–1000) below the sticky header */
+  min-height:26rem;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  padding:22px;
+  text-align:center;
+  background:color-mix(in srgb,var(--ink) 8%,transparent);
+}
+
+.stage-map-canvas small {
+  max-width:34rem;
+  font-size:var(--fs-sm);
+  line-height:1.5;
+}
+
+.stage-map-canvas.is-loaded {
+  display:block;
+  padding:0;
+}
+
+.stage-map .leaflet-container {
+  font:inherit;
+}
+
+.stage-map .leaflet-control-attribution {
+  font-size:var(--fs-xs);
+}
+
+.stage-map .leaflet-popup-content {
+  font-size:var(--fs-base);
+  line-height:1.4;
+}
+
+.stage-pin-wrap {
+  background:none;
+  border:0;
+  transition:opacity .2s;
+}
+
+@media (max-width:720px) {
+  .stage-map-body {
+    grid-template-columns:1fr;
+    padding:16px;
+  }
+
+  .stage-map-canvas {
+    min-height:20rem;
   }
 }

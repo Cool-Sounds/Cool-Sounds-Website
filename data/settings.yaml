@@ -1,5 +1,10 @@
 featured_year: 2027
 hero_note: Ein Dorf wird zur Bühne.
 festival_location: Weisenheim am Berg · Pfalz
+venue_name: Dorfplatz, Weisenheim am Berg
+venue_lat: '49.5135556'
+venue_lon: '8.1539167'
+map_tile_url: https://tile.openstreetmap.org/{z}/{x}/{y}.png
+map_attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende'
 palette: indigo
 live_demo: false

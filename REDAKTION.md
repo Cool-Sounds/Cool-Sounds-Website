@@ -16,6 +16,7 @@ Mit dem von der Administration freigegebenen GitHub-Konto anmelden, das CoolSoun
 - **06 · Über uns**: Text, Bild, Eckdaten, Team und Kontakt der Seite „Über uns“
 - **07 · Impressum**: Verantwortliche, Kontaktdaten und Rechtstexte (Link im Footer)
 - **08 · Sponsoren**: Logos mit Link für das laufende Sponsorenband über dem Footer
+- **09 · FAQ**: häufige Fragen und Antworten der Seite „FAQ“
 
 Der Login setzt einen GitHub-Account mit Zugriff auf das Repository voraus. Die Verantwortlichen verbinden das Repository einmalig mit Pages CMS. Danach arbeiten die Redakteurinnen und Redakteure in Formularen.
 
@@ -57,6 +58,7 @@ Neue Genres erscheinen nach dem Speichern des Bandprofils automatisch im passend
 
 1. **02 · Festival-Jahre & Timetable** öffnen und **New** wählen.
 2. **Titel** z. B. `CoolSounds 2028`, **Festivaljahr** `2028`, Datum und Untertitel eintragen.
+   Optional **Beginn (Uhrzeit)** im Format `HH:MM`: Danach richtet sich der Tage-Countdown („NOCH 62 TAGE“, am Festivaltag „HEUTE“) im Header und neben WANN auf der Festivalseite: Ab dieser Uhrzeit steht dort „JETZT LIVE“, nach dem letzten Auftritt wieder das Datum. Leer gelassen gilt der erste Auftritt im Timetable, solange es noch keinen gibt 18:00 Uhr.
 3. **Status** auf `In Vorbereitung` stellen. **Als Entwurf zurückhalten** nur einschalten, wenn die Ausgabe noch nicht veröffentlicht werden soll.
 4. Unter **Bands dieser Ausgabe** die bereits angelegten Künstler auswählen. **Noch keine Spielzeiten nötig.**
 5. **Save** drücken.
@@ -66,6 +68,8 @@ Das Jahr erscheint im Archiv unter `/years/2028/`. Seine Künstlerprofile verlin
 ## 3. Bühnen und Spielplan pflegen
 
 Im gleichen **Festivaljahr** nach unten zu **Bühnen und Auftrittszeiten** scrollen.
+
+**Bühnenkarte:** Jede Bühne kann eine **Adresse** sowie **Breitengrad** und **Längengrad** bekommen (auf openstreetmap.org per Rechtsklick → „Adresse anzeigen“ ablesen). Bühnen mit Koordinaten erscheinen unter dem Timetable in „WO SPIELT WAS?“: als Liste und, nach Klick auf **KARTE LADEN**, auf einer OpenStreetMap-Karte. Ohne Koordinaten bleibt der Bereich ausgeblendet. Kachel-Server und Kartennachweis lassen sich unter **04 · Website-Einstellungen** ändern.
 
 1. **Add item / Element hinzufügen** für die erste Bühne wählen.
 2. **Bühnenname** eingeben, beispielsweise `Bürgerhaus`. Eine Farbe ist optional.
@@ -113,7 +117,15 @@ Bühnen ohne eigene Farbe übernehmen automatisch die Farben der gewählten Pale
 
 ## 6. Texte der Festival-Seite ändern
 
-**03 · Festival-Seite** öffnen und Einleitung oder den Hinweis über dem Line-up direkt im Formular editieren. Die allgemeinen Hero-Kurztexte und der Festivalort stehen in den Website-Einstellungen.
+**03 · Festival-Seite** öffnen und Einleitung oder den Hinweis über dem Line-up direkt im Formular editieren. Die allgemeinen Hero-Kurztexte und der Festivalort stehen in den Website-Einstellungen. Dort stehen auch **Festivalort für Karten** sowie **Breitengrad** und **Längengrad** (derzeit Dorfplatz, Weisenheim am Berg). Damit wird „Weisenheim am Berg“ auf der Startseite und der Ort unter WO auf der Festivalseite zu einem Karten-Link: Ein Klick öffnet eine Auswahl Google Maps, Apple Karten oder OpenStreetMap. Koordinaten leer lassen entfernt die Links.
+
+**Banner-Video:** Unter **03 · Festival-Seite** läuft das **Banner-Video** ohne Ton in Schleife direkt unter „TURN IT UP“. Hochladen:
+
+1. **Banner-Video (MP4)**: MP4 mit H.264, ohne Tonspur, 5–15 Sekunden, möglichst unter 2 MB. Das Video füllt die ganze Bildschirmbreite (Höhe passt sich an), daher am besten 1920 px breit, sonst wirkt es unscharf.
+2. Optional **AV1-Version**: dasselbe Video als AV1-MP4 (kleiner). Browser ohne AV1 nehmen automatisch das MP4.
+3. **Banner-Vorschaubild**: das erste Bild des Videos in genau derselben Größe. Es erscheint, bis das Video lädt, und bleibt stehen bei Besuchern, die „Bewegung reduzieren“ eingestellt haben.
+
+Feld **Banner-Video** leeren entfernt den Banner.
 
 ## 7. News veröffentlichen
 
@@ -140,7 +152,11 @@ Die News erscheint unter `/news/`, neueste zuerst, und hat eine eigene Seite. **
 
 **08 · Sponsoren** öffnen und unter **Sponsoren** einen Eintrag hinzufügen: **Name**, **Logo** (am besten SVG oder PNG mit transparentem Hintergrund) und **Link** zur Website des Sponsors (mit `https://`). Die Logos laufen als Band über dem Footer jeder Seite durch; beim Draufzeigen hält das Band an, ein Klick öffnet die Sponsoren-Website in einem neuen Tab. Ohne Logo wird der Name angezeigt. **Ist kein Sponsor eingetragen, erscheint das Band gar nicht.**
 
-## 11. Veröffentlichen und Korrekturen
+## 11. FAQ pflegen
+
+**09 · FAQ** öffnen. Die Fragen sind in **Themenblöcke** gegliedert (z. B. Allgemeines, Programm, Anreise & Versorgung). Je Block gibt es eine Überschrift und eine Liste von **Fragen** mit Antwort. Blöcke und Fragen lassen sich hinzufügen, löschen und per Ziehen umsortieren. In Antworten sind **fett** und Links möglich, z. B. `[Timetable](/event/#timetable)`. Der **Schlusstext** steht unter den Fragen; daneben erscheint ein Button „Frage stellen“, der eine E-Mail an die Kontakt-E-Mail aus **06 · Über uns** öffnet. Die Seite liegt unter `/faq/` und ist im Hauptmenü verlinkt.
+
+## 12. Veröffentlichen und Korrekturen
 
 Die Redaktion speichert Änderungen im GitHub-Repository. Wenn GitHub Pages oder ein anderer Hosting-Anbieter mit dem Repository verbunden ist, erstellt dessen Build-Prozess die Webseite neu. Bei der mitgelieferten GitHub-Pages-Konfiguration erfolgt vorher automatisch eine **Inhaltsprüfung**.
 

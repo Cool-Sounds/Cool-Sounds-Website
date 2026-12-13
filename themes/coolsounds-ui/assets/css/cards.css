@@ -71,7 +71,7 @@
 }
 
 .artist-fallback strong {
-  font:900 min(clamp(35px,4.4vw,72px),calc(178cqw / var(--len,6)))/.86 var(--display);
+  font:900 min(clamp(2.25rem,4.4vw,4.5rem),calc(178cqw / var(--len,6)))/.86 var(--display);
   overflow-wrap:anywhere;
   text-transform:uppercase;
   letter-spacing:.01em;
@@ -84,7 +84,7 @@
   position:absolute;
   top:14px;
   right:14px;
-  font:900 22px var(--display);
+  font:900 1.5rem var(--display);
   color:inherit;
 }
 
@@ -96,7 +96,7 @@
 }
 
 .artist-info h3 {
-  font:900 clamp(27px,3vw,41px)/.93 var(--display);
+  font:900 clamp(1.75rem,3vw,2.75rem)/.93 var(--display);
   text-transform:uppercase;
   letter-spacing:.01em;
   margin:1px 0 10px;
@@ -107,7 +107,7 @@
 }
 
 .artist-info p {
-  font-size:11px;
+  font-size:var(--fs-sm);
   line-height:1.5;
   color:color-mix(in srgb,var(--ink) 75%,transparent);
   overflow:hidden;
@@ -123,7 +123,7 @@
   align-items:center;
   margin-top:auto;
   justify-content:space-between;
-  font-size:9px;
+  font-size:var(--fs-xs);
   font-weight:900;
   letter-spacing:.08em;
 }
@@ -160,7 +160,6 @@
   transition:transform .15s;
 }
 
-
 .year-tile:hover {
   transform:translateY(-4px);
 }
@@ -173,18 +172,18 @@
 .year-tile .year-top {
   display:flex;
   justify-content:space-between;
-  font-size:9px;
+  font-size:var(--fs-xs);
   font-weight:900;
   letter-spacing:.08em;
 }
 
 .year-tile .year-number {
-  font:900 clamp(51px,6vw,100px)/.72 var(--display);
+  font:900 clamp(3.5rem,6vw,7rem)/.72 var(--display);
   letter-spacing:.01em;
 }
 
 .year-tile .year-bottom {
-  font-size:10px;
+  font-size:var(--fs-sm);
   font-weight:700;
   min-height:15px;
 }
@@ -201,17 +200,17 @@
 }
 
 .lineup-empty .empty-asterisk {
-  font-size:55px;
+  font-size:3.5rem;
   color:var(--main);
   height:65px;
 }
 
 .lineup-empty strong {
-  font:900 46px var(--display);
+  font:900 3rem var(--display);
 }
 
 .lineup-empty p {
-  font-size:12px;
+  font-size:var(--fs-md);
   color:color-mix(in srgb,var(--ink) 72%,transparent);
 }
 
@@ -236,7 +235,7 @@
 
 .count-label {
   min-width:100px;
-  font-size:11px;
+  font-size:var(--fs-sm);
   font-weight:900;
 }
 
@@ -289,15 +288,11 @@
   }
 
   .artist-info h3 {
-    font-size:29px;
-  }
-
-  .artist-info p {
-    font-size:10px;
+    font-size:2rem;
   }
 
   .artist-fallback strong {
-    font-size:min(clamp(25px,8vw,62px),calc(178cqw / var(--len,6)));
+    font-size:min(clamp(1.75rem,8vw,4rem),calc(178cqw / var(--len,6)));
   }
 
   .years-grid {
@@ -309,7 +304,7 @@
   }
 
   .year-tile .year-number {
-    font-size:73px;
+    font-size:5rem;
   }
 
   .directory-tools {
@@ -332,11 +327,11 @@
   }
 
   .artist-info h3 {
-    font-size:24px;
+    font-size:1.5rem;
   }
 
   .year-tile .year-number {
-    font-size:60px;
+    font-size:4rem;
   }
 }
 

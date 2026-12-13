@@ -9,7 +9,7 @@
 {{- $years := slice -}}
 {{- range where site.RegularPages "Section" "years" -}}
   {{- if not (.Params.draft | default false) -}}
-    {{- $y := dict "year" (.Params.year | default 0) "status" (.Params.status | default "documented") "date" (.Params.event_date | default "") "dateLabel" (.Params.date_label | default "") "tagline" (.Params.tagline | default "") "note" (.Params.body_note | default "") "stages" (.Params.stages | default slice) "lineup" (.Params.lineup | default slice) "url" .RelPermalink -}}
+    {{- $y := dict "year" (.Params.year | default 0) "status" (.Params.status | default "documented") "date" (.Params.event_date | default "") "dateLabel" (.Params.date_label | default "") "startTime" (.Params.start_time | default "") "tagline" (.Params.tagline | default "") "note" (.Params.body_note | default "") "stages" (.Params.stages | default slice) "lineup" (.Params.lineup | default slice) "url" .RelPermalink -}}
     {{- $years = $years | append $y -}}
   {{- end -}}
 {{- end -}}

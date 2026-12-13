@@ -33,7 +33,7 @@
 
   <section class="panel-section band-story about-verein wada wada-mid" id="verein">
     <div><span class="kicker">02 / DER VEREIN</span>
-      <h2>DER<br><em>VEREIN.</em></h2>
+      <div class="verein-head"><h2>DER<br><em>VEREIN.</em></h2><div class="verein-logo">{{ partial "logo.html" (dict "variant" "verein") }}</div></div>
       {{- with .Params.verein_text }}<div class="band-body">{{ . | markdownify }}</div>{{ end }}
       {{- with $imp }}<div class="about-facts">
         {{- with .Params.verantwortlich }}<div class="info-row"><span>VEREIN</span><strong>{{ . }}</strong></div>{{ end }}

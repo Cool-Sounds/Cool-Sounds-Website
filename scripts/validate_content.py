@@ -45,8 +45,24 @@ if sp_file.is_file():
         if url and not str(url).startswith(('https://','http://','mailto:')):errors.append(f"{label} ({sponsor.get('name')}): link must start with https:// or mailto:")
         logo=sponsor.get('logo') or ''
         if logo and logo.startswith('/images/') and not (base/'static'/logo.lstrip('/')).is_file():warnings.append(f"{label} ({sponsor.get('name')}): logo not in repo: {logo}")
+event_file=base/'content/event/_index.md'
+if event_file.is_file():
+    try:ev=read(event_file)
+    except Exception as e:errors.append(f'event/_index.md: {e}');ev={}
+    for key in ('banner_video','banner_video_av1','banner_poster'):
+        f=ev.get(key) or ''
+        if f and f.startswith('/') and not (base/'static'/f.lstrip('/')).is_file():warnings.append(f'event: {key} not in repo: {f}')
+    if ev.get('banner_video_av1') and not ev.get('banner_video'):warnings.append('event: banner_video_av1 without banner_video is not shown; add the MP4 (H.264) too')
+    if ev.get('banner_video') and not ev.get('banner_poster'):warnings.append('event: banner_video has no banner_poster; size falls back to 16:9')
 settings=yaml.safe_load((base/'data/settings.yaml').read_text())
 current=int(settings.get('featured_year',0))
+for key,lo,hi in (('venue_lat',-90,90),('venue_lon',-180,180)):
+    value=settings.get(key)
+    if value in (None,''):continue
+    try:ok=lo<=float(value)<=hi
+    except ValueError:ok=False
+    if not ok:errors.append(f'settings: {key} must be a number between {lo} and {hi}')
+if bool(settings.get('venue_lat'))!=bool(settings.get('venue_lon')):errors.append('settings: venue_lat and venue_lon go together')
 years={}
 for path in (base/'content/years').glob('*.md'):
     if path.name=='_index.md':continue
@@ -58,10 +74,17 @@ for path in (base/'content/years').glob('*.md'):
     if y.get('event_date'):
         try:datetime.strptime(str(y['event_date']), '%Y-%m-%d')
         except ValueError:errors.append(f'{path.name}: event_date must be YYYY-MM-DD')
+    if y.get('start_time') and not time_re.fullmatch(str(y['start_time'])):errors.append(f'{path.name}: start_time must be HH:MM')
     refs=list(y.get('lineup') or [])
     for si,stage in enumerate(y.get('stages') or []):
         name=stage.get('name','').strip()
         if not name:errors.append(f'{year}: Stage {si+1} has no name')
+        if bool(stage.get('lat'))!=bool(stage.get('lon')):errors.append(f'{year} {name}: lat and lon go together')
+        for key,lo,hi in (('lat',-90,90),('lon',-180,180)):
+            if stage.get(key) in (None,''):continue
+            try:ok=lo<=float(stage[key])<=hi
+            except ValueError:ok=False
+            if not ok:errors.append(f'{year} {name}: {key} must be a number between {lo} and {hi}')
         occupied=[]
         stage_slots=stage.get('slots') or []
         year_slots=[slot for st in (y.get('stages') or []) for slot in (st.get('slots') or [])]

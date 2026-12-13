@@ -17,13 +17,13 @@
 }
 
 .footer-text {
-  font:700 22px/1.2 var(--body);
+  font:700 1.5rem/1.2 var(--body);
   padding-top:10px;
 }
 
 .footer-text small {
   display:block;
-  font:800 10px var(--body);
+  font:800 var(--fs-sm) var(--body);
   letter-spacing:.09em;
   margin-top:28px;
 }
@@ -33,7 +33,7 @@
   flex-direction:column;
   gap:14px;
   align-items:flex-start;
-  font-size:12px;
+  font-size:var(--fs-base);
   font-weight:900;
 }
 
@@ -47,7 +47,7 @@
   display:flex;
   justify-content:space-between;
   gap:30px;
-  font-size:9px;
+  font-size:var(--fs-xs);
   font-weight:800;
   letter-spacing:.07em;
 }
@@ -65,16 +65,15 @@
   }
 
   .footer-text {
-    font-size:16px;
+    font-size:var(--fs-md);
   }
 
   .footer-menu {
-    font-size:11px;
+    font-size:var(--fs-sm);
   }
 
   .footer-bottom {
     padding:20px 5%;
-    font-size:8px;
     flex-wrap:wrap;
   }
 }

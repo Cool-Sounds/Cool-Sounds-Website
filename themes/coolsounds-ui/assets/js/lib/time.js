@@ -47,3 +47,21 @@ export const countdown = (minutes) => (minutes < 1 ? 'WENIGER ALS 1 MIN' : `${Ma
 export const dayStart = (date) => Date.parse(String(date || '').substring(0, 10) + 'T00:00:00Z');
 
 export const DAY_MS = 86400000;
+
+/**
+ * Epoch milliseconds for a Berlin wall-clock time: `minute` minutes after
+ * midnight of `date` ("YYYY-MM-DD"; values >= 1440 run into the next day).
+ * Two correction passes settle the UTC offset, including DST switch days.
+ */
+export function berlinEpoch(date, minute) {
+  const wanted = dayStart(date) + minute * 60000;
+  let t = wanted;
+  for (let i = 0; i < 2; i++) {
+    const b = berlinNow(new Date(t));
+    t += wanted - (dayStart(b.date) + ((b.h * 60 + b.m) * 60 + b.s) * 1000);
+  }
+  return t;
+}
+
+/** Calendar days from today (Berlin) until `date` ("YYYY-MM-DD"); 0 on the day itself, negative afterwards. */
+export const daysUntil = (date, now = new Date()) => Math.round((dayStart(date) - dayStart(berlinNow(now).date)) / DAY_MS);

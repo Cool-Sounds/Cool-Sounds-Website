@@ -6,6 +6,13 @@
 
 html {
   scroll-behavior:smooth;
+  scroll-padding-top:5.75rem; /* keep anchor targets clear of the sticky header */
+}
+
+@media (max-width:720px) {
+  html {
+    scroll-padding-top:4.5625rem;
+  }
 }
 
 body {
@@ -13,6 +20,7 @@ body {
   background:var(--bright-light);
   color:var(--ink);
   font-family:var(--body);
+  font-size:var(--fs-md);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -68,6 +76,56 @@ p {
   color:var(--header-hover);
 }
 
+/* Venue map link + menu (partials/map-link.html, ui/map-menu.js). Opens below, aligned right; .map-menu-start aligns left. */
+.map-menu {
+  position:relative;
+  display:inline-block;
+}
+
+.map-link {
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:.2em;
+}
+
+.map-link:hover,
+.map-menu.open .map-link {
+  text-decoration-thickness:2px;
+}
+
+.map-menu-list {
+  position:absolute;
+  top:calc(100% + .5em);
+  right:0;
+  z-index:30;
+  display:flex;
+  flex-direction:column;
+  min-width:12em;
+  padding:.35em 0;
+  background:var(--white);
+  color:var(--ink);
+  box-shadow:0 .75em 1.5em color-mix(in srgb,var(--ink) 30%,transparent);
+  font:400 var(--fs-sm)/1.2 var(--accent);
+  letter-spacing:.02em;
+  text-align:left;
+  text-transform:none;
+  white-space:nowrap;
+}
+
+.map-menu-start .map-menu-list {
+  right:auto;
+  left:0;
+}
+
+.map-menu-list a {
+  padding:.7em 1em;
+}
+
+.map-menu-list a:hover,
+.map-menu-list a:focus-visible {
+  background:var(--bright-light);
+}
+
 /* Inside a colour set, hover uses the set's accent so it never matches the ground. */
 .under-link:hover {
   color:var(--wd-accent, var(--main));
@@ -75,14 +133,14 @@ p {
 
 .eyebrow,
 .kicker {
-  font-size:10px;
+  font-size:var(--fs-sm);
   letter-spacing:.16em;
   font-family:var(--accent);
   font-weight:400;
 }
 
 .button {
-  font-size:11px;
+  font-size:var(--fs-sm);
   letter-spacing:.02em;
   min-height:46px;
   padding:13px 20px;
@@ -100,7 +158,7 @@ p {
 }
 
 .button span {
-  font-size:19px;
+  font-size:var(--fs-lg);
   line-height:0;
 }
 
@@ -129,7 +187,7 @@ p {
   padding:13px 14px;
   background:var(--bright-light);
   border:1px solid color-mix(in srgb,var(--ink) 43%,transparent);
-  font-size:11px;
+  font-size:var(--fs-sm);
   font-weight:700;
   letter-spacing:.06em;
   color:var(--ink);
@@ -143,7 +201,6 @@ picture {
   .button {
     min-height:42px;
     padding:11px 12px;
-    font-size:10px;
   }
 }
 

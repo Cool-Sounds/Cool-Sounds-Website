@@ -5,6 +5,7 @@
  *   past edition with bands and switches between them (no live clock there).
  * - Filters (stage, text, genre, favourites) fade non-matching sets.
  * - Favourites are kept in localStorage and can be exported as .ics.
+ * - The stage map below (stage-map.js) follows the year and the stage filter.
  * - ?liveDemo=HH:MM simulates a time, only if live_demo is on in data/settings.yaml.
  */
 import { qs, qsa } from '../lib/dom.js';
@@ -16,6 +17,7 @@ import { buildCalendar, downloadText } from '../lib/ics.js';
 import { setupGenreFilter } from '../ui/genre-filter.js';
 import { stageFiltersHtml, emptyBoardHtml, boardHtml } from './board.js';
 import { renderLive, tickClock } from './live.js';
+import { createStageMap } from './stage-map.js';
 
 const SAVED_KEY = 'coolsounds-saved-acts-v3';
 
@@ -128,6 +130,7 @@ export function setupTimetable({ catalog, cards, page }) {
 
   // ---- main render
   const stageFilters = qs('#stage-filters');
+  const stageMap = createStageMap();
 
   function render() {
     const year = state.year;
@@ -174,6 +177,7 @@ export function setupTimetable({ catalog, cards, page }) {
       b.setAttribute('aria-pressed', String(on));
     });
     qs('#export-calendar').disabled = archive || savedCount === 0;
+    stageMap?.update(year, state.stage);
 
     if (!sets.length) {
       board.className = 'schedule-empty';

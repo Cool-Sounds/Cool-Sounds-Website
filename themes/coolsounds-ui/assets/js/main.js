@@ -9,6 +9,9 @@
 import { qs } from './lib/dom.js';
 import { readCatalog } from './lib/catalog.js';
 import { setupNav } from './ui/nav.js';
+import { setupCountdown } from './ui/countdown.js';
+import { setupMapMenus } from './ui/map-menu.js';
+import { setupBannerVideos } from './ui/banner-video.js';
 import { createCards } from './ui/cards.js';
 import { setupHome } from './pages/home.js';
 import { setupDirectory } from './pages/directory.js';
@@ -26,9 +29,12 @@ const PAGES = {
 };
 
 setupNav();
+setupMapMenus();
+setupBannerVideos();
 
 const catalog = readCatalog(qs('#catalog-data'));
 if (catalog) {
+  setupCountdown(catalog);
   const page = qs('main')?.dataset.page || 'home';
   const context = { catalog, cards: createCards(catalog), page };
   PAGES[page]?.(context);

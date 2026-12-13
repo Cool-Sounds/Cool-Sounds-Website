@@ -18,7 +18,7 @@
   border:1px solid color-mix(in srgb,var(--ink) 33%,transparent);
   background:transparent;
   color:var(--ink);
-  font:800 9px/1.05 var(--body);
+  font:800 var(--fs-xs)/1.05 var(--body);
   letter-spacing:.02em;
   text-transform:uppercase;
   white-space:nowrap;
@@ -38,18 +38,19 @@
 .timeline-genres {
   gap:3px;
   margin-top:4px;
-  flex-wrap:nowrap;
+  flex-wrap:wrap; /* tags that don't fit wrap to a second row, which max-height hides */
+  max-height:calc(.75rem * 1.05 + 7px); /* one tag row: text + padding + border; 2nd row starts 3px (gap) lower */
   width:100%;
   overflow:hidden;
 }
 
 .timeline-genres .genre-tag {
-  font-size:8px;
+  font-size:var(--fs-xs);
   min-height:16px;
   padding:2px 5px;
   background:var(--main-light);
   border-color:color-mix(in srgb,var(--ink) 34%,transparent);
-  flex-shrink:1;
+  display:block; /* block (not inline-flex) so a lone over-long first tag gets text-overflow:ellipsis */
 }
 
 .timeline-act.is-playing .timeline-genres .genre-tag {
@@ -63,7 +64,7 @@
 }
 
 .live-genre-tags .genre-tag {
-  font-size:8px;
+  font-size:var(--fs-xs);
   min-height:16px;
   padding:3px 6px;
   background:var(--bright-light);
@@ -82,7 +83,7 @@
 }
 
 .timeline-act.is-compact .timeline-genres .genre-tag {
-  font-size:8px;
+  font-size:var(--fs-xs);
   min-height:16px;
 }
 
@@ -108,12 +109,12 @@
 }
 
 .genre-filter-heading>span {
-  font:900 12px/1 var(--body);
+  font:900 var(--fs-base)/1 var(--body);
   letter-spacing:.085em;
 }
 
 .genre-filter-heading small {
-  font:800 9px/1 var(--body);
+  font:800 var(--fs-xs)/1 var(--body);
   letter-spacing:.08em;
   color:color-mix(in srgb,var(--ink) 74%,transparent);
 }
@@ -134,7 +135,7 @@
   padding:9px 10px 8px;
   background:var(--bright-light);
   color:var(--ink);
-  font:900 10px/1 var(--body);
+  font:900 var(--fs-sm)/1 var(--body);
   letter-spacing:.035em;
   text-transform:uppercase;
   cursor:pointer;
@@ -142,7 +143,7 @@
 }
 
 .genre-filter-button span {
-  font-size:9px;
+  font-size:var(--fs-xs);
   opacity:.66;
   font-weight:800;
 }
@@ -184,7 +185,7 @@
   background:var(--bright-light);
   border-left:4px solid color-mix(in srgb,var(--mid) 50%,#fff);
   color:var(--ink);
-  font:800 11px/1.45 var(--body);
+  font:800 var(--fs-sm)/1.45 var(--body);
 }
 
 .genre-filter-more {
@@ -196,17 +197,13 @@
 
 @media (max-width:720px) {
   .genre-tag {
-    font-size:8px;
+    font-size:var(--fs-xs);
     min-height:16px;
     padding:3px 5px;
   }
 
   .artist-genre-tags {
     margin-bottom:8px;
-  }
-
-  .timeline-genres .genre-tag {
-    font-size:8px;
   }
 
   .genre-filter {
@@ -220,11 +217,11 @@
 
   .genre-filter-button {
     padding:9px 8px;
-    font-size:9px;
+    font-size:var(--fs-xs);
   }
 
   .genre-filter-heading small {
-    font-size:8px;
+    font-size:var(--fs-xs);
   }
 
   .schedule-genre-panel {

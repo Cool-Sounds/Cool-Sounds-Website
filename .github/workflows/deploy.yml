@@ -28,6 +28,10 @@ jobs:
           node scripts/test_genre_logic.mjs
           node scripts/test_filter_logic.mjs
           node scripts/test_module_structure.cjs
+      - name: Optimize SVGs (embedded images -> WebP, path rounding)
+        run: |
+          pip install Pillow
+          python scripts/optimize_svg.py static/images
       - uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: '0.170.1'

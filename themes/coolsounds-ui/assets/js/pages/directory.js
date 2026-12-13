@@ -1,4 +1,4 @@
-/** Band directory on /bands/ and /archiv/: text search + genre filter. */
+/** Year strip (archive) and band directory (/bands/): text search + genre filter. */
 import { qs } from '../lib/dom.js';
 import { byName } from '../lib/text.js';
 import { matchesGenres, searchText } from '../lib/genres.js';
@@ -9,6 +9,7 @@ export function setupDirectory({ catalog, cards }) {
   cards.renderYears(qs('#year-strip'));
 
   const grid = qs('#archive-grid');
+  if (!grid) return;
   const field = qs('#artist-search');
   const empty = qs('#archive-empty');
   const count = qs('#artist-count');

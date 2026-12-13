@@ -20,7 +20,7 @@
   display:flex;
   justify-content:space-between;
   gap:20px;
-  font-size:10px;
+  font-size:var(--fs-sm);
   letter-spacing:.11em;
   font-weight:800;
 }
@@ -41,7 +41,7 @@
 .event-info-grid h2,
 .directory-tools h2,
 .band-story h2 {
-  font:900 clamp(68px,9.5vw,144px)/.78 var(--display);
+  font:900 clamp(4.5rem,9.5vw,9rem)/.78 var(--display);
   letter-spacing:.01em;
   margin:22px 0 0;
 }
@@ -61,14 +61,14 @@
 }
 
 .section-side p {
-  font-size:13px;
+  font-size:var(--fs-md);
   line-height:1.7;
   color:color-mix(in srgb,var(--ink) 79%,transparent);
   margin-bottom:29px;
 }
 
 .under-link {
-  font-size:11px;
+  font-size:var(--fs-sm);
   font-weight:900;
   letter-spacing:.03em;
   border-bottom:2px solid currentColor;
@@ -99,7 +99,7 @@
 
   .section-heading h2,
   .directory-tools h2 {
-    font-size:clamp(65px,17vw,125px);
+    font-size:clamp(4.5rem,17vw,8rem);
     margin-top:18px;
   }
 
@@ -110,7 +110,7 @@
   }
 
   .section-side p {
-    font-size:12px;
+    font-size:var(--fs-base);
     margin-bottom:14px;
   }
 }

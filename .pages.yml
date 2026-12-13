@@ -25,6 +25,12 @@ media:
     output: /images/sponsors
     rename: safe
     extensions: [svg, png, webp, jpg, jpeg]
+  - name: videos
+    label: Videos
+    input: static/videos
+    output: /videos
+    rename: safe
+    extensions: [mp4]
   - name: dokumente
     label: Dokumente
     input: static/files
@@ -144,6 +150,11 @@ content:
         type: string
         required: false
         description: "z. B. 19. Februar 2028"
+      - name: start_time
+        label: Beginn (Uhrzeit)
+        type: string
+        required: false
+        description: "HH:MM, z. B. 18:00. Ziel des Countdowns im Header. Leer lassen: erster Auftritt im Timetable, sonst 18:00."
       - name: tagline
         label: Untertitel
         type: string
@@ -195,6 +206,21 @@ content:
             type: string
             required: false
             description: "Optional. Leer lassen, dann folgt die Bühnenfarbe der gewählten Farbpalette. Eigene Farbe als Hex-Wert, z. B. #F68C50."
+          - name: address
+            label: Adresse der Bühne
+            type: string
+            required: false
+            description: "z. B. Hauptstraße 47. Steht in der Bühnenkarte unter dem Timetable."
+          - name: lat
+            label: Breitengrad der Bühne
+            type: string
+            required: false
+            description: "z. B. 49.5139510. Auf openstreetmap.org per Rechtsklick → „Adresse anzeigen“ ablesen. Mit Längengrad erscheint die Bühne auf der Karte."
+          - name: lon
+            label: Längengrad der Bühne
+            type: string
+            required: false
+            description: "z. B. 8.1529225"
           - name: slots
             label: Auftritte dieser Bühne
             type: object
@@ -248,6 +274,27 @@ content:
         label: Beschreibung über dem Line-up
         type: text
         required: false
+      - name: banner_video
+        label: Banner-Video (MP4)
+        type: file
+        required: false
+        options:
+          media: videos
+        description: "Läuft ohne Ton in Schleife unter „TURN IT UP“. MP4 mit H.264 (läuft in jedem Browser), ohne Tonspur, kurz (5–15 s) und möglichst unter 2 MB. Füllt die ganze Bildschirmbreite, daher am besten 1920 px breit, sonst wirkt es unscharf. Leer = kein Banner."
+      - name: banner_video_av1
+        label: Banner-Video, AV1-Version (optional)
+        type: file
+        required: false
+        options:
+          media: videos
+        description: "Optional: dasselbe Video als AV1-MP4. Kleinere Datei, Browser ohne AV1 nehmen automatisch das MP4 oben. Leer lassen, wenn es keine AV1-Version gibt."
+      - name: banner_poster
+        label: Banner-Vorschaubild
+        type: image
+        required: false
+        options:
+          media: festivalfotos
+        description: "Erstes Bild des Videos in genau derselben Größe (WebP, JPG oder PNG). Erscheint, bis das Video lädt, und dauerhaft bei Besuchern mit reduzierter Bewegung. Legt auch das Seitenverhältnis fest."
       - name: body
         label: Zusätzliche redaktionelle Notizen (derzeit nicht öffentlich sichtbar)
         type: rich-text
@@ -272,6 +319,31 @@ content:
         label: Ort
         type: string
         required: false
+      - name: venue_name
+        label: Festivalort für Karten
+        type: string
+        required: false
+        description: "Name der Markierung in Apple Karten, z. B. Dorfplatz, Weisenheim am Berg."
+      - name: venue_lat
+        label: Breitengrad des Festivalorts
+        type: string
+        required: false
+        description: "z. B. 49.5135556. Koordinaten z. B. auf openstreetmap.org per Rechtsklick → „Adresse anzeigen“ ablesen."
+      - name: venue_lon
+        label: Längengrad des Festivalorts
+        type: string
+        required: false
+        description: "z. B. 8.1539167. Mit Breitengrad verlinkt das den Ort auf Startseite und Festivalseite (Google Maps, Apple Karten, OpenStreetMap); leer = kein Link."
+      - name: map_tile_url
+        label: Kartenkacheln (Bühnenkarte)
+        type: string
+        required: false
+        description: "Kachel-Server der Bühnenkarte unter dem Timetable. Standard: https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+      - name: map_attribution
+        label: Kartennachweis (Bühnenkarte)
+        type: string
+        required: false
+        description: "Pflicht-Nachweis des Kachel-Anbieters, HTML erlaubt. Standard: © OpenStreetMap-Mitwirkende."
       - name: ticket_url
         label: Ticket-Link (falls vorhanden)
         type: string
@@ -668,3 +740,56 @@ content:
             required: false
             pattern: "^((https?://|mailto:).+)?$"
             description: "Website mit https:// (oder E-Mail als mailto:name@beispiel.de). Leer lassen, wenn das Logo nicht verlinkt werden soll."
+
+  - name: faq
+    label: "09 · FAQ"
+    type: file
+    path: content/faq/_index.md
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Seitentitel
+        type: string
+        required: true
+        description: "Erscheint im Browser-Tab."
+      - name: intro
+        label: Einleitung im Kopfbereich
+        type: text
+        required: false
+      - name: groups
+        label: Themenblöcke
+        type: object
+        required: false
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        description: "Je Block eine Überschrift (z. B. Anreise & Versorgung) und beliebig viele Fragen. Reihenfolge von Blöcken und Fragen per Ziehen ändern."
+        fields:
+          - name: title
+            label: Überschrift des Blocks
+            type: string
+            required: true
+          - name: items
+            label: Fragen
+            type: object
+            required: false
+            list:
+              collapsible:
+                collapsed: true
+                summary: "{question}"
+            fields:
+              - name: question
+                label: Frage
+                type: string
+                required: true
+              - name: answer
+                label: Antwort
+                type: text
+                required: true
+                description: "**fett** und Links sind möglich, z. B. [Timetable](/event/#timetable)."
+      - name: outro
+        label: Schlusstext
+        type: text
+        required: false
+        description: "Steht unter den Fragen. Daneben erscheint ein Button „Frage stellen“ mit der Kontakt-E-Mail aus „06 · Über uns“."

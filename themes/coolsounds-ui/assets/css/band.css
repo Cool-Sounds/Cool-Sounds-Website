@@ -9,7 +9,7 @@
 .band-crumb {
   display:flex;
   justify-content:space-between;
-  font-size:10px;
+  font-size:var(--fs-sm);
   font-weight:900;
   letter-spacing:.1em;
   margin-bottom:40px;
@@ -47,7 +47,7 @@
   justify-content:center;
   align-items:center;
   text-align:center;
-  font:900 clamp(70px,10vw,155px)/.73 var(--display);
+  font:900 clamp(4.5rem,10vw,10rem)/.73 var(--display);
   color:var(--mid-ink);
   position:relative;
 }
@@ -56,7 +56,7 @@
   position:absolute;
   right:10%;
   top:10%;
-  font-size:70px;
+  font-size:4.5rem;
   color:var(--bright);
 }
 
@@ -65,7 +65,7 @@
 }
 
 .band-profile-title h1 {
-  font:900 min(clamp(90px,13vw,196px),calc(165cqw / var(--len,6)))/.74 var(--display);
+  font:900 min(clamp(6rem,13vw,13rem),calc(165cqw / var(--len,6)))/.74 var(--display);
   text-transform:uppercase;
   overflow-wrap:anywhere;
   margin:25px 0;
@@ -79,7 +79,7 @@
 }
 
 .band-profile-title p {
-  font-size:15px;
+  font-size:var(--fs-md);
   line-height:1.7;
   max-width:490px;
 }
@@ -91,12 +91,12 @@
 }
 
 .band-story h2 {
-  font-size:clamp(66px,8.7vw,125px);
+  font-size:clamp(4.5rem,8.7vw,8rem);
   margin:25px 0;
 }
 
 .band-body {
-  font-size:14px;
+  font-size:var(--fs-md);
   line-height:1.9;
   max-width:720px;
 }
@@ -111,7 +111,7 @@
 .band-links a {
   background:var(--bright);
   padding:11px 14px;
-  font-size:11px;
+  font-size:var(--fs-sm);
   font-weight:900;
 }
 
@@ -157,7 +157,7 @@
   }
 
   .band-profile-title h1 {
-    font-size:min(clamp(85px,16vw,160px),calc(165cqw / var(--len,6)));
+    font-size:min(clamp(5.5rem,16vw,10rem),calc(165cqw / var(--len,6)));
   }
 
   .band-story {

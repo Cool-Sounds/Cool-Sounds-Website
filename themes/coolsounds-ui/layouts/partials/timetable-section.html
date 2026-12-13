@@ -15,4 +15,20 @@
  <div class="schedule-overflow" tabindex="0" aria-label="Timetable horizontal scrollbar"><div id="schedule-grid" class="schedule-grid"></div></div>
  <div class="schedule-footer"><small>↔ AUF KLEINEN DISPLAYS SEITLICH SCROLLEN</small><button id="export-calendar" type="button" disabled>KALENDER EXPORTIEREN ↗</button></div>
  <p id="schedule-disclaimer" class="schedule-disclaimer"></p>
-</div></section>
+</div>
+{{- /* Stage map: filled by timetable/stage-map.js from the stages' lat/lon in the CMS; hidden while no stage has coordinates. */ -}}
+{{- $s := hugo.Data.settings -}}
+{{- $leafletJs := resources.Get "vendor/leaflet/leaflet.js" | fingerprint "sha384" -}}
+{{- $leafletCss := resources.Get "vendor/leaflet/leaflet.css" | fingerprint "sha384" }}
+<section class="stage-map" id="stage-map" aria-labelledby="stage-map-title" hidden
+ data-leaflet-js="{{ $leafletJs.RelPermalink }}" data-leaflet-js-integrity="{{ $leafletJs.Data.Integrity }}"
+ data-leaflet-css="{{ $leafletCss.RelPermalink }}" data-leaflet-css-integrity="{{ $leafletCss.Data.Integrity }}"
+ data-tiles="{{ $s.map_tile_url | default "https://tile.openstreetmap.org/{z}/{x}/{y}.png" }}"
+ data-attribution="{{ $s.map_attribution | default "&copy; OpenStreetMap-Mitwirkende" }}">
+ <div class="stage-map-head"><span class="kicker">BÜHNEN IM DORF</span><h3 id="stage-map-title">WO SPIELT WAS?</h3></div>
+ <div class="stage-map-body">
+  <ol class="stage-map-list" id="stage-map-list"></ol>
+  <div class="stage-map-canvas" id="stage-map-canvas"><button type="button" id="stage-map-load" class="button button-dark">KARTE LADEN <span aria-hidden="true">↓</span></button><small>Die Karte lädt Kacheln von OpenStreetMap. Dabei wird deine IP-Adresse an die OpenStreetMap Foundation übertragen. Deine Zustimmung merkt sich dieser Browser.</small></div>
+ </div>
+</section>
+</section>

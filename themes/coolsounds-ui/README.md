@@ -11,7 +11,7 @@ Imported from `hugo.toml` as `coolsounds-ui`. This module owns the **client UI**
   | `home.css`, `inner-pages.css` | Home page blocks, inner page heroes |
   | `cards.css`, `band.css`, `genres.css` | Artist cards and grids, band profile, genre chips and filter |
   | `timetable.css` | Stage timetable and live dashboard |
-  | `logo.css`, `ice-hero.css` | CSS-only logo and its ice effects |
+  | `logo.css`, `ice-hero.css` | Logo (`static/images/brand/coolsounds-logo-festival.svg` / `-verein.svg`) and its ice effects |
   | `news.css`, `about.css`, `legal.css`, `sponsors.css` | News, Über uns, Impressum, sponsor strip |
   | `colour-sets.css` | Per-section colour sets by role (`wada wada-main|bright|mid`), loaded last |
 

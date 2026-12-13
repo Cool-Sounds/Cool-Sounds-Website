@@ -55,6 +55,7 @@ Primary routes:
 | `/bands/<slug>/` | Artist profile |
 | `/archiv/` | Past editions: timetable + lineup per year, band directory |
 | `/news/` | News posts, newest first (CMS collection `content/news/`) |
+| `/faq/` | FAQ, grouped questions as accordions (CMS file `content/faq/_index.md`) |
 | `/ueber-uns/` | About page (CMS file `content/ueber-uns/_index.md`) |
 | `/impressum/` | Legal notice, linked from the footer (CMS file `content/impressum/_index.md`) |
 | `/years/2026/` | Actual 2026 lineup with 5-stage timetable |
@@ -71,6 +72,7 @@ content/years/2027.md        # Upcoming edition
 content/event/_index.md      # Editable texts for the event page
 content/news/                # One Markdown file per news post (YYYY-MM-DD-slug.md)
 content/ueber-uns/_index.md  # About page: intro, photo, text, facts, team, contact
+content/faq/_index.md        # FAQ: question groups, answers, outro
 content/impressum/_index.md  # Impressum: responsible party, contacts, legal text
 data/settings.yaml           # Featured year, location, hero text, live_demo switch
 data/sponsors.yaml           # Sponsor logo strip above the footer (hidden when empty)
@@ -85,6 +87,8 @@ themes/coolsounds-ui/        # Local Hugo UI module (templates + assets)
   assets/js/main.js         # JS entry; lib/ (pure logic), ui/, pages/, timetable/
 scripts/validate_content.py  # Checks editorial references and time collisions
 scripts/test_*.mjs           # JS behaviour tests (test_live_logic needs a Hugo build first)
+scripts/build_snowflake.py   # Draws the snowflake from PARAMS into logo, favicon, touch icon, share image
+scripts/optimize_svg.py      # Shrinks SVGs under static/images (runs in CI before the build)
 ```
 
 ### Example data (simplified)
@@ -116,6 +120,7 @@ year: 2028
 status: upcoming
 event_date: '2028-02-19'
 date_label: 19. Februar 2028
+start_time: '18:00'   # optional: when the day countdown switches to JETZT LIVE (default: first set, else 18:00)
 lineup: [j31]
 stages:
   - name: Bürgerhaus

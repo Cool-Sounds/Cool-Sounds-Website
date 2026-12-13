@@ -43,6 +43,13 @@
   --display: 'Saira Extra Condensed','Liberation Sans Narrow','DejaVu Sans Condensed',sans-serif;
   --body: 'Saira',Arial,sans-serif;
   --accent: 'Russo One','Saira',Arial,sans-serif;
+
+  /* Text sizes (rem: follows the browser's font setting). Headlines use rem/clamp() directly. */
+  --fs-xs: .85rem;    /* 12px: tags, meta */
+  --fs-sm: .9rem;   /* 14px: labels, nav, buttons */
+  --fs-base: 1rem;    /* 16px: small copy */
+  --fs-md: 1.125rem;  /* 18px: body text */
+  --fs-lg: 1.25rem;   /* 20px: lead text */
 }
 
 /* ---- Palette "indigo": Sanzo Wada plates 139, 155 and 211,

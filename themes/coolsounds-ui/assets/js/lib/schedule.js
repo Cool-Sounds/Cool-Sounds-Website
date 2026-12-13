@@ -3,7 +3,7 @@
  * absolute start/end minutes, and finds "now" on that scale.
  */
 import { norm } from './text.js';
-import { toMinute, berlinNow, dayStart, DAY_MS } from './time.js';
+import { toMinute, berlinNow, berlinEpoch, daysUntil, dayStart, DAY_MS } from './time.js';
 
 /** Default stage colours: CSS tokens from the active palette (tokens.css), used when a stage has no colour in the CMS. */
 export const STAGE_COLORS = ['var(--stage-1)', 'var(--stage-2)', 'var(--stage-3)', 'var(--stage-4)', 'var(--stage-5)'];
@@ -59,3 +59,51 @@ export function currentPosition(year, bySlug, { testClock = null, now = new Date
 
 /** Bands that have at least one set in the given list (unique, CMS order). */
 export const bandsWithSets = (sets) => [...new Map(sets.filter((a) => a.band).map((a) => [a.band.slug, a.band])).values()];
+
+/** Start used when an edition has neither a start_time nor timetable sets yet. */
+export const DEFAULT_START = '18:00';
+
+/**
+ * Festival window as epoch ms {start, end}, or null without a date.
+ * Start: the CMS start_time, else the first set, else DEFAULT_START.
+ * End: the last set's end, else six hours after the start.
+ */
+export function festivalWindow(year) {
+  if (!year?.date) return null;
+  const sets = normalizeSlots(year);
+  const custom = toMinute(year.startTime);
+  const first = sets.length ? Math.min(...sets.map((a) => a.start)) : toMinute(DEFAULT_START);
+  const start = Number.isFinite(custom) ? custom : first;
+  const last = sets.length ? Math.max(...sets.map((a) => a.end)) : start + 6 * 60;
+  return { start: berlinEpoch(year.date, start), end: berlinEpoch(year.date, Math.max(last, start + 60)) };
+}
+
+/** Countdown text at `now`: "NOCH 62 TAGE", "NOCH 1 TAG", "HEUTE", "JETZT LIVE", or '' once the festival is over. */
+export function countdownLabel(year, now = new Date()) {
+  const festival = festivalWindow(year);
+  if (!festival || now.getTime() >= festival.end) return '';
+  if (now.getTime() >= festival.start) return 'JETZT LIVE';
+  const days = daysUntil(year.date, now);
+  return days <= 0 ? 'HEUTE' : `NOCH ${days} ${days === 1 ? 'TAG' : 'TAGE'}`;
+}
+
+/**
+ * Stages of a year that have coordinates, for the stage map:
+ * [{ name, address, lat, lon, color, number }] (number = stage position, 1-based, as in the timetable).
+ */
+export function stagePoints(year) {
+  const coord = (value, limit) => {
+    const n = String(value ?? '').trim() === '' ? NaN : Number(value);
+    return Number.isFinite(n) && Math.abs(n) <= limit ? n : NaN;
+  };
+  return (year?.stages || [])
+    .map((stage, i) => ({
+      name: stage.name,
+      address: stage.address || '',
+      lat: coord(stage.lat, 90),
+      lon: coord(stage.lon, 180),
+      color: stageColor(stage, i),
+      number: i + 1,
+    }))
+    .filter((p) => p.name && Number.isFinite(p.lat) && Number.isFinite(p.lon));
+}

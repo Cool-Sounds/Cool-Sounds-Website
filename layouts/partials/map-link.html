@@ -1,0 +1,13 @@
+{{- /* Festival venue map link (data/settings.yaml: venue_name, venue_lat, venue_lon).
+  Call with (dict "text" "…" "align" "start"); align "start" opens the menu to the right (default: to the left).
+  Without JS the link opens OpenStreetMap; ui/map-menu.js turns it into a menu: Google Maps, Apple Maps, OpenStreetMap.
+  Without coordinates only the text renders. */ -}}
+{{- $s := hugo.Data.settings -}}
+{{- if and $s.venue_lat $s.venue_lon -}}
+{{- $lat := printf "%v" $s.venue_lat -}}{{- $lon := printf "%v" $s.venue_lon -}}
+{{- $name := $s.venue_name | default $s.festival_location -}}
+{{- $osm := printf "https://www.openstreetmap.org/?mlat=%s&mlon=%s#map=18/%s/%s" $lat $lon $lat $lon -}}
+<span class="map-menu{{ if eq $.align "start" }} map-menu-start{{ end }}"><a class="map-link" href="{{ $osm }}" target="_blank" rel="noopener" data-map-menu>{{ $.text }}<span aria-hidden="true"> ↗</span><span class="visually-hidden"> – Karte: {{ $name }}</span></a><span class="map-menu-list" hidden><a href="https://www.google.com/maps/search/?api=1&query={{ $lat }},{{ $lon }}" target="_blank" rel="noopener">Google Maps</a><a href="https://maps.apple.com/?ll={{ $lat }},{{ $lon }}&q={{ $name }}" target="_blank" rel="noopener">Apple Karten</a><a href="{{ $osm }}" target="_blank" rel="noopener">OpenStreetMap</a></span></span>
+{{- else -}}
+{{ $.text }}
+{{- end -}}

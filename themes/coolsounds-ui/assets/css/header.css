@@ -6,8 +6,9 @@
   align-items:center;
   padding:0 4.1%;
   background:var(--header-bg);
-  position:relative;
-  z-index:20;
+  position:sticky;
+  top:0;
+  z-index:50;
   border-bottom:1px solid var(--header-line);
   gap:30px;
   color:var(--header-fg);
@@ -27,7 +28,7 @@
 }
 
 .nav a {
-  font-size:11px;
+  font-size:var(--fs-sm);
   white-space:nowrap;
   letter-spacing:.03em;
   font-family:var(--accent);
@@ -41,7 +42,7 @@
   align-items:center;
   gap:23px;
   padding:0 15px;
-  font-size:11px;
+  font-size:var(--fs-sm);
   border-radius:2px;
   margin-left:15px;
   white-space:nowrap;
@@ -50,15 +51,44 @@
   color:var(--cta-fg);
 }
 
-.nav-cta span {
-  font-size:19px;
+.nav-cta-arrow {
+  font-size:var(--fs-lg);
+}
+
+/* Countdown (ui/countdown.js): "NOCH 62 TAGE" / "JETZT LIVE". The live dot is shared with .countdown-badge. */
+.nav-cta-label {
+  display:flex;
+  align-items:center;
+  gap:.6em;
+  white-space:nowrap;
+}
+
+.nav-cta.is-live .nav-cta-label:before,
+.countdown-badge.is-live:before {
+  content:'';
+  width:.55em;
+  height:.55em;
+  border-radius:50%;
+  background:currentColor;
+  animation:ctaPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes ctaPulse {
+  50% { opacity:.25; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .nav-cta.is-live .nav-cta-label:before,
+  .countdown-badge.is-live:before {
+    animation:none;
+  }
 }
 
 .nav-toggle {
   display:none;
   background:transparent;
   border:0;
-  font-size:25px;
+  font-size:1.75rem;
   margin-left:auto;
   color:var(--header-fg);
 }
@@ -100,6 +130,8 @@
     flex-direction:column;
     align-items:stretch;
     gap:0;
+    max-height:calc(100dvh - 4.5625rem);
+    overflow-y:auto;
   }
 
   .nav.open {
@@ -109,6 +141,6 @@
   .nav a {
     padding:12px 0;
     border-bottom:1px solid var(--line);
-    font-size:16px;
+    font-size:var(--fs-md);
   }
 }

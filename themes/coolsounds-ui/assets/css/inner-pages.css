@@ -19,7 +19,7 @@
 }
 
 .inner-hero h1 {
-  font:900 clamp(135px,19vw,290px)/.72 var(--display);
+  font:900 clamp(9rem,19vw,18rem)/.72 var(--display);
   letter-spacing:.01em;
   margin:0;
 }
@@ -45,26 +45,26 @@
 }
 
 .inner-bottom strong {
-  font:900 33px var(--display);
+  font:900 2.25rem var(--display);
   display:block;
 }
 
 .inner-bottom small {
   display:block;
-  font-size:10px;
+  font-size:var(--fs-sm);
   letter-spacing:.1em;
   margin-bottom:8px;
 }
 
 .inner-hero-text {
   max-width:300px;
-  font:700 clamp(18px,3vw,36px)/1.15 var(--body);
+  font:700 clamp(1.125rem,3vw,2.25rem)/1.3 var(--body);
   color:#fff;
 }
 
 .inner-hero-text small {
   display:block;
-  font-size:13px;
+  font-size:var(--fs-md);
   margin-top:25px;
 }
 
@@ -97,7 +97,7 @@
 }
 
 .event-info-grid h2 {
-  font-size:clamp(80px,10vw,155px);
+  font-size:clamp(5rem,10vw,10rem);
 }
 
 .event-info-grid>div {
@@ -106,7 +106,7 @@
 
 .event-info-grid p {
   line-height:1.75;
-  font-size:14px;
+  font-size:var(--fs-md);
   margin-bottom:46px;
   max-width:460px;
 }
@@ -120,14 +120,48 @@
 }
 
 .info-row span {
-  font-size:11px;
+  font-size:var(--fs-sm);
   font-weight:900;
   letter-spacing:.08em;
 }
 
 .info-row strong {
   text-align:right;
-  font-size:13px;
+  font-size:var(--fs-md);
+}
+
+/* Days left, next to WANN (ui/countdown.js fills it and removes [hidden]). */
+.countdown-badge {
+  display:inline-flex;
+  align-items:center;
+  gap:.5em;
+  margin-left:.75em;
+  padding:.3em .6em;
+  vertical-align:.1em;
+  background:var(--main);
+  color:var(--white);
+  font:400 var(--fs-xs)/1 var(--accent);
+  letter-spacing:.06em;
+  white-space:nowrap;
+}
+
+/* Festival banner video between the TURN IT UP hero and the details
+   (CMS: 03 · Festival-Seite; ui/banner-video.js starts it unless reduced motion
+   is requested). Full bleed: always the full page width, height follows the
+   video's own aspect ratio (from the poster's width/height attributes). */
+.event-video {
+  line-height:0;
+}
+
+.event-video video {
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:cover;
+}
+
+.event-video video:not([width]) {
+  aspect-ratio:16/9;
 }
 
 .event-inner .inner-hero-grid {
@@ -146,7 +180,7 @@
   }
 
   .inner-top {
-    font-size:8px;
+    font-size:var(--fs-xs);
   }
 
   .inner-hero-grid {
@@ -154,7 +188,7 @@
   }
 
   .inner-hero h1 {
-    font-size:clamp(90px,21vw,180px);
+    font-size:clamp(6rem,21vw,12rem);
   }
 
   .inner-hero h1 b {
@@ -162,7 +196,7 @@
   }
 
   .inner-hero-text {
-    font-size:18px;
+    font-size:var(--fs-md);
     max-width:155px;
   }
 
@@ -175,11 +209,11 @@
   }
 
   .inner-bottom strong {
-    font-size:25px;
+    font-size:1.75rem;
   }
 
   .inner-bottom .button {
-    font-size:10px;
+    font-size:var(--fs-sm);
   }
 
   .event-info-grid {
@@ -187,7 +221,7 @@
   }
 
   .event-info-grid h2 {
-    font-size:clamp(72px,15vw,120px);
+    font-size:clamp(4.5rem,15vw,8rem);
   }
 
   .event-info-grid>div {
