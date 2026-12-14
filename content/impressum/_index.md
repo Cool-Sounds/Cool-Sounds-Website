@@ -127,7 +127,7 @@ Sie haben nach Maßgabe der gesetzlichen Voraussetzungen das Recht auf Auskunft 
 
 Stand: Dezember 2026. Die Erklärung wird bei Änderungen der Webseite oder Datenverarbeitung angepasst.
 
-**Datenschutzinformationen für Festivalbesucher**
+# **Datenschutzinformationen für Festivalbesucher**
 
 COOLSOUNDS Kulturverein e. V., c/o Jürgen Menge, Waldstraße 54, 67273 Weisenheim am Berg  
 
