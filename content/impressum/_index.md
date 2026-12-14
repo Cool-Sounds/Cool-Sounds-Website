@@ -17,9 +17,7 @@ webseite:
 
 Angaben gemäß § 5 DDG und § 18 MStV
 
-COOLSOUNDS Kulturverein e. V., c/o Jürgen Menge, Waldstraße 54, 67273 Weisenheim am Berg
-
-Deutschland
+COOLSOUNDS Kulturverein e. V., c/o Jürgen Menge, Waldstraße 54, 67273 Weisenheim am Berg Deutschland
 
 **Vertretungsberechtigter Vorstand gemäß § 26 BGB**
 
@@ -35,9 +33,7 @@ Jedes Vorstandsmitglied ist einzelvertretungsberechtigt.
 
 **Kontakt**
 
-E-Mail: [blue-eyes-wab@t-online.de](mailto:blue-eyes-wab@t-online.de)
-
-Internet: [www.coolsounds.de](http://www.coolsounds.de)
+E-Mail: [blue-eyes-wab@t-online.de  /](mailto:blue-eyes-wab@t-online.de) Internet: [www.coolsounds.de](http://www.coolsounds.de)
 
 **Registereintrag**
 
@@ -55,9 +51,7 @@ Sabine Zimmermann
 
 **1. Verantwortlicher**
 
-COOLSOUNDS Kulturverein e. V., c/o Jürgen Menge, Waldstraße 54, 67273 Weisenheim am Berg
-
-E-Mail: [blue-eyes-wab@t-online.de](mailto:blue-eyes-wab@t-online.de) · 
+COOLSOUNDS Kulturverein e. V., c/o Jürgen Menge, Waldstraße 54, 67273 Weisenheim am Berg E-Mail: [blue-eyes-wab@t-online.de](mailto:blue-eyes-wab@t-online.de) · 
 
 Vertreten durch den vertretungsberechtigten Vorstand.
 
@@ -119,9 +113,7 @@ Stand: Dezember 2026. Die Erklärung wird bei Änderungen der Webseite oder Date
 
 **Datenschutzinformationen für Festivalbesucher**
 
-COOLSOUNDS Kulturverein e. V., c/o Jürgen Menge, Waldstraße 54, 67273 Weisenheim am Berg
-
-E-Mail: [blue-eyes-wab@t-online.de](mailto:blue-eyes-wab@t-online.de) 
+COOLSOUNDS Kulturverein e. V., c/o Jürgen Menge, Waldstraße 54, 67273 Weisenheim am Berg, E-Mail: [blue-eyes-wab@t-online.de](mailto:blue-eyes-wab@t-online.de) 
 
 Auf unseren fünf Bühnen und im Veranstaltungsbereich fertigen wir Foto- und Videoaufnahmen zur Dokumentation des Festivals, zur Förderung des kulturellen Lebens und zur Öffentlichkeitsarbeit an. Aufnahmen können auf der Vereinswebseite, Instagram, Facebook und im Rahmen der Presseberichterstattung veröffentlicht werden. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO nach Interessenabwägung; bei erforderlicher Einwilligung lit. a. Bildnisrechte werden berücksichtigt.
 
