@@ -6,13 +6,11 @@ kontakt:
   name: Jürgen Menge
   strasse: Waldstraße 54
   ort: 67273 Weisenheim am Berg
-  telefon: 0173 3408576
   email: blue-eyes-wab@t-online.de
 webseite:
   name: Sabine Zimmermann
   strasse: Neuweg 10
   ort: 67273 Weisenheim am Berg
-  telefon: 0170 6371494
   email: sakrazi@icloud.com
 ---
 # **Impressum**
@@ -123,7 +121,7 @@ Stand: Dezember 2026. Die Erklärung wird bei Änderungen der Webseite oder Date
 
 COOLSOUNDS Kulturverein e. V., c/o Jürgen Menge, Waldstraße 54, 67273 Weisenheim am Berg
 
-E-Mail: [blue-eyes-wab@t-online.de](mailto:blue-eyes-wab@t-online.de) · Telefon: \[Telefonnummer\]
+E-Mail: [blue-eyes-wab@t-online.de](mailto:blue-eyes-wab@t-online.de) 
 
 Auf unseren fünf Bühnen und im Veranstaltungsbereich fertigen wir Foto- und Videoaufnahmen zur Dokumentation des Festivals, zur Förderung des kulturellen Lebens und zur Öffentlichkeitsarbeit an. Aufnahmen können auf der Vereinswebseite, Instagram, Facebook und im Rahmen der Presseberichterstattung veröffentlicht werden. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO nach Interessenabwägung; bei erforderlicher Einwilligung lit. a. Bildnisrechte werden berücksichtigt.
 
