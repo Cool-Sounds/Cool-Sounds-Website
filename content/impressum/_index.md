@@ -1,5 +1,5 @@
 ---
-title: Impressum
+title: Impressum & Datenschutz
 verantwortlich: Coolsounds Kulturverein e.V. Weisenheim am Berg
 vorsitz: Jürgen Menge
 kontakt:
