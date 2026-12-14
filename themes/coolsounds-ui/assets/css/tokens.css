@@ -40,9 +40,9 @@
   --tone-2-bg: var(--main);   --tone-2-fg: var(--white);
 
   /* Type */
-  --display: 'Saira Extra Condensed','Liberation Sans Narrow','DejaVu Sans Condensed',sans-serif;
-  --body: 'Saira',Arial,sans-serif;
-  --accent: 'Russo One','Saira',Arial,sans-serif;
+  --display: 'CS Asterisk','Saira Extra Condensed','Liberation Sans Narrow','DejaVu Sans Condensed',sans-serif;
+  --body: 'CS Asterisk','Saira',Arial,sans-serif;
+  --accent: 'CS Asterisk','Russo One','Saira',Arial,sans-serif;
 
   /* Text sizes (rem: follows the browser's font setting). Headlines use rem/clamp() directly. */
   --fs-xs: .85rem;    /* 12px: tags, meta */

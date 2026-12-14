@@ -9,7 +9,7 @@ import { buildCalendar } from '../themes/coolsounds-ui/assets/js/lib/ics.js';
 
 const root = new URL('..', import.meta.url).pathname;
 const pub = process.env.PUBLIC_DIR || root + 'public';
-const html = readFileSync(pub + '/event/index.html', 'utf8');
+const html = readFileSync(pub + '/index.html', 'utf8');
 const match = html.match(/<script[^>]*\bid="?catalog-data"?[^>]*>([\s\S]*?)<\/script>/);
 assert.ok(match, 'Embedded catalog missing in built event page');
 const catalog = createCatalog(JSON.parse(match[1]));

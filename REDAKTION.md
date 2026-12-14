@@ -10,8 +10,8 @@ Mit dem von der Administration freigegebenen GitHub-Konto anmelden, das CoolSoun
 
 - **01 · Bands & Künstler**: Bandprofil, Foto, Beschreibung, Musikrichtung, Links
 - **02 · Festival-Jahre & Timetable**: Ausgabe, Jahrgang, Bühne, Band und Uhrzeiten
-- **03 · Festival-Seite**: öffentliche Einleitungstexte
-- **04 · Website-Einstellungen**: welches Jahr aktuell auf Startseite und Eventseite steht
+- **03 · Startseite (Festival)**: öffentliche Einleitungstexte und Banner-Video
+- **04 · Website-Einstellungen**: welches Jahr aktuell auf der Startseite steht
 - **05 · News**: Neuigkeiten mit Datum, Bild, Teaser und Text
 - **06 · Über uns**: Text, Bild, Eckdaten, Team und Kontakt der Seite „Über uns“
 - **07 · Impressum**: Verantwortliche, Kontaktdaten und Rechtstexte (Link im Footer)
@@ -27,8 +27,7 @@ Der Login setzt einen GitHub-Account mit Zugriff auf das Repository voraus. Die 
 3. Bei **Bandfoto** das Bild vom Rechner hochladen oder ein bestehendes Bild auswählen.
 4. **Musikrichtungen / Genre-Tags**, **Kurztext** und **Bandbeschreibung** ausfüllen. Mehrere Stile einfach mit Komma trennen, z. B. `Indie, Pop, Rock`.
 5. Website-, Instagram- und Spotify-Links bei Bedarf hinterlegen. Alle Links mit `https://` beginnen.
-6. Optional **Auf Startseite zeigen** aktivieren.
-7. **Save** drücken.
+6. **Save** drücken.
 
 Die Band hat eine eigene Seite unter `/bands/<bandname>/`. Ein Foto ist optional: Fehlt es, sieht man eine typografische CoolSounds-Karte statt eines kaputten Bildes. Das **Foto bleibt beim selben Bandprofil**, auch wenn die Band in mehreren Jahren spielt.
 
@@ -58,7 +57,7 @@ Neue Genres erscheinen nach dem Speichern des Bandprofils automatisch im passend
 
 1. **02 · Festival-Jahre & Timetable** öffnen und **New** wählen.
 2. **Titel** z. B. `CoolSounds 2028`, **Festivaljahr** `2028`, Datum und Untertitel eintragen.
-   Optional **Beginn (Uhrzeit)** im Format `HH:MM`: Danach richtet sich der Tage-Countdown („NOCH 62 TAGE“, am Festivaltag „HEUTE“) im Header und neben WANN auf der Festivalseite: Ab dieser Uhrzeit steht dort „JETZT LIVE“, nach dem letzten Auftritt wieder das Datum. Leer gelassen gilt der erste Auftritt im Timetable, solange es noch keinen gibt 18:00 Uhr.
+   Optional **Beginn (Uhrzeit)** im Format `HH:MM`: Danach richtet sich der Tage-Countdown („NOCH 62 TAGE“, am Festivaltag „HEUTE“) im Header und neben WANN auf der Startseite: Ab dieser Uhrzeit steht dort „JETZT LIVE“, nach dem letzten Auftritt wieder das Datum. Leer gelassen gilt der erste Auftritt im Timetable, solange es noch keinen gibt 18:00 Uhr.
 3. **Status** auf `In Vorbereitung` stellen. **Als Entwurf zurückhalten** nur einschalten, wenn die Ausgabe noch nicht veröffentlicht werden soll.
 4. Unter **Bands dieser Ausgabe** die bereits angelegten Künstler auswählen. **Noch keine Spielzeiten nötig.**
 5. **Save** drücken.
@@ -92,7 +91,7 @@ Der Timetable zeigt **automatisch die aktuelle Uhrzeit und die gerade auftretend
 - Zwischen den Konzerten zeigt die Box die **nächsten Bands**. Vor dem Festival und nach dessen Ende gibt es einen passenden neutralen Status.
 - Die Informationen stammen immer aus den normalen Feldern **Band + Start + Ende** im CMS. Änderungen an Zeiten erscheinen nach dem nächsten Website-Build automatisch auf der Seite.
 
-**Vorab selbst ausprobieren (Testmodus):** Der Testmodus ist standardmäßig **aus**. Zum Proben unter **04 · Website-Einstellungen** den Schalter **Live-Demo (Testmodus) erlauben** einschalten und speichern. Danach die Eventseite öffnen und `?liveDemo=19:35` an die URL anhängen, z. B. `/event/?liveDemo=19:35`. Der Browser simuliert dann 19:35 Uhr im Timetable des **aktuellen** Jahres; die Webseite markiert die Anzeige deutlich als **SIMULATION**. Ist der Timetable des aktuellen Jahres noch leer, gibt es nichts zu simulieren. Nach dem Proben den Schalter wieder ausschalten. Die Eventseite zeigt **immer nur das aktuelle Jahr**; vergangene Timetables stehen im **Archiv**.
+**Vorab selbst ausprobieren (Testmodus):** Der Testmodus ist standardmäßig **aus**. Zum Proben unter **04 · Website-Einstellungen** den Schalter **Live-Demo (Testmodus) erlauben** einschalten und speichern. Danach die Startseite öffnen und `?liveDemo=19:35` an die URL anhängen, z. B. `/?liveDemo=19:35`. Der Browser simuliert dann 19:35 Uhr im Timetable des **aktuellen** Jahres; die Webseite markiert die Anzeige deutlich als **SIMULATION**. Ist der Timetable des aktuellen Jahres noch leer, gibt es nichts zu simulieren. Nach dem Proben den Schalter wieder ausschalten. Die Startseite zeigt **immer nur das aktuelle Jahr**; vergangene Timetables stehen im **Archiv**.
 
 **Falls ein Konzert über Mitternacht geht:** Start z. B. `23:40`, Ende `00:20` eintragen. Das System behandelt das Ende automatisch als nächsten Kalendertag. Sets, die erst nach Mitternacht beginnen (`00:30`), werden bei Festivalabenden mit vorhergehenden Nachmittags-/Abendauftritten ebenfalls dem Folgetag zugeordnet.
 
@@ -102,9 +101,9 @@ Der Timetable zeigt **automatisch die aktuelle Uhrzeit und die gerade auftretend
 
 Erst wenn das neue Jahr erstellt wurde, **04 · Website-Einstellungen** öffnen und bei **Aktuelles Festivaljahr** die neue Jahreszahl eintragen (z. B. `2028`). **Save** drücken.
 
-Danach zeigen die Startseite, die Hauptnavigation, die Eventseite und der neue Timetable auf diese Ausgabe. **Alte Jahre bleiben automatisch im Archiv:** Unter `/archiv/` lässt sich jede vergangene Ausgabe auswählen, mit Timetable (falls Bühnen und Zeiten eingetragen sind) und Line-up.
+Danach zeigen die Startseite, die Hauptnavigation und der Timetable auf diese Ausgabe. **Alte Jahre bleiben automatisch im Archiv:** Unter `/archiv/` lässt sich jede vergangene Ausgabe auswählen, mit Timetable (falls Bühnen und Zeiten eingetragen sind) und Line-up.
 
-**Startseite, Bereich „Meet the Noise“:** zeigt immer zwei Reihen zufälliger Bands. Bis 14 Tage nach dem Festivaldatum des aktuellen Jahres kommen sie aus dessen Line-up (ist es noch kürzer, wird mit Archiv-Bands aufgefüllt), danach aus allen Jahren.
+**Startseite, Bereich „Who's playing?“:** zeigt eine Reihe zufälliger Bands aus dem Line-up des aktuellen Jahres, ohne Genre-Filter. Ist das Line-up länger, führt ein Button zum ganzen Line-up auf der Jahresseite.
 
 ## Farbpalette wechseln
 
@@ -115,11 +114,11 @@ Unter **04 · Website-Einstellungen → Farbpalette** lässt sich das Farbschema
 
 Bühnen ohne eigene Farbe übernehmen automatisch die Farben der gewählten Palette.
 
-## 6. Texte der Festival-Seite ändern
+## 6. Texte der Startseite ändern
 
-**03 · Festival-Seite** öffnen und Einleitung oder den Hinweis über dem Line-up direkt im Formular editieren. Die allgemeinen Hero-Kurztexte und der Festivalort stehen in den Website-Einstellungen. Dort stehen auch **Festivalort für Karten** sowie **Breitengrad** und **Längengrad** (derzeit Dorfplatz, Weisenheim am Berg). Damit wird „Weisenheim am Berg“ auf der Startseite und der Ort unter WO auf der Festivalseite zu einem Karten-Link: Ein Klick öffnet eine Auswahl Google Maps, Apple Karten oder OpenStreetMap. Koordinaten leer lassen entfernt die Links.
+**03 · Startseite (Festival)** öffnen und Einleitung oder den Hinweis über dem Line-up direkt im Formular editieren. Die allgemeinen Hero-Kurztexte und der Festivalort stehen in den Website-Einstellungen. Dort stehen auch **Festivalort für Karten** sowie **Breitengrad** und **Längengrad** (derzeit Dorfplatz, Weisenheim am Berg). Damit wird der Ort unter WO auf der Startseite zu einem Karten-Link: Ein Klick öffnet eine Auswahl Google Maps, Apple Karten oder OpenStreetMap. Koordinaten leer lassen entfernt die Links.
 
-**Banner-Video:** Unter **03 · Festival-Seite** läuft das **Banner-Video** ohne Ton in Schleife direkt unter „TURN IT UP“. Hochladen:
+**Banner-Video:** Unter **03 · Startseite (Festival)** läuft das **Banner-Video** ohne Ton in Schleife direkt unter „TURN IT UP“. Hochladen:
 
 1. **Banner-Video (MP4)**: MP4 mit H.264, ohne Tonspur, 5–15 Sekunden, möglichst unter 2 MB. Das Video füllt die ganze Bildschirmbreite (Höhe passt sich an), daher am besten 1920 px breit, sonst wirkt es unscharf.
 2. Optional **AV1-Version**: dasselbe Video als AV1-MP4 (kleiner). Browser ohne AV1 nehmen automatisch das MP4.
@@ -154,7 +153,7 @@ Die News erscheint unter `/news/`, neueste zuerst, und hat eine eigene Seite. **
 
 ## 11. FAQ pflegen
 
-**09 · FAQ** öffnen. Die Fragen sind in **Themenblöcke** gegliedert (z. B. Allgemeines, Programm, Anreise & Versorgung). Je Block gibt es eine Überschrift und eine Liste von **Fragen** mit Antwort. Blöcke und Fragen lassen sich hinzufügen, löschen und per Ziehen umsortieren. In Antworten sind **fett** und Links möglich, z. B. `[Timetable](/event/#timetable)`. Der **Schlusstext** steht unter den Fragen; daneben erscheint ein Button „Frage stellen“, der eine E-Mail an die Kontakt-E-Mail aus **06 · Über uns** öffnet. Die Seite liegt unter `/faq/` und ist im Hauptmenü verlinkt.
+**09 · FAQ** öffnen. Die Fragen sind in **Themenblöcke** gegliedert (z. B. Allgemeines, Programm, Anreise & Versorgung). Je Block gibt es eine Überschrift und eine Liste von **Fragen** mit Antwort. Blöcke und Fragen lassen sich hinzufügen, löschen und per Ziehen umsortieren. In Antworten sind **fett** und Links möglich, z. B. `[Timetable](/#timetable)`. Der **Schlusstext** steht unter den Fragen; daneben erscheint ein Button „Frage stellen“, der eine E-Mail an die Kontakt-E-Mail aus **06 · Über uns** öffnet. Die Seite liegt unter `/faq/` und ist im Hauptmenü verlinkt.
 
 ## 12. Veröffentlichen und Korrekturen
 

@@ -1,6 +1,5 @@
 /* Shared section chrome: panel padding, section headings, kicker rows, page-hero chrome. */
 
-.hero:before,
 .inner-hero:before {
   content:'';
   position:absolute;
@@ -12,8 +11,6 @@
   mask-image:linear-gradient(120deg,transparent 30%,var(--ink) 100%);
 }
 
-.hero-eyebrow,
-.hero-end,
 .inner-top,
 .inner-bottom {
   position:relative;

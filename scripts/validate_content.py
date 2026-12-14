@@ -45,10 +45,10 @@ if sp_file.is_file():
         if url and not str(url).startswith(('https://','http://','mailto:')):errors.append(f"{label} ({sponsor.get('name')}): link must start with https:// or mailto:")
         logo=sponsor.get('logo') or ''
         if logo and logo.startswith('/images/') and not (base/'static'/logo.lstrip('/')).is_file():warnings.append(f"{label} ({sponsor.get('name')}): logo not in repo: {logo}")
-event_file=base/'content/event/_index.md'
+event_file=base/'content/_index.md'
 if event_file.is_file():
     try:ev=read(event_file)
-    except Exception as e:errors.append(f'event/_index.md: {e}');ev={}
+    except Exception as e:errors.append(f'_index.md: {e}');ev={}
     for key in ('banner_video','banner_video_av1','banner_poster'):
         f=ev.get(key) or ''
         if f and f.startswith('/') and not (base/'static'/f.lstrip('/')).is_file():warnings.append(f'event: {key} not in repo: {f}')

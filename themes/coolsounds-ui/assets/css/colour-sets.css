@@ -87,8 +87,7 @@
 .wada .inner-bottom,
 .wada .info-row,
 .wada .about-cta,
-.wada .legal-grid,
-.wada .hero-end {
+.wada .legal-grid {
   border-color:var(--wd-line);
 }
 
@@ -101,11 +100,6 @@
 .wada .button-plain {
   color:var(--wd-fg);
   border-color:var(--wd-line);
-}
-
-.wada .statement-circle {
-  color:var(--wd-accent-2);
-  opacity:.45;
 }
 
 .wada .helfer-roles li {
@@ -122,10 +116,6 @@
 }
 
 .wada.about-bands .about-cta small {
-  color:var(--wd-accent);
-}
-
-.marquee.wada .marquee-run b {
   color:var(--wd-accent);
 }
 

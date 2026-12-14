@@ -9,7 +9,7 @@ groups:
       - question: Kostet das Festival Eintritt?
         answer: Nein, der Eintritt ist frei. CoolSounds ist ein Non-Profit-Projekt. Während des Festivals bitten wir um freiwillige Spenden, die an Bands, Künstler und Techniker gehen.
       - question: Wo findet das Festival statt?
-        answer: Mitten im Ortskern von Weisenheim am Berg (67273). Die fünf Bühnen liegen nah beieinander und sind bequem zu Fuß erreichbar. Alle Bühnen findest du auf der Karte unter dem [Timetable](/event/#timetable).
+        answer: Mitten im Ortskern von Weisenheim am Berg (67273). Die fünf Bühnen liegen nah beieinander und sind bequem zu Fuß erreichbar. Alle Bühnen findest du auf der Karte unter dem [Timetable](/#timetable).
       - question: Ist das Festival drinnen oder draußen?
         answer: Beides. Alle Bühnen sind überdacht, teils in Scheunen oder Hallen, aber so offen, dass du auch von draußen zuschauen kannst. Zieh dich warm an.
       - question: Ab welchem Alter darf ich kommen?
@@ -19,13 +19,13 @@ groups:
       - question: Gibt es Toiletten?
         answer: Ja, am Dorfplatz, im Bürgerhaus und im Weingut Sippel.
       - question: Wann steht das Line-up fest?
-        answer: Das endgültige Line-up steht etwa zwei Wochen vor dem Festival auf der [Festival-Seite](/event/). Kurzfristige Änderungen sind bis zum Festivaltag möglich.
+        answer: Das endgültige Line-up steht etwa zwei Wochen vor dem Festival auf der [Festival-Seite](/). Kurzfristige Änderungen sind bis zum Festivaltag möglich.
   - title: Programm
     items:
       - question: Wie lange spielt eine Band?
         answer: Jeder Act spielt 20 Minuten, danach folgen 10 Minuten Umbaupause. Damit der Zeitplan hält, gibt es keine Zugaben.
       - question: Kann ich zwischen den Bühnen wechseln?
-        answer: Ja, jederzeit. Im [Timetable](/event/#timetable) siehst du, wer wann auf welcher Bühne spielt, und kannst dir deine eigene Route zusammenstellen.
+        answer: Ja, jederzeit. Im [Timetable](/#timetable) siehst du, wer wann auf welcher Bühne spielt, und kannst dir deine eigene Route zusammenstellen.
       - question: Welche Musik erwartet mich?
         answer: Rund 40 Bands und Solo-Acts von Indie-Pop über Rock und Pop bis Heavy Metal, mit Covern und eigenen Songs. Good music, no rules.
   - title: Anreise & Versorgung

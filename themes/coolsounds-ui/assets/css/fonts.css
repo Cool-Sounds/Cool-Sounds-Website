@@ -1,5 +1,16 @@
 /* Self-hosted fonts (SIL OFL 1.1, see /fonts/OFL.txt). No external requests. */
 
+/* ✳ (U+2733) only, first in every font stack (tokens.css). Without it phones draw ✳
+   as a colour emoji. Built by scripts/build_asterisk.py; loads only where ✳ appears. */
+@font-face {
+  font-family:'CS Asterisk';
+  font-style:normal;
+  font-weight:100 900;
+  font-display:block;
+  src:url('../fonts/cs-asterisk.woff2') format('woff2');
+  unicode-range:U+2733;
+}
+
 @font-face {
   font-family:'Russo One';
   font-style:normal;

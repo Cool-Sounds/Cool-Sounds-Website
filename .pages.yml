@@ -106,7 +106,7 @@ content:
         label: Hervorheben (derzeit ohne Wirkung)
         type: boolean
         required: false
-        description: "Die Startseite zeigt automatisch zufällige Bands des aktuellen Jahres bzw. nach dem Festival aus dem Archiv."
+        description: "Die Startseite zeigt automatisch eine Reihe zufälliger Bands des aktuellen Jahres."
       - name: draft
         label: Profil verstecken
         type: boolean
@@ -257,9 +257,9 @@ content:
         required: false
 
   - name: event
-    label: "03 · Festival-Seite"
+    label: "03 · Startseite (Festival)"
     type: file
-    path: content/event/_index.md
+    path: content/_index.md
     format: yaml-frontmatter
     fields:
       - name: title
@@ -267,7 +267,7 @@ content:
         type: string
         required: true
       - name: intro
-        label: Einleitung auf der Festival-Seite
+        label: Einleitung auf der Startseite
         type: text
         required: false
       - name: lineup_intro
@@ -312,7 +312,7 @@ content:
         required: true
         description: "Beim Start einer neuen Ausgabe hier das Jahr umstellen, z. B. 2028."
       - name: hero_note
-        label: Hero-Kurztext
+        label: Hero-Kurztext (derzeit ohne Wirkung)
         type: string
         required: false
       - name: festival_location
@@ -333,7 +333,7 @@ content:
         label: Längengrad des Festivalorts
         type: string
         required: false
-        description: "z. B. 8.1539167. Mit Breitengrad verlinkt das den Ort auf Startseite und Festivalseite (Google Maps, Apple Karten, OpenStreetMap); leer = kein Link."
+        description: "z. B. 8.1539167. Mit Breitengrad verlinkt das den Ort auf der Startseite (Google Maps, Apple Karten, OpenStreetMap); leer = kein Link."
       - name: map_tile_url
         label: Kartenkacheln (Bühnenkarte)
         type: string
@@ -371,7 +371,7 @@ content:
         type: boolean
         required: false
         default: false
-        description: "Nur zum Proben einschalten. Wenn aktiv, simuliert /event/?liveDemo=19:35 eine Uhrzeit im Timetable des aktuellen Jahres. Danach wieder ausschalten."
+        description: "Nur zum Proben einschalten. Wenn aktiv, simuliert /?liveDemo=19:35 eine Uhrzeit im Timetable des aktuellen Jahres. Danach wieder ausschalten."
 
   - name: news
     label: "05 · News"
@@ -787,7 +787,7 @@ content:
                 label: Antwort
                 type: text
                 required: true
-                description: "**fett** und Links sind möglich, z. B. [Timetable](/event/#timetable)."
+                description: "**fett** und Links sind möglich, z. B. [Timetable](/#timetable)."
       - name: outro
         label: Schlusstext
         type: text

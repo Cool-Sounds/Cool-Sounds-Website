@@ -1,27 +1,40 @@
-/** Lineup grids with a genre filter: event page (current year) and year pages. */
+/**
+ * Lineup grids. Festival home page: one row of random acts from the current year,
+ * no filter. Year pages: the full lineup with a genre filter.
+ */
 import { qs } from '../lib/dom.js';
 import { matchesGenres } from '../lib/genres.js';
 import { setupGenreFilter } from '../ui/genre-filter.js';
 
+const shuffle = (list) => {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+};
+
 export function setupEventLineup({ catalog, cards }) {
   const lineup = catalog.getLineup(catalog.current);
+  const pool = shuffle(lineup);
+  const grid = qs('#event-lineup-grid');
+  const more = qs('#event-lineup-more');
   const empty = qs('#event-lineup-empty');
-  const defaultEmpty = empty?.innerHTML;
-  const genres = setupGenreFilter('#lineup-genre-filter', () => lineup, draw);
+  if (empty) empty.hidden = lineup.length > 0;
 
-  function draw() {
-    const filtered = lineup.filter((b) => matchesGenres(b.genre, genres.selected));
-    cards.drawCards(qs('#event-lineup-grid'), filtered);
-    if (empty) {
-      empty.hidden = filtered.length > 0;
-      const noMatch = lineup.length && genres.selected.size && !filtered.length;
-      empty.innerHTML = noMatch
-        ? '<strong>NO MATCH.</strong><p>Keine Bands für diese Genre-Auswahl. Wähle andere Tags oder ALLE.</p>'
-        : defaultEmpty;
-    }
-    genres.render();
-  }
-  draw();
+  // One grid row: as many cards as the grid has columns at this width.
+  let shownColumns = 0;
+  const drawRow = () => {
+    if (!grid) return;
+    const columns = Math.max(1, getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length);
+    if (columns === shownColumns) return;
+    shownColumns = columns;
+    cards.drawCards(grid, pool.slice(0, columns));
+    if (more) more.hidden = lineup.length <= columns;
+  };
+  drawRow();
+  addEventListener('resize', drawRow);
 
   if (lineup.length) {
     qs('#event-lineup-desc').textContent = `${lineup.length} Artists für ${catalog.currentYear} gelistet.`;

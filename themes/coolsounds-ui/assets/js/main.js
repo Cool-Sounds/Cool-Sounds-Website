@@ -13,14 +13,12 @@ import { setupCountdown } from './ui/countdown.js';
 import { setupMapMenus } from './ui/map-menu.js';
 import { setupBannerVideos } from './ui/banner-video.js';
 import { createCards } from './ui/cards.js';
-import { setupHome } from './pages/home.js';
 import { setupDirectory } from './pages/directory.js';
 import { setupEventLineup, setupYearLineup } from './pages/lineup.js';
 import { setupBand } from './pages/band.js';
 import { setupTimetable } from './timetable/timetable.js';
 
 const PAGES = {
-  home: setupHome,
   archive: setupDirectory,
   bands: setupDirectory,
   event: setupEventLineup,
@@ -35,7 +33,7 @@ setupBannerVideos();
 const catalog = readCatalog(qs('#catalog-data'));
 if (catalog) {
   setupCountdown(catalog);
-  const page = qs('main')?.dataset.page || 'home';
+  const page = qs('main')?.dataset.page;
   const context = { catalog, cards: createCards(catalog), page };
   PAGES[page]?.(context);
   setupTimetable(context);

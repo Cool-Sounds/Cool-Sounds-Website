@@ -1,0 +1,3 @@
+# The festival page used to live at /event/; it is now the home page.
+/event / 301
+/event/ / 301
