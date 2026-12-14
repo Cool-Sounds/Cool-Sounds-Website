@@ -51,7 +51,19 @@ Sabine Zimmermann, Neuweg 10, 67273 Weisenheim am Berg
 
 Sabine Zimmermann
 
-# Datenschutzerklärung
+# **Einvernehmliche Klärung von Anliegen und Streitigkeiten**
+
+Der COOLSOUNDS Kulturverein e. V. wird durch ehrenamtliches Engagement getragen. Wir legen großen Wert auf einen respektvollen und konstruktiven Umgang miteinander.
+
+Sollten Inhalte oder die Gestaltung unserer Webseite Rechte Dritter verletzen oder Anlass zu Beanstandungen geben, bitten wir darum, zunächst unmittelbar mit uns Kontakt aufzunehmen.
+
+Wir werden berechtigte Anliegen sorgfältig prüfen und uns um eine zeitnahe und einvernehmliche Lösung bemühen.
+
+Auch bei sonstigen Meinungsverschiedenheiten sind wir grundsätzlich offen für eine außergerichtliche Klärung, gegebenenfalls unter Einbeziehung einer neutralen vermittelnden Person.
+
+Gesetzliche Rechte und Rechtsbehelfe bleiben hiervon unberührt.
+
+# **Datenschutzerklärung**
 
 **1. Verantwortlicher**
 
