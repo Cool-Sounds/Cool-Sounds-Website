@@ -8,4 +8,4 @@ banner_video: /videos/banner-h264.mp4
 banner_video_av1: /videos/banner-av1.mp4
 banner_poster: /images/festival/banner-poster.webp
 ---
-Das nächste CoolSounds Festival findet in Weisenheim am Berg statt.
+Das nächste COOLSOUNDS Festival findet in Weisenheim am Berg statt.
