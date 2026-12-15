@@ -63,6 +63,7 @@ Primary routes:
 | `/faq/` | FAQ, grouped questions as accordions (CMS file `content/faq/_index.md`) |
 | `/ueber-uns/` | About page (CMS file `content/ueber-uns/_index.md`) |
 | `/impressum/` | Legal notice, linked from the footer (CMS file `content/impressum/_index.md`) |
+| `/datenschutz/` | Privacy policy with file downloads, linked from the footer (CMS file `content/datenschutz/_index.md`) |
 | `/years/2026/` | Actual 2026 lineup with 5-stage timetable |
 | `/years/2027/` | Upcoming edition, currently with unpublished lineup |
 
@@ -78,7 +79,8 @@ content/_index.md            # Editable texts for the festival (home) page
 content/news/                # One Markdown file per news post (YYYY-MM-DD-slug.md)
 content/ueber-uns/_index.md  # About page: intro, photo, text, facts, team, contact
 content/faq/_index.md        # FAQ: question groups, answers, outro
-content/impressum/_index.md  # Impressum: responsible party, contacts, legal text
+content/impressum/_index.md  # Impressum: one free-text body
+content/datenschutz/_index.md # Datenschutz: free-text body + downloads list
 data/settings.yaml           # Featured year, location, hero text, live_demo switch
 data/sponsors.yaml           # Sponsor logo strip above the footer (hidden when empty)
 static/images/bands/         # Uploaded photos

@@ -1,6 +1,5 @@
 {{ define "main" }}
 {{- $mail := .Params.contact_email -}}
-{{- $imp := site.GetPage "/impressum" -}}
 {{- $form := .Params.beitrittsformular | default "" | strings.TrimPrefix "/" | strings.TrimPrefix "static/" -}}
 {{- $year := site.GetPage (printf "/years/%v" hugo.Data.settings.featured_year) -}}
 {{- $enc := "%20" -}}
@@ -35,8 +34,8 @@
     <div><span class="kicker">02 / DER VEREIN</span>
       <div class="verein-head"><h2>DER<br><em>VEREIN.</em></h2><div class="verein-logo">{{ partial "logo.html" (dict "variant" "verein") }}</div></div>
       {{- with .Params.verein_text }}<div class="band-body">{{ . | markdownify }}</div>{{ end }}
-      {{- with $imp }}<div class="about-facts">
-        {{- with .Params.verantwortlich }}<div class="info-row"><span>VEREIN</span><strong>{{ . }}</strong></div>{{ end }}
+      {{- if or .Params.verein_name .Params.vorsitz }}<div class="about-facts">
+        {{- with .Params.verein_name }}<div class="info-row"><span>VEREIN</span><strong>{{ . }}</strong></div>{{ end }}
         {{- with .Params.vorsitz }}<div class="info-row"><span>VORSITZ</span><strong>{{ . }}</strong></div>{{ end -}}
       </div>{{ end }}
     </div>
@@ -45,9 +44,9 @@
       {{- with .Params.beitritt_text }}<p>{{ . }}</p>{{ end }}
       {{- if $form }}
       <a class="button button-acid" href="{{ $form | relURL }}" download>MITGLIEDSANTRAG (PDF) <span>↓</span></a>
-      {{- with $imp }}{{ with .Params.kontakt }}
-      <p class="verein-send">Ausgefüllten und unterschriebenen Antrag bitte per Post an: {{ $imp.Params.verantwortlich | default "Coolsounds Kulturverein" }}, ℅ {{ .name }}, {{ .strasse }}, {{ .ort }}.{{ with $mail }} Fragen? <a href="mailto:{{ . }}">{{ . }}</a>{{ end }}</p>
-      {{- end }}{{ end }}
+      {{- with .Params.antrag_adresse }}
+      <p class="verein-send">Ausgefüllten und unterschriebenen Antrag bitte per Post an: {{ . }}.{{ with $mail }} Fragen? <a href="mailto:{{ . }}">{{ . }}</a>{{ end }}</p>
+      {{- end }}
       {{- else }}{{ with $mail }}
       <a class="button button-acid" href="mailto:{{ . }}?subject={{ "Beitrittsformular Coolsounds Kulturverein" | urlquery }}">BEITRITTSFORMULAR ANFORDERN <span>↗</span></a>
       <p class="verein-send">Das Formular bekommst du per E-Mail über <a href="mailto:{{ . }}">{{ . }}</a>.</p>

@@ -14,7 +14,8 @@ Mit dem von der Administration freigegebenen GitHub-Konto anmelden, das CoolSoun
 - **04 · Website-Einstellungen**: welches Jahr aktuell auf der Startseite steht
 - **05 · News**: Neuigkeiten mit Datum, Bild, Teaser und Text
 - **06 · Über uns**: Text, Bild, Eckdaten, Team und Kontakt der Seite „Über uns“
-- **07 · Impressum**: Verantwortliche, Kontaktdaten und Rechtstexte (Link im Footer)
+- **07 · Impressum**: der komplette Impressumstext als ein Textfeld (Link im Footer)
+- **07b · Datenschutz**: Datenschutzerklärung als ein Textfeld plus Dateien zum Download (Link im Footer)
 - **08 · Sponsoren**: Logos mit Link für das laufende Sponsorenband über dem Footer
 - **09 · FAQ**: häufige Fragen und Antworten der Seite „FAQ“
 
@@ -139,13 +140,17 @@ Die News erscheint unter `/news/`, neueste zuerst, und hat eine eigene Seite. **
 
 **06 · Über uns** öffnen. Dort lassen sich Einleitung, Bild, der Text und die **Eckdaten** (z. B. `Seit` · `2018`) bearbeiten. Eckdaten werden als Liste gepflegt: Einträge hinzufügen, löschen oder verschieben. Eine **Kontakt-E-Mail** erscheint als Button, wenn sie ausgefüllt ist. Unter **Team** stehen die Orgas mit Name, Rolle, Beschreibung und optionalem Foto (nur mit Einverständnis der Person); ohne Foto wird der Anfangsbuchstabe angezeigt. Die Seite liegt unter `/ueber-uns/`.
 
-**Der Verein / Mitglied werden:** Im selben Formular stehen **Der Verein – Text**, **Mitglied werden – Text** und **Beitrittsformular (PDF)**. Vereinsname und Vorsitz kommen automatisch aus dem **Impressum**. Ist ein PDF hochgeladen (aktuell `Mitgliedsantrag.pdf`), erscheint der Button **Mitgliedsantrag (PDF)**, dazu der Hinweis, den unterschriebenen Antrag per Post an die Kontaktadresse aus dem Impressum zu schicken. Beiträge stehen im Feld **Mitglied werden – Text** und müssen bei Änderungen dort und im PDF angepasst werden. Ohne PDF öffnet der Button eine E-Mail an die Kontakt-Adresse, um das Formular anzufordern. Der Link **Mitglied werden** oben auf der Seite springt direkt zu diesem Bereich.
+**Der Verein / Mitglied werden:** Im selben Formular stehen **Der Verein – Text**, **Mitglied werden – Text** und **Beitrittsformular (PDF)**. Vereinsname und Vorsitz stehen in **Der Verein – Name** und **Der Verein – Vorsitz**. Ist ein PDF hochgeladen (aktuell `Mitgliedsantrag.pdf`), erscheint der Button **Mitgliedsantrag (PDF)**, dazu der Hinweis, den unterschriebenen Antrag per Post an die **Postanschrift für Mitgliedsanträge** zu schicken. Beiträge stehen im Feld **Mitglied werden – Text** und müssen bei Änderungen dort und im PDF angepasst werden. Ohne PDF öffnet der Button eine E-Mail an die Kontakt-Adresse, um das Formular anzufordern. Der Link **Mitglied werden** oben auf der Seite springt direkt zu diesem Bereich.
 
 **Bands & Acts / Helfer:** Ebenfalls unter **06 · Über uns**. Für Bands gibt es Einleitung, **Infokarten** (Überschrift + Punkte, z. B. Spielzeit, Gage, Technik), einen Nonprofit-Hinweis und den Text am Bewerben-Button; der nächste Festivaltermin wird automatisch aus dem aktuellen Festivaljahr ergänzt. Für Helfer gibt es Einleitung, die Liste der **gesuchten Aufgaben** und einen kurzen Text. Die Buttons **Jetzt bewerben** und **Als Helfer melden** öffnen eine vorausgefüllte E-Mail an die **Kontakt-E-Mail** (ein Kontaktformular gibt es auf der statischen Website nicht).
 
-## 9. Impressum ändern
+## 9. Impressum und Datenschutz ändern
 
-**07 · Impressum** öffnen. Verein, Vorsitz, Kontaktdaten (Kontakt und „Webseite erstellt“) und Rechtstexte stehen auf der Seite `/impressum/`, die im Footer jeder Seite verlinkt ist. Bei Änderungen an Rechtstexten im Zweifel rechtlich prüfen lassen.
+**07 · Impressum** öffnen. Der ganze Impressumstext steht in einem einzigen Textfeld und erscheint auf `/impressum/`.
+
+**07b · Datenschutz** öffnen. Die Datenschutzerklärung steht ebenfalls in einem Textfeld und erscheint auf `/datenschutz/`. Unter **Dateien zum Download** lassen sich PDFs (oder Word-Dateien) hochladen, jeweils mit Bezeichnung; sie erscheinen als Liste unter dem Text.
+
+Beide Seiten sind im Footer jeder Seite verlinkt. Bei Änderungen an Rechtstexten im Zweifel rechtlich prüfen lassen.
 
 ## 10. Sponsoren
 

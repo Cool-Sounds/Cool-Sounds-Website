@@ -1,0 +1,6 @@
+{{ define "main" }}
+<main data-page="datenschutz"><section class="panel-section legal-page wada wada-bright"><div class="section-heading"><div><span class="kicker">RECHTLICHES</span><h2>DATENSCHUTZ<em>.</em></h2></div></div>
+<div class="band-body legal-body">{{ .Content }}</div>
+{{- with .Params.downloads }}
+<div class="legal-downloads"><span class="kicker">DOWNLOADS</span><ul>{{ range . }}{{ if .file }}<li><a href="{{ .file | relURL }}" download>{{ .title | default (path.Base .file) }} <span>↓</span></a></li>{{ end }}{{ end }}</ul></div>
+{{- end }}</section></main>{{ end }}

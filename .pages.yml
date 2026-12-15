@@ -514,7 +514,20 @@ content:
         label: Der Verein – Text
         type: text
         required: false
-        description: "Erscheint im Bereich „Der Verein“. Name und Vorsitz kommen automatisch aus dem Impressum. **fett** ist möglich."
+        description: "Erscheint im Bereich „Der Verein“. Name und Vorsitz stehen in den Feldern darunter. **fett** ist möglich."
+      - name: verein_name
+        label: Der Verein – Name
+        type: string
+        required: false
+      - name: vorsitz
+        label: Der Verein – Vorsitz
+        type: string
+        required: false
+      - name: antrag_adresse
+        label: Postanschrift für Mitgliedsanträge
+        type: string
+        required: false
+        description: "Erscheint unter dem Button „Mitgliedsantrag (PDF)“, z. B. Verein, ℅ Name, Straße, PLZ Ort."
       - name: beitritt_text
         label: Mitglied werden – Text
         type: text
@@ -640,66 +653,47 @@ content:
         label: Seitentitel
         type: string
         required: true
-      - name: verantwortlich
-        label: Verantwortlich (Verein)
-        type: string
-        required: true
-      - name: vorsitz
-        label: Vorsitz
-        type: string
-        required: false
-      - name: kontakt
-        label: Kontakt
-        type: object
-        fields:
-          - name: name
-            label: Name
-            type: string
-            required: false
-          - name: strasse
-            label: Straße und Hausnummer
-            type: string
-            required: false
-          - name: ort
-            label: PLZ und Ort
-            type: string
-            required: false
-          - name: telefon
-            label: Telefon
-            type: string
-            required: false
-          - name: email
-            label: E-Mail
-            type: string
-            required: false
-      - name: webseite
-        label: Webseite erstellt
-        type: object
-        fields:
-          - name: name
-            label: Name
-            type: string
-            required: false
-          - name: strasse
-            label: Straße und Hausnummer
-            type: string
-            required: false
-          - name: ort
-            label: PLZ und Ort
-            type: string
-            required: false
-          - name: telefon
-            label: Telefon
-            type: string
-            required: false
-          - name: email
-            label: E-Mail
-            type: string
-            required: false
       - name: body
-        label: Haftung, Links, Urheberrecht
+        label: Impressum (Text)
         type: rich-text
         required: false
+        description: "Der komplette Impressumstext: Verein, Vorstand, Kontakt, Registereintrag, Haftung usw."
+
+  - name: datenschutz
+    label: "07b · Datenschutz"
+    type: file
+    path: content/datenschutz/_index.md
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        label: Seitentitel
+        type: string
+        required: true
+      - name: body
+        label: Datenschutzerklärung (Text)
+        type: rich-text
+        required: false
+      - name: downloads
+        label: Dateien zum Download
+        type: object
+        required: false
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        description: "Erscheinen als Liste unter dem Text. Reihenfolge per Ziehen ändern."
+        fields:
+          - name: title
+            label: Bezeichnung
+            type: string
+            required: true
+            description: "z. B. Datenschutzinformationen für Mitglieder (PDF)"
+          - name: file
+            label: Datei
+            type: file
+            required: true
+            options:
+              media: dokumente
 
   - name: sponsoren
     label: "08 · Sponsoren"

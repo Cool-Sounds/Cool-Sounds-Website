@@ -56,6 +56,9 @@ verein_text: >-
   Hinter COOLSOUNDS steht der **Coolsounds Kulturverein e.V. Weisenheim am
   Berg**. Der Verein trägt das Festival – zusammen mit dem Orga-Team und den
   vielen ehrenamtlichen Helfern.
+verein_name: Coolsounds Kulturverein e.V. Weisenheim am Berg
+vorsitz: Jürgen Menge
+antrag_adresse: Coolsounds Kulturverein e.V. Weisenheim am Berg, ℅ Jürgen Menge, Waldstraße 54, 67273 Weisenheim am Berg
 beitritt_text: >-
   Du willst COOLSOUNDS unterstützen und Teil der Festival-Familie werden? Werde
   Mitglied im Verein – schon ab 10 € im Jahr (Rentner, Schüler, Studenten),

@@ -1,40 +1,4 @@
-/* Impressum page. */
-
-.legal-grid {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:30px;
-  margin-bottom:60px;
-  padding-top:28px;
-  border-top:1px solid var(--line);
-}
-
-.legal-lead {
-  font-size:var(--fs-md);
-  line-height:1.6;
-  font-weight:700;
-  margin:12px 0 0;
-}
-
-.legal-contact {
-  font-style:normal;
-  display:flex;
-  flex-direction:column;
-  gap:2px;
-  font-size:var(--fs-md);
-  line-height:1.6;
-  margin-top:12px;
-}
-
-.legal-contact a {
-  text-decoration:underline;
-  text-underline-offset:3px;
-  overflow-wrap:anywhere;
-}
-
-.legal-contact a:hover {
-  color:var(--wd-accent, var(--main));
-}
+/* Impressum and Datenschutz pages. */
 
 .legal-body h3 {
   font:900 clamp(1.75rem,3vw,2.5rem)/.9 var(--display);
@@ -42,14 +6,29 @@
   margin:44px 0 14px;
 }
 
-.legal-body a {
+.legal-body a,
+.legal-downloads a {
   text-decoration:underline;
   overflow-wrap:anywhere;
 }
 
-@media (max-width:720px) {
-  .legal-grid {
-    grid-template-columns:1fr;
-    gap:26px;
-  }
+.legal-downloads {
+  margin-top:60px;
+  padding-top:28px;
+  border-top:1px solid var(--line);
+}
+
+.legal-downloads ul {
+  list-style:none;
+  padding:0;
+  margin:12px 0 0;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  font-size:var(--fs-md);
+  line-height:1.6;
+}
+
+.legal-downloads a:hover {
+  color:var(--wd-accent, var(--main));
 }
