@@ -50,7 +50,8 @@
 
   {{- /* Coloured blocks map the --b-* values onto the set tokens; boxes, borders and
          outline buttons inside them use the shifted ground (--b-box) and edge (--b-edge).
-         Coloured tiles (team/artist placeholders) keep the palette's dark ink. */ -}}
+         Coloured tiles (team/artist placeholders) keep the palette's dark ink.
+         Boxes and buttons get a hard offset shadow in the edge shade to lift them off the ground. */ -}}
   {{- $b := "main>.wada:nth-child(n+2 of .wada)" -}}
   {{- $css := replace `B{--wd-bg:var(--b-bg);--wd-fg:var(--b-fg);--wd-accent:var(--b-ac);--wd-accent-2:var(--b-su);--wd-muted:var(--b-mu);--wd-line:var(--b-edge);--wd-button-bg:var(--b-ac);--wd-button-fg:var(--b-acfg);--tile-bg:var(--b-ac);--tile-fg:var(--b-acfg);--tile-current-bg:var(--b-su);--tile-current-fg:var(--b-sufg);--tone-0-bg:var(--b-ac);--tone-0-fg:var(--b-acfg);--tone-1-bg:var(--b-su);--tone-1-fg:var(--b-sufg);--tone-2-bg:var(--b-ac);--tone-2-fg:var(--b-acfg);--bright-light:var(--b-box);--main-light:var(--b-box);--line:var(--b-edge);--ink:var(--b-fg)}
 B :is(.info-card,.verein-join){background:var(--b-box);border:1px solid var(--b-edge);color:var(--b-fg)}
@@ -60,6 +61,10 @@ B .verein-join h3 i{color:var(--b-su)}
 B :is(.team-card,.artist-card,.about-cta){border-color:var(--b-edge)}
 B :is(.button-plain,.button-outline){color:var(--b-fg);border:1px solid var(--b-edge)}
 B .team-card-body .kicker{color:var(--b-ac)}
+B :is(.info-card,.verein-join,.team-card,.artist-card){box-shadow:6px 6px 0 color-mix(in srgb,var(--b-edge) 55%,transparent)}
+B .band-links a{background:var(--b-ac);color:var(--b-acfg)}
+B :is(.button,.band-links a){box-shadow:3px 3px 0 var(--b-edge)}
+B :is(.button,.band-links a):hover{box-shadow:5px 6px 0 var(--b-edge)}
 B :is(.team-card-media,.artist-visual){--ink:INK}` "B" $b -}}
   {{- $css = replace $css "INK" (index $palette.text 0) -}}
   {{- /* Top block: always the wada-main look (navy, white text, orange accent), as on the live site. */ -}}
