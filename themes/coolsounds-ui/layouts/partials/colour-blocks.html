@@ -7,10 +7,13 @@
   The first section is fixed to the wada-main look; the cycle starts at the
   second, whose background differs from the top block's.
 
-  The picker builds a cycle: it takes the first unused arrangement whose
-  background differs from the previous one; when none fits, it reuses one that
-  does. The cycle's last background also differs from its first, so CSS can
-  repeat it with :nth-child(Kn+i of .wada) for any number of sections.
+  Every background is equally likely: the distinct backgrounds are put in a
+  per-page hashed order (the first one differs from the top block's) and the
+  cycle runs through that order in rounds, taking each background's next
+  arrangement every round. Neighbours, and the wrap-around from the last block
+  of the cycle to its first, never share a background when at least two
+  backgrounds pass the gate. CSS repeats the cycle with
+  :nth-child(Kn+i of .wada), so every section gets a colour.
   Sections keep their wada-main/bright/mid colours as a fallback.
 */ -}}
 {{- $data := hugo.Data.palettes -}}
@@ -26,37 +29,43 @@
   {{- end -}}
   {{- $ordered := sort $keyed "sortkey" -}}
 
-  {{- $cycle := slice -}}
-  {{- $used := dict -}}
-  {{- $prev := lower ($palette.top | default "") -}}{{- /* block 1 is the fixed top block */ -}}
-  {{- /* Each step uses an unused arrangement, or reuses one right before using one, so 2n steps suffice. */ -}}
-  {{- range seq (mul 2 (len $ordered)) -}}
-    {{- if eq (len $used) (len $ordered) }}{{ break }}{{ end -}}
-    {{- $pick := false -}}
-    {{- range $ordered -}}
-      {{- if and (not (index $used .id)) (ne .bg $prev) }}{{ $pick = . }}{{ break }}{{ end -}}
+  {{- $top := lower ($palette.top | default "") -}}{{- /* block 1 is the fixed top block */ -}}
+  {{- $bgs := slice -}}
+  {{- range $ordered -}}
+    {{- if not (in (apply $bgs "index" "." "bg") .bg) -}}
+      {{- $bgs = $bgs | append (dict "bg" .bg "key" (printf "%010d" (hash.FNV32a (printf "%s|%s" $.RelPermalink .bg)))) -}}
     {{- end -}}
-    {{- if not $pick -}}{{- /* reuse */ -}}
-      {{- range $ordered }}{{ if ne .bg $prev }}{{ $pick = . }}{{ break }}{{ end }}{{ end -}}
-    {{- end -}}
-    {{- if not $pick -}}{{- /* only one background passes: repeats are unavoidable */ -}}
-      {{- range $ordered }}{{ if not (index $used .id) }}{{ $pick = . }}{{ break }}{{ end }}{{ end -}}
-    {{- end -}}
-    {{- $cycle = $cycle | append $pick -}}
-    {{- $used = merge $used (dict $pick.id true) -}}
-    {{- $prev = $pick.bg -}}
   {{- end -}}
-  {{- /* Wrap-around: block K+1 follows block K, so the first and last backgrounds must differ too. */ -}}
-  {{- $first := index $cycle 0 -}}
-  {{- if and (gt (len $cycle) 1) (eq $first.bg (index $cycle (sub (len $cycle) 1)).bg) -}}
-    {{- range $ordered }}{{ if ne .bg $first.bg }}{{ $cycle = $cycle | append . }}{{ break }}{{ end }}{{ end -}}
+  {{- $bgs = sort $bgs "key" -}}
+  {{- if and (gt (len $bgs) 1) (eq (index $bgs 0).bg $top) }}{{ $bgs = (after 1 $bgs) | append (index $bgs 0) }}{{ end -}}
+  {{- $rounds := 1 -}}
+  {{- range $bgs }}{{ $rounds = math.Max $rounds (len (where $ordered "bg" .bg)) }}{{ end -}}
+  {{- $cycle := slice -}}
+  {{- range $r := seq 0 (sub (int $rounds) 1) -}}
+    {{- range $bgs -}}
+      {{- $group := where $ordered "bg" .bg -}}
+      {{- $cycle = $cycle | append (index $group (mod $r (len $group))) -}}
+    {{- end -}}
   {{- end -}}
 
-  {{- $css := "main>.wada:nth-child(n of .wada){--wd-bg:var(--b-bg);--wd-fg:var(--b-fg);--wd-accent:var(--b-ac);--wd-accent-2:var(--b-su);--wd-muted:var(--b-mu);--wd-line:color-mix(in srgb,var(--b-fg) 30%,transparent);--wd-button-bg:var(--b-ac);--wd-button-fg:var(--b-acfg);--tile-bg:var(--b-ac);--tile-fg:var(--b-acfg);--tile-current-bg:var(--b-su);--tile-current-fg:var(--b-sufg);--tone-0-bg:var(--b-ac);--tone-0-fg:var(--b-acfg);--tone-1-bg:var(--b-su);--tone-1-fg:var(--b-sufg);--tone-2-bg:var(--b-ac);--tone-2-fg:var(--b-acfg)}" -}}
+  {{- /* Coloured blocks map the --b-* values onto the set tokens; boxes, borders and
+         outline buttons inside them use the shifted ground (--b-box) and edge (--b-edge).
+         Coloured tiles (team/artist placeholders) keep the palette's dark ink. */ -}}
+  {{- $b := "main>.wada:nth-child(n+2 of .wada)" -}}
+  {{- $css := replace `B{--wd-bg:var(--b-bg);--wd-fg:var(--b-fg);--wd-accent:var(--b-ac);--wd-accent-2:var(--b-su);--wd-muted:var(--b-mu);--wd-line:var(--b-edge);--wd-button-bg:var(--b-ac);--wd-button-fg:var(--b-acfg);--tile-bg:var(--b-ac);--tile-fg:var(--b-acfg);--tile-current-bg:var(--b-su);--tile-current-fg:var(--b-sufg);--tone-0-bg:var(--b-ac);--tone-0-fg:var(--b-acfg);--tone-1-bg:var(--b-su);--tone-1-fg:var(--b-sufg);--tone-2-bg:var(--b-ac);--tone-2-fg:var(--b-acfg);--bright-light:var(--b-box);--main-light:var(--b-box);--line:var(--b-edge);--ink:var(--b-fg)}
+B :is(.info-card,.verein-join){background:var(--b-box);border:1px solid var(--b-edge);color:var(--b-fg)}
+B .verein-join :is(p,.verein-send,.verein-send a){color:var(--b-fg)}
+B :is(.info-card h3,.verein-join .kicker,.verein-join h3 em,.about-cta small){color:var(--b-ac)}
+B .verein-join h3 i{color:var(--b-su)}
+B :is(.team-card,.artist-card,.about-cta){border-color:var(--b-edge)}
+B :is(.button-plain,.button-outline){color:var(--b-fg);border:1px solid var(--b-edge)}
+B .team-card-body .kicker{color:var(--b-ac)}
+B :is(.team-card-media,.artist-visual){--ink:INK}` "B" $b -}}
+  {{- $css = replace $css "INK" (index $palette.text 0) -}}
   {{- /* Top block: always the wada-main look (navy, white text, orange accent), as on the live site. */ -}}
   {{- $css = printf "%s\nmain>.wada:nth-child(1 of .wada){--wd-bg:var(--main);--wd-fg:var(--white);--wd-accent:var(--bright);--wd-accent-2:var(--main-accent-2);--wd-muted:color-mix(in srgb,var(--white) 85%%,transparent);--wd-line:color-mix(in srgb,var(--white) 30%%,transparent);--wd-button-bg:var(--bright);--wd-button-fg:var(--ink);--tile-bg:var(--mid);--tile-fg:var(--mid-ink);--tile-current-bg:var(--bright);--tile-current-fg:var(--ink);--tone-0-bg:var(--bright);--tone-0-fg:var(--ink);--tone-1-bg:var(--mid);--tone-1-fg:var(--mid-ink);--tone-2-bg:var(--bright);--tone-2-fg:var(--ink)}" $css -}}
   {{- range $i, $c := $cycle -}}
-    {{- $css = printf "%s\nmain>.wada:nth-child(%dn+%d of .wada){--b-bg:%s;--b-fg:%s;--b-mu:%s;--b-ac:%s;--b-acfg:%s;--b-su:%s;--b-sufg:%s}/*%s*/" $css (len $cycle) (add $i 2) $c.bg $c.fg $c.muted $c.accent $c.accentfg $c.support $c.supportfg $c.id -}}
+    {{- $css = printf "%s\nmain>.wada:nth-child(%dn+%d of .wada){--b-bg:%s;--b-fg:%s;--b-mu:%s;--b-box:%s;--b-edge:%s;--b-ac:%s;--b-acfg:%s;--b-su:%s;--b-sufg:%s}/*%s*/" $css (len $cycle) (add $i 2) $c.bg $c.fg $c.muted $c.box $c.edge $c.accent $c.accentfg $c.support $c.supportfg $c.id -}}
   {{- end }}
 <style id="colour-blocks">{{ $css | safeCSS }}</style>
 {{- end -}}

@@ -17,12 +17,16 @@
 #   text:      secondary text; also black/white text on buttons (4.5 is WCAG AA)
 #   accent:    heading accent on the ground (large text: 3 is WCAG AA)
 #   distinct:  minimum contrast between accent and main text, so it stands out
+#   box:       cards, panels and inputs: the ground shifted by this much
+#   edge:      borders of boxes and outline buttons (3 is WCAG non-text contrast)
 contrast:
   main: 7
   main_dark: 12
   text: 4.5
   accent: 3
   distinct: 2
+  box: 1.25
+  edge: 3
 
 palettes:
   indigo:

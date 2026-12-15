@@ -40,13 +40,25 @@
         {{- if and (not $accent) $light }}{{ $accent = partial "inline/colour-step.html" (merge $step (dict "color" "#ffffff" "toward" "#ffffff")) }}{{ end -}}
         {{- if not $accent }}{{ $accent = partial "inline/colour-step.html" (merge $step (dict "color" $raw "toward" $away)) }}{{ end -}}
         {{- if and $main $muted $accent -}}
+          {{- /* Boxes (cards, panels, inputs): the ground shifted by contrast.box, lighter
+                 first, then darker; it must still carry the main text and the accent.
+                 Grounds with no room (Benzol Green, Jasper Red) keep their colour and
+                 rely on the edge. Edges (borders) reach contrast.edge (WCAG non-text). */ -}}
+          {{- $box := $bg -}}
+          {{- range slice "#ffffff" "#000000" -}}
+            {{- $b := partial "inline/colour-step.html" (dict "color" $bg "toward" . "ground" $bg "min" $min.box "avoid" "" "distinct" 0) -}}
+            {{- if and $b (ge (partial "colour-contrast.html" (slice $b $main)) $min.text) (ge (partial "colour-contrast.html" (slice $b $accent)) $min.accent) -}}
+              {{- $box = $b }}{{ break -}}
+            {{- end -}}
+          {{- end -}}
+          {{- $edge := partial "inline/colour-step.html" (dict "color" $bg "toward" $away "ground" $bg "min" $min.edge "avoid" "" "distinct" 0) -}}
           {{- $onAccent := partial "inline/colour-best-text.html" (dict "ground" $accent "text" $text) -}}
           {{- $onSupport := partial "inline/colour-best-text.html" (dict "ground" $support "text" $text) -}}
           {{- /* The accent is also the button/tile ground. Support only fills tiles and stars, so it is not gated. */ -}}
           {{- if ge $onAccent.ratio $min.text -}}
             {{- $out = $out | append (dict
               "id" (printf "%s-%d-%d" $plate.name $bi $ai)
-              "bg" $bg "fg" $main "muted" $muted
+              "bg" $bg "fg" $main "muted" $muted "box" $box "edge" $edge
               "accent" $accent "accentfg" $onAccent.color
               "support" $support "supportfg" $onSupport.color
             ) -}}
