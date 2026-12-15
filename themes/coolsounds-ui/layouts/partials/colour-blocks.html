@@ -52,11 +52,11 @@
     {{- range $ordered }}{{ if ne .bg $first.bg }}{{ $cycle = $cycle | append . }}{{ break }}{{ end }}{{ end -}}
   {{- end -}}
 
-  {{- $css := "main>.wada:nth-child(n of .wada){--wd-bg:var(--b-bg);--wd-fg:var(--b-fg);--wd-accent:var(--b-ac);--wd-accent-2:var(--b-su);--wd-muted:color-mix(in srgb,var(--b-fg) 85%,transparent);--wd-line:color-mix(in srgb,var(--b-fg) 30%,transparent);--wd-button-bg:var(--b-ac);--wd-button-fg:var(--b-acfg);--tile-bg:var(--b-ac);--tile-fg:var(--b-acfg);--tile-current-bg:var(--b-su);--tile-current-fg:var(--b-sufg);--tone-0-bg:var(--b-ac);--tone-0-fg:var(--b-acfg);--tone-1-bg:var(--b-su);--tone-1-fg:var(--b-sufg);--tone-2-bg:var(--b-ac);--tone-2-fg:var(--b-acfg)}" -}}
+  {{- $css := "main>.wada:nth-child(n of .wada){--wd-bg:var(--b-bg);--wd-fg:var(--b-fg);--wd-accent:var(--b-ac);--wd-accent-2:var(--b-su);--wd-muted:var(--b-mu);--wd-line:color-mix(in srgb,var(--b-fg) 30%,transparent);--wd-button-bg:var(--b-ac);--wd-button-fg:var(--b-acfg);--tile-bg:var(--b-ac);--tile-fg:var(--b-acfg);--tile-current-bg:var(--b-su);--tile-current-fg:var(--b-sufg);--tone-0-bg:var(--b-ac);--tone-0-fg:var(--b-acfg);--tone-1-bg:var(--b-su);--tone-1-fg:var(--b-sufg);--tone-2-bg:var(--b-ac);--tone-2-fg:var(--b-acfg)}" -}}
   {{- /* Top block: always the wada-main look (navy, white text, orange accent), as on the live site. */ -}}
   {{- $css = printf "%s\nmain>.wada:nth-child(1 of .wada){--wd-bg:var(--main);--wd-fg:var(--white);--wd-accent:var(--bright);--wd-accent-2:var(--main-accent-2);--wd-muted:color-mix(in srgb,var(--white) 85%%,transparent);--wd-line:color-mix(in srgb,var(--white) 30%%,transparent);--wd-button-bg:var(--bright);--wd-button-fg:var(--ink);--tile-bg:var(--mid);--tile-fg:var(--mid-ink);--tile-current-bg:var(--bright);--tile-current-fg:var(--ink);--tone-0-bg:var(--bright);--tone-0-fg:var(--ink);--tone-1-bg:var(--mid);--tone-1-fg:var(--mid-ink);--tone-2-bg:var(--bright);--tone-2-fg:var(--ink)}" $css -}}
   {{- range $i, $c := $cycle -}}
-    {{- $css = printf "%s\nmain>.wada:nth-child(%dn+%d of .wada){--b-bg:%s;--b-fg:%s;--b-ac:%s;--b-acfg:%s;--b-su:%s;--b-sufg:%s}/*%s*/" $css (len $cycle) (add $i 2) $c.bg $c.fg $c.accent $c.accentfg $c.support $c.supportfg $c.id -}}
+    {{- $css = printf "%s\nmain>.wada:nth-child(%dn+%d of .wada){--b-bg:%s;--b-fg:%s;--b-mu:%s;--b-ac:%s;--b-acfg:%s;--b-su:%s;--b-sufg:%s}/*%s*/" $css (len $cycle) (add $i 2) $c.bg $c.fg $c.muted $c.accent $c.accentfg $c.support $c.supportfg $c.id -}}
   {{- end }}
 <style id="colour-blocks">{{ $css | safeCSS }}</style>
 {{- end -}}

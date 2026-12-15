@@ -18,6 +18,10 @@
           {{- if and (ne $i $bi) (ne $i $ai) }}{{ $support = $c }}{{ break }}{{ end -}}
         {{- end -}}
         {{- $onBg := partial "inline/colour-best-text.html" (dict "ground" $bg "text" $text) -}}
+        {{- /* An accent that looks like the body text (navy next to black) is no accent: use white where it is readable. */ -}}
+        {{- if and (lt (partial "colour-contrast.html" (slice $accent $onBg.color)) 1.5) (ge (partial "colour-contrast.html" (slice $bg "#ffffff")) $min.accent) -}}
+          {{- $accent = "#ffffff" -}}
+        {{- end -}}
         {{- $onAccent := partial "inline/colour-best-text.html" (dict "ground" $accent "text" $text) -}}
         {{- $onSupport := partial "inline/colour-best-text.html" (dict "ground" $support "text" $text) -}}
         {{- $accentRatio := partial "colour-contrast.html" (slice $bg $accent) -}}
@@ -26,6 +30,7 @@
           {{- $out = $out | append (dict
             "id" (printf "%s-%d-%d" $plate.name $bi $ai)
             "bg" (lower $bg) "fg" $onBg.color
+            "muted" (cond (eq $onBg.color "#ffffff") "color-mix(in srgb,#ffffff 85%,transparent)" $onBg.color)
             "accent" (lower $accent) "accentfg" $onAccent.color
             "support" (lower $support) "supportfg" $onSupport.color
           ) -}}
