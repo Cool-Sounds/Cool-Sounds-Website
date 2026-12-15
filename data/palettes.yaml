@@ -3,10 +3,13 @@
 # :root[data-palette] blocks in themes/coolsounds-ui/assets/css/tokens.css:
 # change a colour there and here together.
 #
+# The first section always uses the wada-main look (--main ground, white
+# text, --bright accent); the picker colours the sections after it.
+#
 # Every arrangement of a plate (background, accent, support) is a candidate.
 # It is only used when it passes all contrast checks (WCAG 2 ratio):
 #   accent: heading accent on the background (large text: 3 is WCAG AA)
-#   text:   best text colour on the background, and on the accent
+#   text:   best text colour (black or white) on the background, and on the accent
 #           (the accent is also the button/tile ground): 4.5 is WCAG AA
 contrast:
   accent: 3
@@ -14,7 +17,8 @@ contrast:
 
 palettes:
   indigo:
-    text: ["#051230", "#ffffff"]
+    top: "#051230"  # --main: the top section keeps it (see colour-blocks.html)
+    text: ["#111314", "#ffffff"]
     plates:
       - name: "139"
         colors: ["#97ACC8", "#051230", "#B6BFC1"]
@@ -23,7 +27,8 @@ palettes:
       - name: "211"
         colors: ["#F68C50", "#A6A159", "#051230"]
   tyrian:
-    text: ["#12354E", "#111314", "#ffffff"]
+    top: "#12354E"  # --main: the top section keeps it (see colour-blocks.html)
+    text: ["#111314", "#ffffff"]
     plates:
       - name: "119"
         colors: ["#A5C8D1", "#12354E"]
@@ -32,6 +37,7 @@ palettes:
       - name: "2"
         colors: ["#F99D1B", "#12354E"]
   lyons:
+    top: "#1C4286"  # --main: the top section keeps it (see colour-blocks.html)
     text: ["#111314", "#ffffff"]
     plates:
       - name: "247"
