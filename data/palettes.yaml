@@ -1,0 +1,38 @@
+# Colours for the section picker (partial "colour-blocks.html").
+# Keys under `palettes` match `palette` in settings.yaml and the
+# :root[data-palette] blocks in themes/coolsounds-ui/assets/css/tokens.css:
+# change a colour there and here together.
+#
+# Every arrangement of a plate (background, accent, support) is a candidate.
+# It is only used when it passes all contrast checks (WCAG 2 ratio):
+#   accent: heading accent on the background (large text: 3 is WCAG AA)
+#   text:   best text colour on the background, and on the accent
+#           (the accent is also the button/tile ground): 4.5 is WCAG AA
+contrast:
+  accent: 3
+  text: 4.5
+
+palettes:
+  indigo:
+    text: ["#051230", "#ffffff"]
+    plates:
+      - name: "139"
+        colors: ["#97ACC8", "#051230", "#B6BFC1"]
+      - name: "155"
+        colors: ["#EB5324", "#00978D", "#051230"]
+      - name: "211"
+        colors: ["#F68C50", "#A6A159", "#051230"]
+  tyrian:
+    text: ["#12354E", "#111314", "#ffffff"]
+    plates:
+      - name: "119"
+        colors: ["#A5C8D1", "#12354E"]
+      - name: "67"
+        colors: ["#5A82B3", "#12354E"]
+      - name: "2"
+        colors: ["#F99D1B", "#12354E"]
+  lyons:
+    text: ["#111314", "#ffffff"]
+    plates:
+      - name: "247"
+        colors: ["#FFDD00", "#00978D", "#1C4286"]

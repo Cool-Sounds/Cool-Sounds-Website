@@ -1,0 +1,9 @@
+{{- /* WCAG 2 relative luminance of a "#rrggbb" colour. Returns a float 0..1. */ -}}
+{{- $hex := strings.TrimPrefix "#" . -}}
+{{- $lum := 0.0 -}}
+{{- range $i, $w := slice 0.2126 0.7152 0.0722 -}}
+  {{- $c := div (float (int (printf "0x%s" (substr $hex (mul $i 2) 2)))) 255 -}}
+  {{- $c = cond (le $c 0.04045) (div $c 12.92) (math.Pow (div (add $c 0.055) 1.055) 2.4) -}}
+  {{- $lum = add $lum (mul $w $c) -}}
+{{- end -}}
+{{- return $lum -}}

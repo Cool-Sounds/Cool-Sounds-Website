@@ -1,0 +1,47 @@
+{{- /*
+  Every arrangement (background, accent, support) of each plate of one palette
+  that passes the contrast gate. Input: dict "palette" (data/palettes.yaml entry)
+  "contrast" (min ratios). Returns a slice of dicts; keys are lowercase because
+  Hugo lowercases map keys.
+*/ -}}
+{{- $text := .palette.text -}}
+{{- $min := .contrast -}}
+{{- $out := slice -}}
+{{- range .palette.plates -}}
+  {{- $plate := . -}}
+  {{- range $bi, $bg := $plate.colors -}}
+    {{- range $ai, $accent := $plate.colors -}}
+      {{- if ne $bi $ai -}}
+        {{- /* Support: first remaining colour; two-colour plates reuse the accent. */ -}}
+        {{- $support := $accent -}}
+        {{- range $i, $c := $plate.colors -}}
+          {{- if and (ne $i $bi) (ne $i $ai) }}{{ $support = $c }}{{ break }}{{ end -}}
+        {{- end -}}
+        {{- $onBg := partial "inline/colour-best-text.html" (dict "ground" $bg "text" $text) -}}
+        {{- $onAccent := partial "inline/colour-best-text.html" (dict "ground" $accent "text" $text) -}}
+        {{- $onSupport := partial "inline/colour-best-text.html" (dict "ground" $support "text" $text) -}}
+        {{- $accentRatio := partial "colour-contrast.html" (slice $bg $accent) -}}
+        {{- /* Support only fills tiles/placeholders and decorative stars, so it is not gated. */ -}}
+        {{- if and (ge $accentRatio $min.accent) (ge $onBg.ratio $min.text) (ge $onAccent.ratio $min.text) -}}
+          {{- $out = $out | append (dict
+            "id" (printf "%s-%d-%d" $plate.name $bi $ai)
+            "bg" (lower $bg) "fg" $onBg.color
+            "accent" (lower $accent) "accentfg" $onAccent.color
+            "support" (lower $support) "supportfg" $onSupport.color
+          ) -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}
+
+{{- define "_partials/inline/colour-best-text.html" -}}
+  {{- /* The palette text colour with the highest contrast on .ground. */ -}}
+  {{- $best := dict "color" "" "ratio" 0 -}}
+  {{- range .text -}}
+    {{- $r := partial "colour-contrast.html" (slice $.ground .) -}}
+    {{- if gt $r $best.ratio }}{{ $best = dict "color" (lower .) "ratio" $r }}{{ end -}}
+  {{- end -}}
+  {{- return $best -}}
+{{- end -}}

@@ -8,7 +8,7 @@
 <title>{{ if .IsHome }}CoolSounds · Good music, no rules{{ else }}{{ .Title }} · CoolSounds{{ end }}</title>
 <link rel="icon" type="image/svg+xml" href="{{ "images/brand/coolsounds-snowflake.svg" | relURL }}"><link rel="apple-touch-icon" href="{{ "images/brand/apple-touch-icon.png" | relURL }}">
 <meta property="og:image" content="{{ "images/brand/coolsounds-logo-1200.png" | absURL }}"><meta property="og:image:alt" content="Coolsounds Festival Logo">
-{{ partial "styles.html" . }}
+{{ partial "styles.html" . }}{{ partial "colour-blocks.html" . }}
 </head><body>
 <header class="header"><a class="brand" href="{{ "/" | relURL }}" aria-label="CoolSounds Startseite">{{ partial "logo.html" . }}</a>
 <nav class="nav" id="site-nav" aria-label="Hauptnavigation"><a href="{{ "/" | relURL }}">FESTIVAL {{ $settings.featured_year }}</a><a href="{{ "/#timetable" | relURL }}">TIMETABLE</a><a href="{{ "news/" | relURL }}">NEWS</a><a href="{{ "faq/" | relURL }}">FAQ</a><a href="{{ "ueber-uns/" | relURL }}">ÜBER UNS</a><a href="{{ "archiv/" | relURL }}">ARCHIV</a></nav>

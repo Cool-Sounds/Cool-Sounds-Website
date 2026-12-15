@@ -1,0 +1,57 @@
+{{- /*
+  Colours every `.wada` section of the page from the active palette
+  (settings.palette → data/palettes.yaml). Arrangements that fail the contrast
+  gate are dropped (partial "colour-candidates.html"); the rest are ordered by a
+  per-page FNV hash, so each page gets its own stable order.
+
+  The picker builds a cycle: it takes the first unused arrangement whose
+  background differs from the previous one; when none fits, it reuses one that
+  does. The cycle's last background also differs from its first, so CSS can
+  repeat it with :nth-child(Kn+i of .wada) for any number of sections.
+  Sections keep their wada-main/bright/mid colours as a fallback.
+*/ -}}
+{{- $data := hugo.Data.palettes -}}
+{{- $name := hugo.Data.settings.palette | default "lyons" -}}
+{{- $palette := index $data.palettes $name -}}
+{{- $cands := slice -}}
+{{- with $palette }}{{ $cands = partialCached "colour-candidates.html" (dict "palette" . "contrast" $data.contrast) $name }}{{ end -}}
+{{- if $cands -}}
+  {{- $keyed := slice -}}
+  {{- range $cands -}}
+    {{- $hash := hash.FNV32a (printf "%s|%s" $.RelPermalink .id) -}}
+    {{- $keyed = $keyed | append (merge . (dict "sortkey" (printf "%010d-%s" $hash .id))) -}}
+  {{- end -}}
+  {{- $ordered := sort $keyed "sortkey" -}}
+
+  {{- $cycle := slice -}}
+  {{- $used := dict -}}
+  {{- $prev := "" -}}
+  {{- /* Each step uses an unused arrangement, or reuses one right before using one, so 2n steps suffice. */ -}}
+  {{- range seq (mul 2 (len $ordered)) -}}
+    {{- if eq (len $used) (len $ordered) }}{{ break }}{{ end -}}
+    {{- $pick := false -}}
+    {{- range $ordered -}}
+      {{- if and (not (index $used .id)) (ne .bg $prev) }}{{ $pick = . }}{{ break }}{{ end -}}
+    {{- end -}}
+    {{- if not $pick -}}{{- /* reuse */ -}}
+      {{- range $ordered }}{{ if ne .bg $prev }}{{ $pick = . }}{{ break }}{{ end }}{{ end -}}
+    {{- end -}}
+    {{- if not $pick -}}{{- /* only one background passes: repeats are unavoidable */ -}}
+      {{- range $ordered }}{{ if not (index $used .id) }}{{ $pick = . }}{{ break }}{{ end }}{{ end -}}
+    {{- end -}}
+    {{- $cycle = $cycle | append $pick -}}
+    {{- $used = merge $used (dict $pick.id true) -}}
+    {{- $prev = $pick.bg -}}
+  {{- end -}}
+  {{- /* Wrap-around: block K+1 follows block K, so the first and last backgrounds must differ too. */ -}}
+  {{- $first := index $cycle 0 -}}
+  {{- if and (gt (len $cycle) 1) (eq $first.bg (index $cycle (sub (len $cycle) 1)).bg) -}}
+    {{- range $ordered }}{{ if ne .bg $first.bg }}{{ $cycle = $cycle | append . }}{{ break }}{{ end }}{{ end -}}
+  {{- end -}}
+
+  {{- $css := "main>.wada:nth-child(n of .wada){--wd-bg:var(--b-bg);--wd-fg:var(--b-fg);--wd-accent:var(--b-ac);--wd-accent-2:var(--b-su);--wd-muted:color-mix(in srgb,var(--b-fg) 85%,transparent);--wd-line:color-mix(in srgb,var(--b-fg) 30%,transparent);--wd-button-bg:var(--b-ac);--wd-button-fg:var(--b-acfg);--tile-bg:var(--b-ac);--tile-fg:var(--b-acfg);--tile-current-bg:var(--b-su);--tile-current-fg:var(--b-sufg);--tone-0-bg:var(--b-ac);--tone-0-fg:var(--b-acfg);--tone-1-bg:var(--b-su);--tone-1-fg:var(--b-sufg);--tone-2-bg:var(--b-ac);--tone-2-fg:var(--b-acfg)}" -}}
+  {{- range $i, $c := $cycle -}}
+    {{- $css = printf "%s\nmain>.wada:nth-child(%dn+%d of .wada){--b-bg:%s;--b-fg:%s;--b-ac:%s;--b-acfg:%s;--b-su:%s;--b-sufg:%s}/*%s*/" $css (len $cycle) (add $i 1) $c.bg $c.fg $c.accent $c.accentfg $c.support $c.supportfg $c.id -}}
+  {{- end }}
+<style id="colour-blocks">{{ $css | safeCSS }}</style>
+{{- end -}}
