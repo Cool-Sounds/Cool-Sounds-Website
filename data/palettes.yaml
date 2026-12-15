@@ -9,18 +9,20 @@
 # Plate 211 (Apricot Orange, Olive Yellow) is left out on purpose: Apricot
 # Orange stays reserved for the top block and buttons.
 #
-# On light grounds the accent is white where that passes `accent`, because a
-# navy accent next to black body text does not stand out.
-# Secondary text is solid on light grounds (85% white on dark ones).
-#
 # Every arrangement of a plate (background, accent, support) is a candidate.
-# It is only used when it passes all contrast checks (WCAG 2 ratio):
-#   accent: heading accent on the background (large text: 3 is WCAG AA)
-#   text:   best text colour (black or white) on the background, and on the accent
-#           (the accent is also the button/tile ground): 4.5 is WCAG AA
+# Text and accents are shades/tints of palette colours (colour-candidates.html),
+# found with these WCAG 2 contrast targets:
+#   main:      main text on light grounds (a dark shade of the ground)
+#   main_dark: main text on dark grounds (a light tint of the ground)
+#   text:      secondary text; also black/white text on buttons (4.5 is WCAG AA)
+#   accent:    heading accent on the ground (large text: 3 is WCAG AA)
+#   distinct:  minimum contrast between accent and main text, so it stands out
 contrast:
-  accent: 3
+  main: 7
+  main_dark: 12
   text: 4.5
+  accent: 3
+  distinct: 2
 
 palettes:
   indigo:

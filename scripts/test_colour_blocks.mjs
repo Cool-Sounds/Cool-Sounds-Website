@@ -36,7 +36,9 @@ for (const f of readdirSync(pub, { recursive: true }).filter((f) => f.endsWith('
     const next = cycle[(i + 1) % cycle.length];
     if (cycle.length > 1) assert.notEqual(c.bg, next.bg, `${f}: block ${i + 1} and the next share a background`);
     assert.ok(ratio(c.bg, c.ac) >= min('accent'), `${f}: accent contrast ${c.bg}/${c.ac}`);
-    assert.ok(ratio(c.bg, c.fg) >= min('text'), `${f}: text contrast ${c.bg}/${c.fg}`);
+    assert.ok(ratio(c.bg, c.fg) >= min('text'), `${f}: main text contrast ${c.bg}/${c.fg}`);
+    assert.ok(ratio(c.bg, c.mu) >= min('text'), `${f}: secondary text contrast ${c.bg}/${c.mu}`);
+    assert.ok(ratio(c.ac, c.fg) >= min('distinct'), `${f}: accent ${c.ac} looks like the text ${c.fg}`);
     assert.ok(ratio(c.ac, c.acfg) >= min('text'), `${f}: button contrast ${c.ac}/${c.acfg}`);
   });
   pages++;
