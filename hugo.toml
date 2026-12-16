@@ -1,6 +1,6 @@
 baseURL = 'https://coolsounds.de/'
 locale = 'de-DE'
-title = 'CoolSounds – Let the music grow'
+title = 'CoolSounds - Let the music grow'
 enableRobotsTXT = true
 # No tags/categories in use; skip taxonomy pages (no layout exists for them).
 disableKinds = ['taxonomy', 'term']

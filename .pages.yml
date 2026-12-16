@@ -67,7 +67,7 @@ content:
         required: false
         options:
           media: bandfotos
-        description: "Querformat empfohlen, etwa 1600 × 1200 px. Nur Bilder mit Nutzungsrecht hochladen."
+        description: "Querformat empfohlen, etwa 1600 x 1200 px. Nur Bilder mit Nutzungsrecht hochladen."
       - name: genre
         label: Musikrichtungen / Genre-Tags
         type: string
@@ -228,7 +228,7 @@ content:
             list:
               collapsible:
                 collapsed: true
-                summary: "{band} · {start}–{end}"
+                summary: "{band} · {start}-{end}"
             fields:
               - name: band
                 label: Band auswählen
@@ -280,7 +280,7 @@ content:
         required: false
         options:
           media: videos
-        description: "Läuft ohne Ton in Schleife unter „TURN IT UP“. MP4 mit H.264 (läuft in jedem Browser), ohne Tonspur, kurz (5–15 s) und möglichst unter 2 MB. Füllt die ganze Bildschirmbreite, daher am besten 1920 px breit, sonst wirkt es unscharf. Leer = kein Banner."
+        description: "Läuft ohne Ton in Schleife unter „TURN IT UP“. MP4 mit H.264 (läuft in jedem Browser), ohne Tonspur, kurz (5-15 s) und möglichst unter 2 MB. Füllt die ganze Bildschirmbreite, daher am besten 1920 px breit, sonst wirkt es unscharf. Leer = kein Banner."
       - name: banner_video_av1
         label: Banner-Video, AV1-Version (optional)
         type: file
@@ -360,11 +360,11 @@ content:
         options:
           values:
             - value: indigo
-              label: "Indigo – Sanzo Wada Plate 139, 155, 211 (Deep Indigo, Apricot Orange, Benzol Green)"
+              label: "Indigo - Sanzo Wada Plate 139, 155, 211 (Deep Indigo, Apricot Orange, Benzol Green)"
             - value: tyrian
-              label: "Tyrian – Sanzo Wada Plate 119, 67, 2 (Dark Tyrian Blue, Yellow Orange, Olympic Blue, Light Glaucous Blue)"
+              label: "Tyrian - Sanzo Wada Plate 119, 67, 2 (Dark Tyrian Blue, Yellow Orange, Olympic Blue, Light Glaucous Blue)"
             - value: lyons
-              label: "Lyons – Sanzo Wada Plate 247 (Deep Lyons Blue, Apricot Yellow, Benzol Green)"
+              label: "Lyons - Sanzo Wada Plate 247 (Deep Lyons Blue, Apricot Yellow, Benzol Green)"
         description: "Farbschema der ganzen Website. Bühnenfarben ohne eigenen Eintrag folgen der Palette."
       - name: live_demo
         label: Live-Demo (Testmodus) erlauben
@@ -407,7 +407,7 @@ content:
         required: false
         options:
           media: newsbilder
-        description: "Optional. Querformat empfohlen, etwa 1600 × 1200 px. Nur Bilder mit Nutzungsrecht hochladen."
+        description: "Optional. Querformat empfohlen, etwa 1600 x 1200 px. Nur Bilder mit Nutzungsrecht hochladen."
       - name: summary
         label: Kurztext / Teaser
         type: text
@@ -474,7 +474,7 @@ content:
         required: false
         description: "Optional. Wird als Kontakt-Button angezeigt."
       - name: team_intro
-        label: Team – Einleitung
+        label: Team - Einleitung
         type: string
         required: false
       - name: team
@@ -511,16 +511,16 @@ content:
         type: text
         required: false
       - name: verein_text
-        label: Der Verein – Text
+        label: Der Verein - Text
         type: text
         required: false
         description: "Erscheint im Bereich „Der Verein“. Name und Vorsitz stehen in den Feldern darunter. **fett** ist möglich."
       - name: verein_name
-        label: Der Verein – Name
+        label: Der Verein - Name
         type: string
         required: false
       - name: vorsitz
-        label: Der Verein – Vorsitz
+        label: Der Verein - Vorsitz
         type: string
         required: false
       - name: antrag_adresse
@@ -529,7 +529,7 @@ content:
         required: false
         description: "Erscheint unter dem Button „Mitgliedsantrag (PDF)“, z. B. Verein, ℅ Name, Straße, PLZ Ort."
       - name: beitritt_text
-        label: Mitglied werden – Text
+        label: Mitglied werden - Text
         type: text
         required: false
       - name: beitrittsformular
@@ -540,11 +540,11 @@ content:
           media: dokumente
         description: "PDF hochladen. Ohne Datei öffnet der Button eine E-Mail an die Kontakt-Adresse, um das Formular anzufordern."
       - name: bands_intro
-        label: Bands & Acts – Einleitung
+        label: Bands & Acts - Einleitung
         type: text
         required: false
       - name: bands_info
-        label: Bands & Acts – Infokarten
+        label: Bands & Acts - Infokarten
         type: object
         required: false
         list:
@@ -563,33 +563,33 @@ content:
             list: true
             required: false
       - name: bands_note
-        label: Bands & Acts – Hinweis (Nonprofit)
+        label: Bands & Acts - Hinweis (Nonprofit)
         type: text
         required: false
       - name: bands_apply
-        label: Bands & Acts – Text beim Bewerben-Button
+        label: Bands & Acts - Text beim Bewerben-Button
         type: text
         required: false
         description: "Der nächste Termin wird automatisch aus dem aktuellen Festivaljahr ergänzt. Der Button öffnet eine vorausgefüllte E-Mail an die Kontakt-E-Mail."
       - name: helfer_intro
-        label: Helfer – Einleitung
+        label: Helfer - Einleitung
         type: text
         required: false
       - name: helfer_rollen
-        label: Helfer – gesuchte Aufgaben
+        label: Helfer - gesuchte Aufgaben
         type: string
         list: true
         required: false
       - name: helfer_outro
-        label: Helfer – Text neben der Überschrift
+        label: Helfer - Text neben der Überschrift
         type: text
         required: false
       - name: technik_intro
-        label: Technik – Text neben der Überschrift
+        label: Technik - Text neben der Überschrift
         type: text
         required: false
       - name: technik_text
-        label: Technik – Einleitung
+        label: Technik - Einleitung
         type: text
         required: false
         description: "Leerzeile = neuer Absatz. **fett** ist möglich."
@@ -639,7 +639,7 @@ content:
             required: false
             description: "Standard: „Mehr erfahren“"
       - name: technik_outro
-        label: Technik – Schlusssatz
+        label: Technik - Schlusssatz
         type: string
         required: false
 

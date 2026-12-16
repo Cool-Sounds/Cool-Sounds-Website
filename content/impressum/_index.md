@@ -9,13 +9,13 @@ COOLSOUNDS Kulturverein e. V., c/o Jürgen Menge, Waldstraße 54, 67273 Weisenhe
 
 **Vertretungsberechtigter Vorstand gemäß § 26 BGB**
 
-Jürgen Menge – Vorsitzender
+Jürgen Menge - Vorsitzender
 
-Elfriede Menge – stellvertretende Vorsitzende
+Elfriede Menge - stellvertretende Vorsitzende
 
-Jörg Roos – Schatzmeister
+Jörg Roos - Schatzmeister
 
-Tanja Mahn-Bertha – Schriftführerin
+Tanja Mahn-Bertha - Schriftführerin
 
 Jedes Vorstandsmitglied ist einzelvertretungsberechtigt.
 

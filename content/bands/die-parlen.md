@@ -2,7 +2,7 @@
 title: die pÄrlen
 genre: Punk, Rock, Cover
 origin: ''
-short: Die-Ärzte-Tributeband mit originalgetreuem Livesound, viel Ironie und Humor – ein Hit-Feuerwerk quer durch alle Ärzte-Alben.
+short: Die-Ärzte-Tributeband mit originalgetreuem Livesound, viel Ironie und Humor - ein Hit-Feuerwerk quer durch alle Ärzte-Alben.
 links:
   website: https://youtube.com/@diepaerlen
   instagram: https://www.instagram.com/die_paerlen
@@ -20,7 +20,7 @@ Dabei spielt sich die BÄnd durch ein Set aller Ärzte-Alben. Neben Punkklassike
 
 Sie lassen es pÄrlen:
 
-- Barry Neuner – Gesang und Kastagnetten
-- Eckhard Peter – Gitarre
-- Marc Weinle – Bass
+- Barry Neuner - Gesang und Kastagnetten
+- Eckhard Peter - Gitarre
+- Marc Weinle - Bass
 - Mirko Schleifer -Drums

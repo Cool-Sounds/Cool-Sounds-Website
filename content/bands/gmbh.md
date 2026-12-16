@@ -12,13 +12,13 @@ featured: false
 draft: false
 ---
 
-**GMBH – Guitar Musik by Hand.** Dafür stehen die vier Musiker - gute selbst- und handgemachte Musik. Mit viel Witz, Gefühl und vor allem Spaß, schreiben sie ihre Songs und bringen das auf die Bühne.
+**GMBH - Guitar Musik by Hand.** Dafür stehen die vier Musiker - gute selbst- und handgemachte Musik. Mit viel Witz, Gefühl und vor allem Spaß, schreiben sie ihre Songs und bringen das auf die Bühne.
 
 GMBH, das sind:
 
-- Tobi – Rhythmus-Gitarre und Gesang
-- Andy – Lead-Gitarre und Gesang
-- Sebo – Cajon
-- Frank – Bass und Gesang
+- Tobi - Rhythmus-Gitarre und Gesang
+- Andy - Lead-Gitarre und Gesang
+- Sebo - Cajon
+- Frank - Bass und Gesang
 
 Sei mit dabei und fühle den Groove, dann wirst auch du ich schwör’s tanzen dazu!

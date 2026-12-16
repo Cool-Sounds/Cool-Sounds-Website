@@ -2,7 +2,7 @@
 title: Matze
 genre: Folkpop, Singer-Songwriter
 origin: ''
-short: Eigenkompositionen mit Gesang, Gitarre und Mundharmonika – vom Straßenmusiker zum Support für Fortuna Ehrenfeld und Tim Vantol.
+short: Eigenkompositionen mit Gesang, Gitarre und Mundharmonika - vom Straßenmusiker zum Support für Fortuna Ehrenfeld und Tim Vantol.
 links:
   website: ''
   instagram: ''

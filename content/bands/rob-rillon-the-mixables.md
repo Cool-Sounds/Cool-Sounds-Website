@@ -4,7 +4,7 @@ photo: /images/bands/rob-rillon-the-mixables.jpg
 genre: Folk, Rock, Singer-Songwriter
 origin: Weisenheim am Berg
 short: >-
-  Rob Rillon alias Gerd Becker und Band – nach zwei Bob-Dylan-Programmen,  mit
+  Rob Rillon alias Gerd Becker und Band - nach zwei Bob-Dylan-Programmen,  mit
   neuem Programm und neuen Genres.
 links:
   website: https://www.youtube.com/watch?v=kRZRL3SP3Q0

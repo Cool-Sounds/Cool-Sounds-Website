@@ -2,7 +2,7 @@
 title: Exit Nineteen
 genre: Punk, Indie
 origin: ''
-short: Drei Jungs zwischen Punk-Vibes der frühen 2000er und modernem Indie-Geist – rau, ehrlich und mit der richtigen Portion Dreck.
+short: Drei Jungs zwischen Punk-Vibes der frühen 2000er und modernem Indie-Geist - rau, ehrlich und mit der richtigen Portion Dreck.
 links:
   website: ''
   instagram: https://www.instagram.com/exit_nineteen

@@ -2,7 +2,7 @@
 title: Pineapple Jukebox
 genre: Pop · Rock · Jazz
 origin: Alzey
-short: Akustikband aus Alzey unter dem Motto „Music is Fun“ – Pop, Rock, Jazz und Aktuelles, alles, was Spaß macht.
+short: Akustikband aus Alzey unter dem Motto „Music is Fun“ - Pop, Rock, Jazz und Aktuelles, alles, was Spaß macht.
 links:
   website: https://youtube.com/playlist?list=PL4_nc9e-FOSk-h8Kfnji5YgcsCla45LyQ
   instagram: https://www.instagram.com/thepineapplejukebox/

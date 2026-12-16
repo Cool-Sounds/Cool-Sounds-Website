@@ -2,7 +2,7 @@
 title: Jahn Kemper feat. Leon Rieger
 genre: Alternative Rock, Doom Metal
 origin: St. Martin
-short: Melancholischer Alternative Rock bis Doom Metal mit eigenen, meist deutschsprachigen Texten – live mit Leon Rieger an den Drums.
+short: Melancholischer Alternative Rock bis Doom Metal mit eigenen, meist deutschsprachigen Texten - live mit Leon Rieger an den Drums.
 links:
   website: https://jahnkemper.com
   instagram: https://www.instagram.com/jahn_kemperofficial

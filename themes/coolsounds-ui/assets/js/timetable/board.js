@@ -36,7 +36,7 @@ function setHtml(a, { saved, matches, origin }) {
   const classes = ['timeline-act', isSaved ? 'saved' : '', height < COMPACT_BELOW ? 'is-compact' : '', matches(a) ? '' : 'is-filtered-out'].join(' ');
   const name = a.band ? `<a href="${escape(a.band.url)}">${escape(a.artist)}</a>` : escape(a.artist);
   return `<article class="${classes}" data-act="${escape(a.id)}" style="--stage-color:${escape(a.color)};top:${top}px;height:${height}px">`
-    + `<div class="timeline-act-top"><span>${escape(a.startLabel)} – ${escape(a.endLabel)}</span>`
+    + `<div class="timeline-act-top"><span>${escape(a.startLabel)} - ${escape(a.endLabel)}</span>`
     + `<button data-save="${escape(a.id)}" type="button" aria-label="${escape(a.artist)} ${isSaved ? 'entfernen' : 'merken'}" aria-pressed="${isSaved}">${isSaved ? '♥' : '♡'}</button></div>`
     + `<strong>${name}</strong>${genreTags(a.band?.genre, 'timeline-genres', 2)}</article>`;
 }

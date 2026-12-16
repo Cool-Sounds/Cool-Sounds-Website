@@ -32,7 +32,7 @@ team:
     text: >-
       Jürgen koordiniert die Bands, akquiriert neue Acts und sorgt dafür, dass
       das Line-up steht. Außerdem kümmert er sich um die Techniker, die
-      Bühnenbetreuung und alles, was mit Musik und Technik zu tun hat – damit
+      Bühnenbetreuung und alles, was mit Musik und Technik zu tun hat - damit
       der Sound auf dem Festival einfach perfekt ist!
   - name: Jörg
     role: Der kreative Allrounder!
@@ -45,23 +45,23 @@ team:
     text: >-
       Sabine betreut Bandmitglieder und Helfer und sorgt dafür, dass ihre Bühne
       perfekt läuft. Sie ist auch die treibende Kraft hinter der Website,
-      kümmert sich um Social Media und Werbung – alles, damit das Festival in
+      kümmert sich um Social Media und Werbung - alles, damit das Festival in
       den richtigen Lichtern erstrahlt und die ganze Welt davon erfährt!
 team_outro: >-
   Natürlich könnten wir das alles nicht ohne die vielen Helfer, die uns
-  unterstützen – aus allen Altersgruppen und politischen Richtungen. Euch
+  unterstützen - aus allen Altersgruppen und politischen Richtungen. Euch
   gebührt ein riesiges Dankeschön! Ohne euch wäre dieses Festival einfach nicht
   möglich.
 verein_text: >-
   Hinter COOLSOUNDS steht der **Coolsounds Kulturverein e.V. Weisenheim am
-  Berg**. Der Verein trägt das Festival – zusammen mit dem Orga-Team und den
+  Berg**. Der Verein trägt das Festival - zusammen mit dem Orga-Team und den
   vielen ehrenamtlichen Helfern.
 verein_name: Coolsounds Kulturverein e.V. Weisenheim am Berg
 vorsitz: Jürgen Menge
 antrag_adresse: Coolsounds Kulturverein e.V. Weisenheim am Berg, ℅ Jürgen Menge, Waldstraße 54, 67273 Weisenheim am Berg
 beitritt_text: >-
   Du willst COOLSOUNDS unterstützen und Teil der Festival-Familie werden? Werde
-  Mitglied im Verein – schon ab 10 € im Jahr (Rentner, Schüler, Studenten),
+  Mitglied im Verein - schon ab 10 € im Jahr (Rentner, Schüler, Studenten),
   regulär 15 € im Jahr. Wer mehr unterstützen möchte, kann einen höheren Beitrag
   wählen.
 beitrittsformular: /files/Mitgliedsantrag.pdf
@@ -80,7 +80,7 @@ bands_info:
         Wir lieben **eigene Songs**! Covers sind okay, aber wir setzen auf
         Originalität.
       - >-
-        CoolSounds ist eine Plattform für **Newcomer & Profis** – nutze die
+        CoolSounds ist eine Plattform für **Newcomer & Profis** - nutze die
         Chance!
   - title: Deine Vorteile
     points:
@@ -94,7 +94,7 @@ bands_info:
         an die Bands!
   - title: Technik & Soundcheck
     points:
-      - Pro Bühne ein Techniker – also entspannt bleiben!
+      - Pro Bühne ein Techniker - also entspannt bleiben!
       - "**Soundcheck:** findet mittags statt. Sei pünktlich!"
   - title: Backstage-Bereich
     points:
@@ -122,12 +122,12 @@ helfer_rollen:
   - Nachschubkünstler
 helfer_outro: Melde dich und sei dabei bei der CoolSounds-Family. Wir freuen uns auf dich!
 technik_intro: >-
-  Unsere Techniker – Fundament von COOLSOUNDS. Ohne sie gäbe es keine Musik,
+  Unsere Techniker - Fundament von COOLSOUNDS. Ohne sie gäbe es keine Musik,
   keinen Flow und keine magischen Momente auf der Bühne.
 technik_text: >-
   Sie sind immer da und halten uns seit Jahren die Treue. Sie sorgen für den
   perfekten Sound und einen reibungslosen Ablauf, sorgen dafür, dass jede Band
-  sich gehört fühlt, halten den Zeitplan am Laufen und haben alles im Griff –
+  sich gehört fühlt, halten den Zeitplan am Laufen und haben alles im Griff -
   auch dann, wenn's mal hektischer wird. Und sie begeistern uns und das
   Publikum.
 
@@ -143,7 +143,7 @@ technik:
       Gestartet mit einer professionellen KS-Audio PA und ersten DMX-gesteuerten
       Lichtsystemen, ging es schon 2015 mit Bands wie Die Buwe und Dirty Doc's
       auf kleine Touren durch die Pfalz. Michael ist ein gefragter
-      Technikpartner und tourt unter anderem mit Delousion – eine Verbindung,
+      Technikpartner und tourt unter anderem mit Delousion - eine Verbindung,
       die ihren Anfang auf unserer COOL SOUNDS Bühne nahm. Ein absoluter Profi
       und echter Tausendsassa, der mit Leidenschaft und Präzision überzeugt.
 
@@ -157,7 +157,7 @@ technik:
     stage: Spritzenhaus
     text: >-
       Aus dem Odenwald kommt er jedes Jahr extra zu uns in die Pfalz. Lässig
-      durch und durch, Könner par excellence – und unverzichtbar für COOLSOUNDS.
+      durch und durch, Könner par excellence - und unverzichtbar für COOLSOUNDS.
       Selbst während Corona hat Robert es möglich gemacht, dass wir dreimal eine
       Liveschaltung mit unseren Musiker:innen hatten. Ohne ihn? Undenkbar. 🎸🔧
   - name: Peter Stork
@@ -166,7 +166,7 @@ technik:
     text: >-
       Aus Weisenheim am Sand. Er hat seine Bühne jederzeit voll im Griff. Mit
       beeindruckender Präzision bringt er die Bands auf die Sekunde genau an den
-      Start. Organisation und Verlässlichkeit sind für ihn selbstverständlich –
+      Start. Organisation und Verlässlichkeit sind für ihn selbstverständlich -
       und genau das macht ihn zu einem unverzichtbaren Teil unseres
       Technik-Teams. 🚒🎶
   - name: Daniel Poth
@@ -183,21 +183,21 @@ technik:
 
 
       Ein erfahrener Tonspezialist, der mit Ruhe, Routine und echter
-      Leidenschaft dafür sorgt, dass jede Note dort ankommt, wo sie hingehört –
+      Leidenschaft dafür sorgt, dass jede Note dort ankommt, wo sie hingehört -
       beim Publikum.
   - name: Dennis
     role: Sound, der funktioniert.
     stage: kath. Kirche
     text: >-
       Seit über einem Jahrzehnt in der Tontechnik unterwegs. Fokus auf sauberen
-      Sound und funktionierende Setups – ohne unnötigen Schnickschnack. Kennt
+      Sound und funktionierende Setups - ohne unnötigen Schnickschnack. Kennt
       sich am Mischpult aus und behält auch dann den Überblick, wenn es mal
       enger wird. 2026 zum ersten Mal bei COOLSOUNDS dabei. Unkompliziert,
-      zuverlässig – hat direkt funktioniert.
+      zuverlässig - hat direkt funktioniert.
 technik_outro: Wir feiern EUCH!!!
 ---
-Alles begann bei einem entspannten Abend unter Freunden, als wir uns vorstellten, ein cooles Festival nach Weisenheim zu holen – inspiriert von den Vibes des Island Airwaves Festivals.
+Alles begann bei einem entspannten Abend unter Freunden, als wir uns vorstellten, ein cooles Festival nach Weisenheim zu holen - inspiriert von den Vibes des Island Airwaves Festivals.
 
-**2018 ging's dann los:** mit einer Bühne und 8 Bands, die den Anfang machten. Jetzt, nur ein paar Jahre später, haben wir **5 Bühnen und 40 Acts** – und das Festival wächst weiter! Was als kleine Idee begann, ist inzwischen ein echtes Highlight, das die ganze Region zum Beben bringt.
+**2018 ging's dann los:** mit einer Bühne und 8 Bands, die den Anfang machten. Jetzt, nur ein paar Jahre später, haben wir **5 Bühnen und 40 Acts** - und das Festival wächst weiter! Was als kleine Idee begann, ist inzwischen ein echtes Highlight, das die ganze Region zum Beben bringt.
 
 Und das Beste? Wir sind erst am Anfang!

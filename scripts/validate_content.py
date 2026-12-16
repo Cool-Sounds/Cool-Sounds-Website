@@ -97,7 +97,7 @@ for path in (base/'content/years').glob('*.md'):
                 errors.append(f'{year}/{name}/{band}: time must be HH:MM');continue
             bmin=int(begin[:2])*60+int(begin[3:])
             emin=int(end[:2])*60+int(end[3:])
-            # A night festival can continue after midnight, e.g. 23:40–00:20.
+            # A night festival can continue after midnight, e.g. 23:40-00:20.
             shift=1440 if nightly and bmin<360 else 0
             begin_min=bmin+shift
             end_min=emin+shift+(1440 if emin<=bmin else 0)

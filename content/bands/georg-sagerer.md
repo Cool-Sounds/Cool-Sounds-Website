@@ -2,7 +2,7 @@
 title: Georg Sagerer
 genre: Akustik, Cover
 origin: ''
-short: 'Alles, was man braucht, ist eine Gitarre: Songs quer durch die Jahrzehnte mit eigenem Schliff – unplugged.'
+short: 'Alles, was man braucht, ist eine Gitarre: Songs quer durch die Jahrzehnte mit eigenem Schliff - unplugged.'
 links:
   website: ''
   instagram: https://instagram.com/_georgsgr_

@@ -89,7 +89,7 @@
     {{- with .Params.helfer_rollen }}<ul class="helfer-roles">{{ range . }}<li>{{ . }}</li>{{ end }}<li class="helfer-more">… und vieles mehr</li></ul>{{ end }}
     {{- with $mail }}
     <div class="about-cta">
-      <div><p>Melde dich einfach per E-Mail – wir melden uns zeitnah bei dir.</p></div>
+      <div><p>Melde dich einfach per E-Mail - wir melden uns zeitnah bei dir.</p></div>
       <a class="button button-dark" href="{{ printf "mailto:%s?subject=%s&body=%s" . (replace (urlquery "Helfer CoolSounds") "+" $enc) (replace (urlquery $body) "+" $enc) | safeURL }}">ALS HELFER MELDEN <span>↗</span></a>
     </div>
     {{- end }}

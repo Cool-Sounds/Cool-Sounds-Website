@@ -2,7 +2,7 @@
 title: The Own Things
 genre: Rock · Pop
 origin: Neustadt an der Weinstraße
-short: Die Band aus Neustadt macht ihr eigenes Ding – Rock, Pop, Country und Blues, auf Deutsch und Englisch.
+short: Die Band aus Neustadt macht ihr eigenes Ding - Rock, Pop, Country und Blues, auf Deutsch und Englisch.
 links:
   website: https://youtu.be/DYilBollcdQ
   instagram: https://www.instagram.com/theownthings

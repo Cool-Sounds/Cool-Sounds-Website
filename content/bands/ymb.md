@@ -2,7 +2,7 @@
 title: YMB
 genre: Rap, Crossover
 origin: ''
-short: Neuer Deutscher Tsunami präsentiert die Rheintalodyssee – Keys, Mic und Gitarre verschmelzen auf der Bühne.
+short: Neuer Deutscher Tsunami präsentiert die Rheintalodyssee - Keys, Mic und Gitarre verschmelzen auf der Bühne.
 links:
   website: ''
   instagram: ''

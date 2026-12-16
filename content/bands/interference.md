@@ -2,7 +2,7 @@
 title: Interference
 genre: Rock, Metal
 origin: ''
-short: Private Band mit Covern von Rock bis Metal – und eigenen Songs, an denen sie gerne tüfteln.
+short: Private Band mit Covern von Rock bis Metal - und eigenen Songs, an denen sie gerne tüfteln.
 links:
   website: ''
   instagram: https://www.instagram.com/interference.0fficial

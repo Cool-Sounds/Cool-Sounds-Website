@@ -1012,7 +1012,7 @@
 
 .stage-map-canvas {
   position:relative;
-  isolation:isolate; /* contain Leaflet's pane/control z-indexes (400–1000) below the sticky header */
+  isolation:isolate; /* contain Leaflet's pane/control z-indexes (400-1000) below the sticky header */
   min-height:26rem;
   display:flex;
   flex-direction:column;

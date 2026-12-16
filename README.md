@@ -38,7 +38,7 @@ The festival page (`/`) only ever shows the current year. Past editions live in 
 
 **"Who's playing?" on `/`:** one grid row of random acts from the current year's lineup, no genre filter. When the lineup is longer than one row, a button links to the full lineup on `/years/<year>/`.
 
-Real festival time is based on the **visitor device clock**, interpreted in `Europe/Berlin`. This is a *planned* timetable, not a live feed from stage managers. Revisions to the actual running order need to be saved in the CMS and deployed. Cross-midnight slots such as `23:40`–`00:20` are supported.
+Real festival time is based on the **visitor device clock**, interpreted in `Europe/Berlin`. This is a *planned* timetable, not a live feed from stage managers. Revisions to the actual running order need to be saved in the CMS and deployed. Cross-midnight slots such as `23:40`-`00:20` are supported.
 
 ## Hugo site
 

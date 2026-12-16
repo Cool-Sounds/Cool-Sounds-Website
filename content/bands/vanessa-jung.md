@@ -2,7 +2,7 @@
 title: Vanessa Jung
 genre: Rock, Blues, Metal, Prog
 origin: ''
-short: Instrumentaler Rock zwischen Blues, Metal und Prog – mit der Gitarre im Zentrum und ohne Genregrenzen.
+short: Instrumentaler Rock zwischen Blues, Metal und Prog - mit der Gitarre im Zentrum und ohne Genregrenzen.
 links:
   website: https://vanessajung-guitar.de/
   instagram: https://www.instagram.com/vanessa_jung.guitar/

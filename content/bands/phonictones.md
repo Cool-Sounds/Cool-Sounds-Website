@@ -12,4 +12,4 @@ featured: false
 draft: false
 ---
 
-Wir sind die PhonicTones: Drei Stimmen, ein Piano, ein unvergessliches Repertoire von Rock über Pop bis hin zu Jazz, Swing, Blues und Gospel. Egal ob Kirche, Straßenfest, Hochzeit oder Geburtstag – wir bringen Schwung, gute Laune, ganz viel Motivation und Spaß!
+Wir sind die PhonicTones: Drei Stimmen, ein Piano, ein unvergessliches Repertoire von Rock über Pop bis hin zu Jazz, Swing, Blues und Gospel. Egal ob Kirche, Straßenfest, Hochzeit oder Geburtstag - wir bringen Schwung, gute Laune, ganz viel Motivation und Spaß!

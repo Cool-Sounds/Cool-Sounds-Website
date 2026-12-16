@@ -2,7 +2,7 @@
 title: Final Straw
 genre: Alternative Metal
 origin: Mainz
-short: Alternative Metal aus Mainz – von seelenvollen Melodien bis zu brachialen Rhythmen.
+short: Alternative Metal aus Mainz - von seelenvollen Melodien bis zu brachialen Rhythmen.
 links:
   website: https://linktr.ee/finalstrawband
   instagram: ''

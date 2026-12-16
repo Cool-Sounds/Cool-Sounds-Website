@@ -2,7 +2,7 @@
 title: Jazzquerulanten
 genre: Jazz
 origin: ''
-short: Sechsköpfige Band, die sich durch die Harmonien der Jazzstandards treiben lässt – fast ausschließlich mit deutschen Texten.
+short: Sechsköpfige Band, die sich durch die Harmonien der Jazzstandards treiben lässt - fast ausschließlich mit deutschen Texten.
 links:
   website: https://www.youtube.com/watch?v=tb8lGK6ac4c
   instagram: ''

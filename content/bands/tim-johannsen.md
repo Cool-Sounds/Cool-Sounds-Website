@@ -2,7 +2,7 @@
 title: Tim Johannsen
 genre: Akustik, Singer-Songwriter
 origin: ''
-short: Eine Gitarre und Lieder, die das Leben schreibt – auf Englisch und Deutsch, voller Gefühl und Melancholie.
+short: Eine Gitarre und Lieder, die das Leben schreibt - auf Englisch und Deutsch, voller Gefühl und Melancholie.
 links:
   website: ''
   instagram: ''

@@ -2,7 +2,7 @@
 title: Mike Anderson
 genre: Grunge, Singer-Songwriter
 origin: Seattle / Pfalz
-short: 'Singer-Songwriter aus Seattle, jetzt in der Pfalz: emotionale Songs im Geist der Grunge-Szene – mit Gitarre, Loop-Pedal und kraftvoller Stimme.'
+short: 'Singer-Songwriter aus Seattle, jetzt in der Pfalz: emotionale Songs im Geist der Grunge-Szene - mit Gitarre, Loop-Pedal und kraftvoller Stimme.'
 links:
   website: https://m.youtube.com/watch?v=aU1X44ePQCA
   instagram: ''

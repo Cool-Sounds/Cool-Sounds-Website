@@ -2,7 +2,7 @@
 title: OMG
 genre: Rock, Pop, Cover
 origin: ''
-short: 'Ol’ Men Groove: Klavier, Gesang und Drums – Rock- und Popstandards bis zu aktuellen Hits, auf Deutsch und Englisch.'
+short: 'Ol’ Men Groove: Klavier, Gesang und Drums - Rock- und Popstandards bis zu aktuellen Hits, auf Deutsch und Englisch.'
 links:
   website: ''
   instagram: ''

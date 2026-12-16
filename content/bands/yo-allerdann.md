@@ -2,7 +2,7 @@
 title: Yo Allerdann
 genre: Liedermacher, Mundart
 origin: Pfalz
-short: Der wohl „gmiedlichste“ Musiker Südwestdeutschlands – eigene Lieder, neu gehörte Klassiker und Geschichten uff pälzisch.
+short: Der wohl „gmiedlichste“ Musiker Südwestdeutschlands - eigene Lieder, neu gehörte Klassiker und Geschichten uff pälzisch.
 links:
   website: https://www.youtube.com/watch?v=AM1JIj59s2E
   instagram: ''

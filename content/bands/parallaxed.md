@@ -2,7 +2,7 @@
 title: PARALLAXED
 genre: Rock, Cover
 origin: ''
-short: Fünf ganz normale Leute, die auf der Bühne zu Musikern werden, die euch tanzen sehen wollen – mit Rock-Covern.
+short: Fünf ganz normale Leute, die auf der Bühne zu Musikern werden, die euch tanzen sehen wollen - mit Rock-Covern.
 links:
   website: ''
   instagram: https://www.instagram.com/parallaxed.band
