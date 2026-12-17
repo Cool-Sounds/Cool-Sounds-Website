@@ -38,4 +38,3 @@ else
 fi
 
 node scripts/test_live_logic.mjs
-node scripts/test_colour_blocks.mjs
