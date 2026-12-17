@@ -1,4 +1,0 @@
-{{- /* WCAG 2 contrast ratio of two "#rrggbb" colours: partial "colour-contrast.html" (slice $a $b). */ -}}
-{{- $a := partialCached "colour-luminance.html" (index . 0) (index . 0) -}}
-{{- $b := partialCached "colour-luminance.html" (index . 1) (index . 1) -}}
-{{- return div (add (math.Max $a $b) 0.05) (add (math.Min $a $b) 0.05) -}}
