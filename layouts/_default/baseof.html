@@ -5,7 +5,7 @@
 <html lang="de" data-palette="{{ $palette }}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="{{ index (dict "lyons" "#1c4286" "indigo" "#051230" "tyrian" "#12354e") $palette | default "#1c4286" }}"><meta name="description" content="CoolSounds Festival - Ein Dorf. Alle Sounds. Weisenheim am Berg.">
-<title>{{ if .IsHome }}CoolSounds · Good music, no rules{{ else }}{{ .Title }} · CoolSounds{{ end }}</title>
+<title>{{ if .IsHome }}CoolSounds · Good music, no rules{{ else if eq .Kind "404" }}Seite nicht gefunden · CoolSounds{{ else }}{{ .Title }} · CoolSounds{{ end }}</title>
 <link rel="icon" type="image/svg+xml" href="{{ "images/brand/coolsounds-snowflake.svg" | relURL }}"><link rel="apple-touch-icon" href="{{ "images/brand/apple-touch-icon.png" | relURL }}">
 <meta property="og:image" content="{{ "images/brand/coolsounds-logo-1200.png" | absURL }}"><meta property="og:image:alt" content="Coolsounds Festival Logo">
 {{ partial "styles.html" . }}
