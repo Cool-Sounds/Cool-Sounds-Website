@@ -5,7 +5,7 @@ title: Impressum
 
 Angaben gemäß § 5 DDG und § 18 MStV
 
-COOLSOUNDS Kulturverein e. V., c/o Jürgen Menge, Waldstraße 54, 67273 Weisenheim am Berg Deutschland
+COOLSOUNDS Kulturverein e. V., c/o Jürgen Menge, Waldstraße 54, 67273 Weisenheim am Berg Deutschland, 0173/3408576
 
 **Vertretungsberechtigter Vorstand gemäß § 26 BGB**
 
@@ -34,10 +34,6 @@ Amtsgericht Ludwigshafen am Rhein · VR 61827
 **Verantwortlich gemäß § 18 Abs. 2 MStV**
 
 Sabine Zimmermann, Neuweg 10, 67273 Weisenheim am Berg
-
-**Technische Betreuung und Gestaltung der Homepage**
-
-Sabine Zimmermann
 
 # **Einvernehmliche Klärung von Anliegen und Streitigkeiten**
 
