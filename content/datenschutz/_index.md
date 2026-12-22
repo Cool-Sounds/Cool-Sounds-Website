@@ -9,6 +9,8 @@ downloads:
     file: /files/datenschutzinformationen-techniker.pdf
   - title: Datenschutzhinweis für Helfer
     file: /files/datenschutzinformationen-helfer.pdf
+  - title: Datenschutzhinweis social media
+    file: /files/datenschutzinformationen-fur-eigene-social.pdf
 ---
 # **Datenschutzerklärung**
 
