@@ -1,12 +1,20 @@
 ---
 title: Datenschutz
-downloads: []
+downloads:
+  - title: Datenschutzhinweis für Mitglieder
+    file: /files/datenschutzinformationen-mitglieder.pdf
+  - title: Dateschutzhinweis für Künstler
+    file: /files/datenschutzinformationen-kunstler.pdf
+  - title: Datenschutzhinweis für Techniker
+    file: /files/datenschutzinformationen-techniker.pdf
+  - title: Datenschutzhinweis für Helfer
+    file: /files/datenschutzinformationen-helfer.pdf
 ---
 # **Datenschutzerklärung**
 
 **1. Verantwortlicher**
 
-COOLSOUNDS Kulturverein e. V., c/o Jürgen Menge, Waldstraße 54, 67273 Weisenheim am Berg E-Mail: [blue-eyes-wab@t-online.de](mailto:blue-eyes-wab@t-online.de) · 
+COOLSOUNDS Kulturverein e. V., c/o Jürgen Menge, Waldstraße 54, 67273 Weisenheim am Berg E-Mail: [blue-eyes-wab@t-online.de](mailto:blue-eyes-wab@t-online.de) · Tel. 0173/3408576
 
 Vertreten durch den vertretungsberechtigten Vorstand.
 
