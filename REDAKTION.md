@@ -160,6 +160,10 @@ Beide Seiten sind im Footer jeder Seite verlinkt. Bei Änderungen an Rechtstexte
 
 **09 · FAQ** öffnen. Die Fragen sind in **Themenblöcke** gegliedert (z. B. Allgemeines, Programm, Anreise & Versorgung). Je Block gibt es eine Überschrift und eine Liste von **Fragen** mit Antwort. Blöcke und Fragen lassen sich hinzufügen, löschen und per Ziehen umsortieren. In Antworten sind **fett** und Links möglich, z. B. `[Timetable](/#timetable)`. Der **Schlusstext** steht unter den Fragen; daneben erscheint ein Button „Frage stellen“, der eine E-Mail an die Kontakt-E-Mail aus **06 · Über uns** öffnet. Die Seite liegt unter `/faq/` und ist im Hauptmenü verlinkt.
 
+### Direkt auf einen Bereich verlinken
+
+Beim Scrollen zeigt die Adresszeile automatisch den aktuellen Bereich, z. B. `/ueber-uns/#helfer` oder `/faq/#programm`. Zum Verlinken einfach zum Bereich scrollen und die Adresse kopieren. Bei der FAQ entsteht der Name aus der Überschrift des Themenblocks: Wird sie geändert, springen alte Links nicht mehr zum Block.
+
 ## 12. Veröffentlichen und Korrekturen
 
 Die Redaktion speichert Änderungen im GitHub-Repository. Wenn GitHub Pages oder ein anderer Hosting-Anbieter mit dem Repository verbunden ist, erstellt dessen Build-Prozess die Webseite neu. Bei der mitgelieferten GitHub-Pages-Konfiguration erfolgt vorher automatisch eine **Inhaltsprüfung**.

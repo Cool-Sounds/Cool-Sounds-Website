@@ -157,6 +157,7 @@ JavaScript tests (Node.js 18+). They import the real ES modules from `themes/coo
 node scripts/test_module_structure.cjs
 node scripts/test_genre_logic.mjs
 node scripts/test_filter_logic.mjs
+node scripts/test_section_logic.mjs
 hugo --minify && node scripts/test_live_logic.mjs
 ```
 

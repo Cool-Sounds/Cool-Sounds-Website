@@ -12,7 +12,7 @@
     <div class="inner-bottom"><span>{{ upper .Title }}</span><span>OUR STORY ↓</span></div>
   </section>
 
-  <section class="panel-section band-story about-story wada wada-bright">
+  <section class="panel-section band-story about-story wada wada-bright" id="geschichte">
     <div><span class="kicker">01 / UNSERE FESTIVAL-GESCHICHTE</span>
       <h2>LET THE<br><em>MUSIC GROW.</em></h2>
       <div class="band-body">{{ .Content }}</div>
@@ -111,7 +111,7 @@
   {{- end }}
 
   {{- with .Params.team }}
-  <section class="panel-section about-team wada wada-mid">
+  <section class="panel-section about-team wada wada-mid" id="orgas">
     <div class="section-heading">
       <div><span class="kicker">06 / DIE ORGAS</span>
         <h2>DIE<br><em>ORGAS.</em></h2>
@@ -123,7 +123,7 @@
   </section>
   {{- end }}
 
-  <section class="event-banner end-banner wada wada-main"><span class="kicker">SEE YOU THERE</span>
+  <section class="event-banner end-banner wada wada-main" id="outro"><span class="kicker">SEE YOU THERE</span>
     <h2>ONE VILLAGE.<br>ALL THE <i>SOUNDS.</i></h2><a href="{{ "/" | relURL }}" class="button button-acid">ZUM FESTIVAL ↗</a>
   </section>
 </main>

@@ -21,6 +21,7 @@ fi
 python3 scripts/validate_content.py
 node scripts/test_genre_logic.mjs
 node scripts/test_filter_logic.mjs
+node scripts/test_section_logic.mjs
 node scripts/test_module_structure.cjs
 
 # Shrink SVGs in the throwaway CI checkout only, so a local run never
