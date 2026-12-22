@@ -13,7 +13,7 @@
 
   <section class="panel-section wada wada-main">
     {{- range $i, $g := $groups }}{{ with $g.items }}
-    <div class="faq-group">
+    <div class="faq-group" id="{{ anchorize $g.title | default (printf "gruppe-%d" (add $i 1)) }}">
       <div><span class="kicker">{{ printf "%02d" (add $i 1) }} / {{ upper $g.title }}</span><h2>{{ $g.title }}</h2></div>
       <div class="faq-list">{{ range . }}
         <details class="faq-item"><summary>{{ .question }}</summary><div class="faq-answer">{{ .answer | markdownify }}</div></details>{{ end }}

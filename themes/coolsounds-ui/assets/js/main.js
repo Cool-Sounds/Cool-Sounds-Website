@@ -12,6 +12,7 @@ import { setupNav } from './ui/nav.js';
 import { setupCountdown } from './ui/countdown.js';
 import { setupMapMenus } from './ui/map-menu.js';
 import { setupBannerVideos } from './ui/banner-video.js';
+import { setupSectionUrl } from './ui/section-url.js';
 import { createCards } from './ui/cards.js';
 import { setupDirectory } from './pages/directory.js';
 import { setupEventLineup, setupYearLineup } from './pages/lineup.js';
@@ -38,3 +39,6 @@ if (catalog) {
   PAGES[page]?.(context);
   setupTimetable(context);
 }
+
+// Last: the lists above change the height of the sections.
+setupSectionUrl();
